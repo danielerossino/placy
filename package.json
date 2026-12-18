@@ -2,30 +2,63 @@
 	"name": "locus",
 	"type": "module",
 	"scripts": {
+		"typecheck": "tsc --noEmit",
 		"build": "tsdown"
 	},
 	"devDependencies": {
-		"tsdown": "^0.23.10"
+		"@types/react": "^19.3.4",
+		"react": "^19.3.1",
+		"solid-js": "^2.0.5",
+		"svelte": "^5.61.1",
+		"tsdown": "^0.23.10",
+		"typescript": "^7.1.2",
+		"vue": "^3.5.48"
 	},
 	"peerDependencies": {
-		"react": ">=18",
-		"solid-js": ">=1.6",
+		"react": ">=19",
+		"solid-js": ">=2",
 		"svelte": ">=5",
-		"vue": ">=3.3"
+		"vue": ">=3.5"
 	},
 	"peerDependenciesMeta": {
-		"react": { "optional": true },
-		"solid-js": { "optional": true },
-		"svelte": { "optional": true },
-		"vue": { "optional": true }
+		"react": {
+			"optional": true
+		},
+		"solid-js": {
+			"optional": true
+		},
+		"svelte": {
+			"optional": true
+		},
+		"vue": {
+			"optional": true
+		}
 	},
 	"exports": {
-		"./react": "./dist/react.js",
-		"./solid": "./dist/solid.js",
-		"./vue": "./dist/vue.js",
-		"./svelte": "./dist/svelte.js",
-		"./autocomplete": "./dist/autocomplete.js",
-		"./place-details": "./dist/place-details.js"
+		"./react": {
+			"types": "./dist/react.d.mts",
+			"import": "./dist/react.mjs"
+		},
+		"./solid": {
+			"types": "./dist/solid.d.mts",
+			"import": "./dist/solid.mjs"
+		},
+		"./vue": {
+			"types": "./dist/vue.d.mts",
+			"import": "./dist/vue.mjs"
+		},
+		"./svelte": {
+			"types": "./dist/svelte.d.mts",
+			"import": "./dist/svelte.mjs"
+		},
+		"./autocomplete": {
+			"types": "./dist/autocomplete.d.mts",
+			"import": "./dist/autocomplete.mjs"
+		},
+		"./place-details": {
+			"types": "./dist/place-details.d.mts",
+			"import": "./dist/place-details.mjs"
+		}
 	},
 	"sideEffects": false
 }

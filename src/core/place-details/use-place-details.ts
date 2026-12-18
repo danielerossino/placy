@@ -74,8 +74,6 @@ class PlaceDetailsError extends Error {
 const buildMask = (fieldMask: PlaceDetailsFieldMask): string => {
 	const fields: readonly string[] =
 		typeof fieldMask === "string" ? PlaceDetailsPreset[fieldMask] : fieldMask;
-
-	// Presets can overlap (they are built by spreading each other)
 	return [...new Set(fields)].join(",");
 };
 

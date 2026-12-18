@@ -169,7 +169,7 @@ const formatToOpeningHours = (place: OpeningHoursInput): PlaceDetailOpeningHours
 	}));
 
 	// Google represents 24/7 places as a single period with no `close`
-	const alwaysOpen = periods.length === 1 && periods[0].close === undefined;
+	const alwaysOpen = periods.length === 1 && periods[0]?.close === undefined;
 
 	if (alwaysOpen) {
 		for (const day of days) {
@@ -191,7 +191,7 @@ const formatToOpeningHours = (place: OpeningHoursInput): PlaceDetailOpeningHours
 	const descriptions = hours.weekdayDescriptions;
 	if (descriptions?.length === DAYS_IN_WEEK) {
 		descriptions.forEach((description, i) => {
-			days[(i + 1) % DAYS_IN_WEEK].description = description;
+			days[(i + 1) % DAYS_IN_WEEK]!.description = description;
 		});
 	}
 

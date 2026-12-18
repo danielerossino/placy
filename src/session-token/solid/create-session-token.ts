@@ -11,7 +11,10 @@ const createSessionToken = (input: () => SessionTokenInput) => {
   const [sessionToken, setSessionToken] = createSignal(store.getToken());
 
   onCleanup(store.subscribe(setSessionToken));
-  createEffect(() => store.update(input()));
+  createEffect(
+    () => input(),
+    (value) => store.update(value),
+  );
 
   return sessionToken;
 };
