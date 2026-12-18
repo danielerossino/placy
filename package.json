@@ -1,0 +1,31 @@
+{
+	"name": "locus",
+	"type": "module",
+	"scripts": {
+		"build": "tsdown"
+	},
+	"devDependencies": {
+		"tsdown": "^0.23.10"
+	},
+	"peerDependencies": {
+		"react": ">=18",
+		"solid-js": ">=1.6",
+		"svelte": ">=5",
+		"vue": ">=3.3"
+	},
+	"peerDependenciesMeta": {
+		"react": { "optional": true },
+		"solid-js": { "optional": true },
+		"svelte": { "optional": true },
+		"vue": { "optional": true }
+	},
+	"exports": {
+		"./react": "./dist/react.js",
+		"./solid": "./dist/solid.js",
+		"./vue": "./dist/vue.js",
+		"./svelte": "./dist/svelte.js",
+		"./autocomplete": "./dist/autocomplete.js",
+		"./place-details": "./dist/place-details.js"
+	},
+	"sideEffects": false
+}

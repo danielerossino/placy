@@ -1,0 +1,91 @@
+import type { AutocompleteOptions, AutocompleteResponse } from "./types";
+import type { OriginalPlacePredictionsResponse, OriginalQueryPredictionsResponse } from "./types/responses";
+
+const placesApiOrigin = "https://places.googleapis.com/v1";
+
+const placePredictionFields = [
+	"suggestions.placePrediction.text.text",
+	"suggestions.placePrediction.placeId",
+	"suggestions.placePrediction.structuredFormat.mainText.text",
+	"suggestions.placePrediction.structuredFormat.mainText.matches",
+	"suggestions.placePrediction.structuredFormat.secondaryText.text",
+];
+
+const queryPredictionFields = [
+	"suggestions.queryPrediction.text.text",
+	"suggestions.queryPrediction.structuredFormat.mainText.text",
+	"suggestions.queryPrediction.structuredFormat.mainText.matches",
+	"suggestions.queryPrediction.structuredFormat.secondaryText.text",
+];
+
+const placePredictionsMask = placePredictionFields.join(",");
+// Query predictions come mixed with place predictions, so both field sets are needed.
+const queryPredictionsMask = [...placePredictionFields, ...queryPredictionFields].join(",");
+
+const parseMatches = (matches?: { startOffset?: number; endOffset: number }[]) =>
+	(matches ?? []).map((m) => ({
+		startOffset: m.startOffset ?? 0,
+		endOffset: m.endOffset,
+	}));
+
+const parseAutocompleteResponse = (
+	response: OriginalPlacePredictionsResponse | OriginalQueryPredictionsResponse
+): AutocompleteResponse[] => {
+	return (response.suggestions ?? []).flatMap((item): AutocompleteResponse[] => {
+		if (item.placePrediction) {
+			const { placeId, text, structuredFormat } = item.placePrediction;
+			return [{
+				type: "place",
+				placeId,
+				text: text.text,
+				structuredFormat: {
+					mainText: structuredFormat.mainText.text,
+					mainTextMatches: parseMatches(structuredFormat.mainText.matches),
+					secondaryText: structuredFormat.secondaryText?.text ?? '',
+				},
+			}];
+		}
+		if (item.queryPrediction) {
+			const { text, structuredFormat } = item.queryPrediction;
+			return [{
+				type: "query",
+				text: text.text,
+				structuredFormat: {
+					mainText: structuredFormat.mainText.text,
+					mainTextMatches: parseMatches(structuredFormat.mainText.matches),
+					secondaryText: structuredFormat.secondaryText?.text ?? '',
+				},
+			}];
+		}
+		return [];
+	});
+}
+
+
+const fetchAutocompleteInternal = (input: string, options: AutocompleteOptions) => {
+    return fetch(`${placesApiOrigin}/places:autocomplete`, {
+		method: "POST",
+		headers: {
+			"Content-Type": "application/json",
+			"X-Goog-Api-Key": options.apiKey,
+            "X-Goog-FieldMask": options.includeQueryPredictions ? queryPredictionsMask : placePredictionsMask,
+		},
+		body: JSON.stringify({
+			input,
+			sessionToken: options.sessionToken ?? '',
+			languageCode: options.languageCode,
+			includedRegionCodes: options.includedRegionCodes,
+			includedPrimaryTypes: options.includedPrimaryTypes,
+            includeFutureOpeningBusinesses: options.includeFutureOpeningBusinesses ?? false,
+			includeQueryPredictions: options.includeQueryPredictions ?? false,
+			locationBias: options.locationBias,
+			locationRestriction: options.locationRestriction,
+			inputOffset: options.inputOffset,
+			regionCode: options.regionCode,
+			includePureServiceAreaBusinesses: options.includePureServiceAreaBusinesses ?? false,
+			origin: options.origin,
+		}),
+	});
+}
+
+export { parseAutocompleteResponse, fetchAutocompleteInternal };
