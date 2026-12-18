@@ -1,9 +1,10 @@
-import { type MaybeRefOrGetter, onMounted, onScopeDispose, readonly, ref, toValue, watch } from 'vue';
-import { createSessionTokenStore } from '../../shared/session-token';
+import type { MaybeRefOrGetter } from "vue";
+import { onMounted, onScopeDispose, readonly, ref, toValue, watch } from "vue";
+import { createSessionTokenStore } from "../../shared/session-token";
 
 interface UseSessionTokenProps {
-  searchQuery: MaybeRefOrGetter<string | null>;
-  placeDetailsId: MaybeRefOrGetter<string | null>;
+	placeDetailsId: MaybeRefOrGetter<string | null>;
+	searchQuery: MaybeRefOrGetter<string | null>;
 }
 
 /**
@@ -11,22 +12,22 @@ interface UseSessionTokenProps {
  * Pass refs, computed or getters to preserve reactivity.
  */
 const useSessionToken = ({ searchQuery, placeDetailsId }: UseSessionTokenProps) => {
-  const store = createSessionTokenStore();
-  const sessionToken = ref(store.getToken());
+	const store = createSessionTokenStore();
+	const sessionToken = ref(store.getToken());
 
-  onScopeDispose(
-    store.subscribe((token) => {
-      sessionToken.value = token;
-    }),
-  );
+	onScopeDispose(
+		store.subscribe((token) => {
+			sessionToken.value = token;
+		})
+	);
 
-  const sync = () =>
-    store.update({ searchQuery: toValue(searchQuery), placeDetailsId: toValue(placeDetailsId) });
+	const sync = () =>
+		store.update({ searchQuery: toValue(searchQuery), placeDetailsId: toValue(placeDetailsId) });
 
-  onMounted(sync);
-  watch(() => [toValue(searchQuery), toValue(placeDetailsId)], sync);
+	onMounted(sync);
+	watch(() => [toValue(searchQuery), toValue(placeDetailsId)], sync);
 
-  return { sessionToken: readonly(sessionToken) };
+	return { sessionToken: readonly(sessionToken) };
 };
 
 export { useSessionToken };

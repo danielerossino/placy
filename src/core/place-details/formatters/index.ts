@@ -35,14 +35,16 @@ type CoordinatesInput = Input<"location", "viewport">;
  * The place needs the maskFields:
  * - `location`
  * - `viewport`
- * 
+ *
  * (or `PlaceDetailsPreset.coordinates` that includes both)
- * 
+ *
  * Returns `undefined` when the place has no coordinates information.
  */
 const formatToCoordinates = (place: CoordinatesInput): PlaceDetailCoordinates | undefined => {
 	const { location, viewport } = place;
-	if (!location) return undefined;
+	if (!location) {
+		return undefined;
+	}
 
 	return {
 		lat: location.latitude,
@@ -65,9 +67,9 @@ type AddressInput = Input<"addressComponents", "formattedAddress" | "location">;
  * - `addressComponents`
  * - `formattedAddress`
  * - `location`
- * 
+ *
  * (or `PlaceDetailsPreset.address` that includes all of them)
- * 
+ *
  * Returns `undefined` when the place has no address information.
  */
 const formatToAddress = (place: AddressInput): PlaceDetailAddress => {
@@ -87,7 +89,9 @@ const formatToAddress = (place: AddressInput): PlaceDetailAddress => {
 		countryCode: getComponent(components, "country", "short"),
 		location: formatToCoordinates({ location: place.location }),
 		extraComponents: (components ?? []).flatMap((c) =>
-			!c.types?.length && c.longText ? [{ longText: c.longText, shortText: c.shortText || undefined }] : []
+			!c.types?.length && c.longText
+				? [{ longText: c.longText, shortText: c.shortText || undefined }]
+				: []
 		),
 	};
 };
@@ -97,14 +101,16 @@ type PostalAddressInput = Input<"postalAddress">;
 /**
  * The place needs the maskFields:
  * - `postalAddress`
- * 
+ *
  * (or `PlaceDetailsPreset.address` that includes it)
- * 
+ *
  * Returns `undefined` when the place has no postal address information.
  */
 const formatToPostalAddress = (place: PostalAddressInput): PlaceDetailPostalAddress | undefined => {
 	const address = place.postalAddress;
-	if (!address) return undefined;
+	if (!address) {
+		return undefined;
+	}
 
 	return {
 		recipients: address.recipients,
@@ -129,9 +135,9 @@ type ContactInput = Input<"nationalPhoneNumber" | "internationalPhoneNumber" | "
  * - `nationalPhoneNumber`
  * - `internationalPhoneNumber`
  * - `websiteUri`
- * 
+ *
  * (or `PlaceDetailsPreset.contact` that includes both)
- * 
+ *
  * Returns `undefined` when the place has no contact information.
  */
 const formatToContact = (place: ContactInput): PlaceDetailContact => ({
@@ -148,19 +154,31 @@ type OpeningHoursInput = Input<"regularOpeningHours", "currentOpeningHours">;
 
 const DAYS_IN_WEEK = 7;
 
+/** `descriptions` starts from Monday, `days` from Sunday. */
+const applyWeekdayDescriptions = (days: DayOpeningHours[], descriptions: string[]): void => {
+	for (const [i, description] of descriptions.entries()) {
+		const day = days[(i + 1) % DAYS_IN_WEEK];
+		if (day) {
+			day.description = description;
+		}
+	}
+};
+
 /**
  * The place needs the maskFields:
  * - `regularOpeningHours`
  * - `currentOpeningHours`
- * 
+ *
  * (or `PlaceDetailsPreset.contact` that includes both)
- * 
+ *
  * Returns `undefined` when the place has no opening hours information.
  */
 const formatToOpeningHours = (place: OpeningHoursInput): PlaceDetailOpeningHours | undefined => {
 	const current = place.currentOpeningHours;
 	const hours = place.regularOpeningHours ?? current;
-	if (!hours) return undefined;
+	if (!hours) {
+		return undefined;
+	}
 
 	const periods = hours.periods ?? [];
 	const days: DayOpeningHours[] = Array.from({ length: DAYS_IN_WEEK }, (_, day) => ({
@@ -177,7 +195,9 @@ const formatToOpeningHours = (place: OpeningHoursInput): PlaceDetailOpeningHours
 		}
 	} else {
 		for (const { open, close } of periods) {
-			if (!close) continue;
+			if (!close) {
+				continue;
+			}
 			const interval: OpeningInterval = {
 				open: formatTime(open.hour, open.minute),
 				close: formatTime(close.hour, close.minute),
@@ -190,9 +210,7 @@ const formatToOpeningHours = (place: OpeningHoursInput): PlaceDetailOpeningHours
 	// `weekdayDescriptions` starts from Monday, `day` from Sunday
 	const descriptions = hours.weekdayDescriptions;
 	if (descriptions?.length === DAYS_IN_WEEK) {
-		descriptions.forEach((description, i) => {
-			days[(i + 1) % DAYS_IN_WEEK]!.description = description;
-		});
+		applyWeekdayDescriptions(days, descriptions);
 	}
 
 	return {
@@ -214,9 +232,9 @@ type ReviewsInput = Input<"reviews", "rating" | "userRatingCount" | "reviewSumma
  * - `rating`
  * - `userRatingCount`
  * - `reviewSummary`
- * 
+ *
  * (or `PlaceDetailsPreset.reviews` that includes all of them)
- * 
+ *
  * Returns `undefined` when the place has no reviews information.
  */
 const formatToReviews = (place: ReviewsInput): PlaceDetailReviews => ({
@@ -318,11 +336,11 @@ const PRICE_LEVELS: Record<string, number> = {
  * - `servesVegetarianFood`
  * - `paymentOptions`
  * - `parkingOptions`
- * 
+ *
  * (or `PlaceDetailsPreset.restaurant` that includes all of them)
- * 
+ *
  * Returns `undefined` when the place has no restaurant information.
- */	
+ */
 const formatToRestaurant = (place: RestaurantInput): PlaceDetailRestaurant => {
 	const { priceRange } = place;
 	const currency = priceRange?.startPrice?.currencyCode ?? priceRange?.endPrice?.currencyCode;
@@ -368,7 +386,7 @@ const formatToRestaurant = (place: RestaurantInput): PlaceDetailRestaurant => {
 				wine: "wine",
 				cocktails: "cocktails",
 				vegetarian: "vegetarian",
-			},
+			}
 		),
 		services: flagsToList(
 			{
@@ -384,7 +402,7 @@ const formatToRestaurant = (place: RestaurantInput): PlaceDetailRestaurant => {
 				delivery: "delivery",
 				curbsidePickup: "curbsidePickup",
 				reservable: "reservable",
-			},
+			}
 		),
 		goodFor: flagsToList(
 			{
@@ -392,7 +410,7 @@ const formatToRestaurant = (place: RestaurantInput): PlaceDetailRestaurant => {
 				groups: place.goodForGroups,
 				watchingSports: place.goodForWatchingSports,
 			},
-			{ children: "children", groups: "groups", watchingSports: "watchingSports" },
+			{ children: "children", groups: "groups", watchingSports: "watchingSports" }
 		),
 		amenities: flagsToList(
 			{
@@ -406,7 +424,7 @@ const formatToRestaurant = (place: RestaurantInput): PlaceDetailRestaurant => {
 				liveMusic: "liveMusic",
 				dogsAllowed: "dogsAllowed",
 				childrenMenu: "childrenMenu",
-			},
+			}
 		),
 		paymentOptions: flagsToList(place.paymentOptions, {
 			acceptsCreditCards: "creditCards",
@@ -428,11 +446,11 @@ const formatToRestaurant = (place: RestaurantInput): PlaceDetailRestaurant => {
 };
 
 export {
-	formatToCoordinates,
 	formatToAddress,
-	formatToPostalAddress,
 	formatToContact,
+	formatToCoordinates,
 	formatToOpeningHours,
-	formatToReviews,
+	formatToPostalAddress,
 	formatToRestaurant,
+	formatToReviews,
 };

@@ -1,10 +1,10 @@
-import {
-	PlaceDetailsPreset,
-	type PlaceDetailsField,
-	type PlaceDetailsFieldName,
-	type PlaceDetailsPresetName,
-	type PlaceWithFields,
+import type {
+	PlaceDetailsField,
+	PlaceDetailsFieldName,
+	PlaceDetailsPresetName,
+	PlaceWithFields,
 } from "./types";
+import { PlaceDetailsPreset } from "./types";
 
 const placesApiOrigin = "https://places.googleapis.com/v1";
 
@@ -79,7 +79,7 @@ const buildMask = (fieldMask: PlaceDetailsFieldMask): string => {
 
 const getPlaceDetails = async <const M extends PlaceDetailsFieldMask>(
 	placeId: string,
-	options: GetPlaceDetailsOptions<M>,
+	options: GetPlaceDetailsOptions<M>
 ): Promise<PlaceDetails<M>> => {
 	const { langCode, sessionToken, apiKey, fieldMask } = options;
 
@@ -87,15 +87,12 @@ const getPlaceDetails = async <const M extends PlaceDetailsFieldMask>(
 
 	let response: Response;
 	try {
-		response = await fetch(
-			`${placesApiOrigin}/places/${encodeURIComponent(placeId)}?${params}`,
-			{
-				headers: {
-					"X-Goog-Api-Key": apiKey,
-					"X-Goog-FieldMask": buildMask(fieldMask),
-				},
+		response = await fetch(`${placesApiOrigin}/places/${encodeURIComponent(placeId)}?${params}`, {
+			headers: {
+				"X-Goog-Api-Key": apiKey,
+				"X-Goog-FieldMask": buildMask(fieldMask),
 			},
-		);
+		});
 	} catch (error) {
 		throw new PlaceDetailsError("Place Details request failed", { cause: error });
 	}
@@ -113,10 +110,5 @@ const getPlaceDetails = async <const M extends PlaceDetailsFieldMask>(
 	return response.json();
 };
 
+export type { GetPlaceDetailsOptions, GoogleApiError, PlaceDetails, PlaceDetailsFieldMask };
 export { getPlaceDetails, PlaceDetailsError };
-export type {
-	GetPlaceDetailsOptions,
-	PlaceDetails,
-	PlaceDetailsFieldMask,
-	GoogleApiError,
-};

@@ -1,26 +1,26 @@
 type Listener = (token: string) => void;
 
 interface SessionTokenInput {
-  searchQuery: string | null;
-  placeDetailsId: string | null;
+	placeDetailsId: string | null;
+	searchQuery: string | null;
 }
 
 interface SessionTokenStore {
-  getToken: () => string;
-  start: () => void;
-  update: (input: SessionTokenInput) => void;
-  subscribe: (listener: Listener) => () => void;
+	getToken: () => string;
+	start: () => void;
+	subscribe: (listener: Listener) => () => void;
+	update: (input: SessionTokenInput) => void;
 }
 
 const generateToken = (): string => {
-  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
-    return crypto.randomUUID();
-  }
-  // Fallback for non-secure contexts (http) where randomUUID is unavailable.
-  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
-    const r = (Math.random() * 16) | 0;
-    return (c === 'x' ? r : (r & 0x3) | 0x8).toString(16);
-  });
+	if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+		return crypto.randomUUID();
+	}
+	// Fallback for non-secure contexts (http) where randomUUID is unavailable.
+	return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/gu, (c) => {
+		const r = Math.floor(Math.random() * 16);
+		return (c === "x" ? r : (r && 0x3) || 0x8).toString(16);
+	});
 };
 
 /**
@@ -34,46 +34,46 @@ const generateToken = (): string => {
  * Exposes the `getToken` + `subscribe` contract, so it can be bound to any reactive system.
  */
 const createSessionTokenStore = (): SessionTokenStore => {
-  let token = '';
-  let prevQuery: string | null | undefined;
-  let prevSelected: boolean | undefined;
-  const listeners = new Set<Listener>();
+	let token = "";
+	let prevQuery: string | null | undefined;
+	let prevSelected: boolean | undefined;
+	const listeners = new Set<Listener>();
 
-  const setToken = (next: string) => {
-    token = next;
-    for (const listener of listeners) {
-      listener(token);
-    }
-  };
+	const setToken = (next: string) => {
+		token = next;
+		for (const listener of listeners) {
+			listener(token);
+		}
+	};
 
-  const start = () => {
-    if (!token) {
-      setToken(generateToken());
-    }
-  };
+	const start = () => {
+		if (!token) {
+			setToken(generateToken());
+		}
+	};
 
-  const update = ({ searchQuery, placeDetailsId }: SessionTokenInput) => {
-    start();
-    const selected = Boolean(placeDetailsId);
-    // The session ends with the place selection: whatever happens next (selection cleared,
-    // query cleared or edited) belongs to a new session.
-    const sessionEnded = prevSelected === true && (!selected || searchQuery !== prevQuery);
-    prevQuery = searchQuery;
-    prevSelected = selected;
+	const update = ({ searchQuery, placeDetailsId }: SessionTokenInput) => {
+		start();
+		const selected = Boolean(placeDetailsId);
+		// The session ends with the place selection: whatever happens next (selection cleared,
+		// query cleared or edited) belongs to a new session.
+		const sessionEnded = prevSelected === true && (!selected || searchQuery !== prevQuery);
+		prevQuery = searchQuery;
+		prevSelected = selected;
 
-    if (sessionEnded) {
-      setToken(generateToken());
-    }
-  };
+		if (sessionEnded) {
+			setToken(generateToken());
+		}
+	};
 
-  const subscribe = (listener: Listener) => {
-    listeners.add(listener);
-    return () => {
-      listeners.delete(listener);
-    };
-  };
+	const subscribe = (listener: Listener) => {
+		listeners.add(listener);
+		return () => {
+			listeners.delete(listener);
+		};
+	};
 
-  return { getToken: () => token, start, update, subscribe };
+	return { getToken: () => token, start, update, subscribe };
 };
 
 export type { SessionTokenInput, SessionTokenStore };

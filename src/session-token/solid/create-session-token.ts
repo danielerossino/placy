@@ -1,5 +1,6 @@
-import { createEffect, createSignal, onCleanup } from 'solid-js';
-import { createSessionTokenStore, type SessionTokenInput } from '../../shared/session-token';
+import { createEffect, createSignal, onCleanup } from "solid-js";
+import type { SessionTokenInput } from "../../shared/session-token";
+import { createSessionTokenStore } from "../../shared/session-token";
 
 /**
  * SolidJS adapter for the session token store.
@@ -7,16 +8,16 @@ import { createSessionTokenStore, type SessionTokenInput } from '../../shared/se
  * @returns An accessor returning the current session token.
  */
 const createSessionToken = (input: () => SessionTokenInput) => {
-  const store = createSessionTokenStore();
-  const [sessionToken, setSessionToken] = createSignal(store.getToken());
+	const store = createSessionTokenStore();
+	const [sessionToken, setSessionToken] = createSignal(store.getToken());
 
-  onCleanup(store.subscribe(setSessionToken));
-  createEffect(
-    () => input(),
-    (value) => store.update(value),
-  );
+	onCleanup(store.subscribe(setSessionToken));
+	createEffect(
+		() => input(),
+		(value) => store.update(value)
+	);
 
-  return sessionToken;
+	return sessionToken;
 };
 
 export { createSessionToken };

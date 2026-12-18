@@ -1,29 +1,26 @@
 import { fetchAutocompleteInternal, parseAutocompleteResponse } from "../shared";
 import type { AutocompleteFunction, AutocompleteOptions, AutocompleteResponse } from "../types";
 
-
-
 export const fetchAutocomplete = (
 	input: string,
 	options: AutocompleteOptions & { signal?: AbortSignal }
 ): Promise<AutocompleteResponse[]> =>
 	fetchAutocompleteInternal(input, options)
-	.then((response) => {
-		if (!response.ok) {
-			throw new Error(`Places API responded with status ${response.status}`);
-		}
-		return response.json();
-	})
-    .then(parseAutocompleteResponse)
-    .catch((error) => {
-        throw new Error('Failed to fetch place suggestions', { cause: error });
-    });
+		.then((response) => {
+			if (!response.ok) {
+				throw new Error(`Places API responded with status ${response.status}`);
+			}
+			return response.json();
+		})
+		.then(parseAutocompleteResponse)
+		.catch((error) => {
+			throw new Error("Failed to fetch place suggestions", { cause: error });
+		});
 
 type PendingSuggestion = {
 	resolve: (value: AutocompleteResponse[]) => void;
 	reject: (reason: unknown) => void;
 };
-
 
 type AutocompleteState = {
 	timer?: ReturnType<typeof setTimeout>;

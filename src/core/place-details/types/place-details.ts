@@ -169,4 +169,4 @@ enum PlaceDetailsField {
 	WebsiteUri = "websiteUri",
 }
 
-export { PlaceDetailsField}
+export { PlaceDetailsField };

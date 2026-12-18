@@ -103,7 +103,11 @@ type PlaceResource = {
 	adrFormatAddress?: string;
 	allowsDogs?: boolean;
 	attributions?: { provider: string; providerUri: string }[];
-	businessStatus?: "OPERATIONAL" | "CLOSED_TEMPORARILY" | "CLOSED_PERMANENTLY" | "BUSINESS_STATUS_UNSPECIFIED";
+	businessStatus?:
+		| "OPERATIONAL"
+		| "CLOSED_TEMPORARILY"
+		| "CLOSED_PERMANENTLY"
+		| "BUSINESS_STATUS_UNSPECIFIED";
 	consumerAlert?: Record<string, unknown>;
 	containingPlaces?: PlaceReference[];
 	curbsidePickup?: boolean;
@@ -147,7 +151,11 @@ type PlaceResource = {
 	movedPlace?: string;
 	movedPlaceId?: string;
 	nationalPhoneNumber?: string;
-	navigationPoints?: { location?: LatLng; currentTime?: string; restrictedTravelModes?: string[] }[];
+	navigationPoints?: {
+		location?: LatLng;
+		currentTime?: string;
+		restrictedTravelModes?: string[];
+	}[];
 	neighborhoodSummary?: PlaceSummary;
 	openingDate?: { year: number; month: number; day: number };
 	outdoorSeating?: boolean;
@@ -222,15 +230,15 @@ type PlaceWithFields<F extends string> = {
 };
 
 export type {
-	PlaceResource,
-	PlaceWithFields,
-	PlaceDetailsFieldName,
-	LocalizedText,
-	LatLng,
-	Viewport,
 	AddressComponent,
-	PostalAddress,
+	LatLng,
+	LocalizedText,
 	OpeningHours,
 	Photo,
+	PlaceDetailsFieldName,
+	PlaceResource,
+	PlaceWithFields,
+	PostalAddress,
 	Review,
+	Viewport,
 };

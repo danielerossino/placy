@@ -128,15 +128,15 @@ type PlaceDetailReviews = {
 
 export type {
 	Coordinates,
-	PlaceDetailCoordinates,
-	PlaceDetailAddress,
-	PlaceDetailPostalAddress,
-	PlaceDetailContact,
-	TimeOfDay,
-	OpeningInterval,
 	DayOpeningHours,
+	OpeningInterval,
+	PlaceDetailAddress,
+	PlaceDetailContact,
+	PlaceDetailCoordinates,
 	PlaceDetailOpeningHours,
+	PlaceDetailPostalAddress,
 	PlaceDetailRestaurant,
 	PlaceDetailReview,
 	PlaceDetailReviews,
+	TimeOfDay,
 };

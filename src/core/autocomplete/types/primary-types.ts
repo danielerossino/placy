@@ -569,9 +569,7 @@ export const PrimaryTypes = {
 			PrimaryType.CoffeeRoastery,
 			PrimaryType.CoffeeStand,
 		],
-		Tea: [
-			PrimaryType.TeaHouse,
-		],
+		Tea: [PrimaryType.TeaHouse],
 		Bakery: [
 			PrimaryType.Bakery,
 			PrimaryType.PastryShop,
@@ -600,14 +598,8 @@ export const PrimaryTypes = {
 			PrimaryType.IrishPub,
 			PrimaryType.Gastropub,
 		],
-		Pizza: [
-			PrimaryType.PizzaRestaurant,
-			PrimaryType.PizzaDelivery,
-		],
-		Italian: [
-			PrimaryType.ItalianRestaurant,
-			PrimaryType.PizzaRestaurant,
-		],
+		Pizza: [PrimaryType.PizzaRestaurant, PrimaryType.PizzaDelivery],
+		Italian: [PrimaryType.ItalianRestaurant, PrimaryType.PizzaRestaurant],
 		Japanese: [
 			PrimaryType.JapaneseRestaurant,
 			PrimaryType.SushiRestaurant,
@@ -632,16 +624,9 @@ export const PrimaryTypes = {
 			PrimaryType.NorthIndianRestaurant,
 			PrimaryType.SouthIndianRestaurant,
 		],
-		Korean: [
-			PrimaryType.KoreanRestaurant,
-			PrimaryType.KoreanBarbecueRestaurant,
-		],
-		Thai: [
-			PrimaryType.ThaiRestaurant,
-		],
-		Vietnamese: [
-			PrimaryType.VietnameseRestaurant,
-		],
+		Korean: [PrimaryType.KoreanRestaurant, PrimaryType.KoreanBarbecueRestaurant],
+		Thai: [PrimaryType.ThaiRestaurant],
+		Vietnamese: [PrimaryType.VietnameseRestaurant],
 		Mexican: [
 			PrimaryType.MexicanRestaurant,
 			PrimaryType.TexMexRestaurant,
@@ -693,17 +678,9 @@ export const PrimaryTypes = {
 			PrimaryType.OysterBarRestaurant,
 			PrimaryType.FishAndChipsRestaurant,
 		],
-		Vegetarian: [
-			PrimaryType.VeganRestaurant,
-			PrimaryType.VegetarianRestaurant,
-		],
-		Restaurant: [
-			PrimaryType.Restaurant,
-		],
-		Winery: [
-			PrimaryType.Winery,
-			PrimaryType.Vineyard,
-		],
+		Vegetarian: [PrimaryType.VeganRestaurant, PrimaryType.VegetarianRestaurant],
+		Restaurant: [PrimaryType.Restaurant],
+		Winery: [PrimaryType.Winery, PrimaryType.Vineyard],
 	},
 
 	/** Stores, markets, and shopping centers. */
@@ -727,19 +704,9 @@ export const PrimaryTypes = {
 			PrimaryType.ShoeStore,
 			PrimaryType.SportswearStore,
 		],
-		Mall: [
-			PrimaryType.ShoppingMall,
-			PrimaryType.DepartmentStore,
-		],
-		Discount: [
-			PrimaryType.DiscountStore,
-			PrimaryType.WarehouseStore,
-			PrimaryType.ThriftStore,
-		],
-		Electronics: [
-			PrimaryType.ElectronicsStore,
-			PrimaryType.CellPhoneStore,
-		],
+		Mall: [PrimaryType.ShoppingMall, PrimaryType.DepartmentStore],
+		Discount: [PrimaryType.DiscountStore, PrimaryType.WarehouseStore, PrimaryType.ThriftStore],
+		Electronics: [PrimaryType.ElectronicsStore, PrimaryType.CellPhoneStore],
 		Home: [
 			PrimaryType.FurnitureStore,
 			PrimaryType.HomeGoodsStore,
@@ -747,61 +714,29 @@ export const PrimaryTypes = {
 			PrimaryType.HardwareStore,
 			PrimaryType.BuildingMaterialsStore,
 		],
-		BooksAndGifts: [
-			PrimaryType.BookStore,
-			PrimaryType.GiftShop,
-			PrimaryType.ToyStore,
-		],
-		Garden: [
-			PrimaryType.GardenCenter,
-		],
-		Liquor: [
-			PrimaryType.LiquorStore,
-		],
-		Pets: [
-			PrimaryType.PetStore,
-		],
-		Jewelry: [
-			PrimaryType.JewelryStore,
-		],
-		Cosmetics: [
-			PrimaryType.CosmeticsStore,
-		],
-		AutoParts: [
-			PrimaryType.AutoPartsStore,
-		],
-		Butcher: [
-			PrimaryType.ButcherShop,
-		],
-		AsianGrocery: [
-			PrimaryType.AsianGroceryStore,
-		],
+		BooksAndGifts: [PrimaryType.BookStore, PrimaryType.GiftShop, PrimaryType.ToyStore],
+		Garden: [PrimaryType.GardenCenter],
+		Liquor: [PrimaryType.LiquorStore],
+		Pets: [PrimaryType.PetStore],
+		Jewelry: [PrimaryType.JewelryStore],
+		Cosmetics: [PrimaryType.CosmeticsStore],
+		AutoParts: [PrimaryType.AutoPartsStore],
+		Butcher: [PrimaryType.ButcherShop],
+		AsianGrocery: [PrimaryType.AsianGroceryStore],
 	},
 
 	/** Clinics, pharmacies, hospitals, and wellness places. */
 	Health: {
-		Pharmacy: [
-			PrimaryType.Pharmacy,
-			PrimaryType.Drugstore,
-		],
+		Pharmacy: [PrimaryType.Pharmacy, PrimaryType.Drugstore],
 		Doctor: [
 			PrimaryType.Doctor,
 			PrimaryType.MedicalClinic,
 			PrimaryType.MedicalCenter,
 			PrimaryType.MedicalLab,
 		],
-		Dentist: [
-			PrimaryType.Dentist,
-			PrimaryType.DentalClinic,
-		],
-		Hospital: [
-			PrimaryType.Hospital,
-			PrimaryType.GeneralHospital,
-		],
-		Physio: [
-			PrimaryType.Physiotherapist,
-			PrimaryType.Chiropractor,
-		],
+		Dentist: [PrimaryType.Dentist, PrimaryType.DentalClinic],
+		Hospital: [PrimaryType.Hospital, PrimaryType.GeneralHospital],
+		Physio: [PrimaryType.Physiotherapist, PrimaryType.Chiropractor],
 		Spa: [
 			PrimaryType.Spa,
 			PrimaryType.Massage,
@@ -809,12 +744,8 @@ export const PrimaryTypes = {
 			PrimaryType.Sauna,
 			PrimaryType.WellnessCenter,
 		],
-		Skin: [
-			PrimaryType.SkinCareClinic,
-		],
-		Yoga: [
-			PrimaryType.YogaStudio,
-		],
+		Skin: [PrimaryType.SkinCareClinic],
+		Yoga: [PrimaryType.YogaStudio],
 	},
 
 	/** Hotels, hostels, campgrounds, and other lodging. */
@@ -833,21 +764,10 @@ export const PrimaryTypes = {
 			PrimaryType.PrivateGuestRoom,
 			PrimaryType.Cottage,
 		],
-		Hostel: [
-			PrimaryType.Hostel,
-		],
-		Camping: [
-			PrimaryType.Campground,
-			PrimaryType.CampingCabin,
-			PrimaryType.RvPark,
-		],
-		JapaneseInn: [
-			PrimaryType.JapaneseInn,
-			PrimaryType.BudgetJapaneseInn,
-		],
-		Farmstay: [
-			PrimaryType.Farmstay,
-		],
+		Hostel: [PrimaryType.Hostel],
+		Camping: [PrimaryType.Campground, PrimaryType.CampingCabin, PrimaryType.RvPark],
+		JapaneseInn: [PrimaryType.JapaneseInn, PrimaryType.BudgetJapaneseInn],
+		Farmstay: [PrimaryType.Farmstay],
 	},
 
 	/** Vehicles, parking, and transit. */
@@ -858,105 +778,38 @@ export const PrimaryTypes = {
 			PrimaryType.ParkingLot,
 			PrimaryType.ParkAndRide,
 		],
-		Gas: [
-			PrimaryType.GasStation,
-		],
-		EvCharging: [
-			PrimaryType.ElectricVehicleChargingStation,
-			PrimaryType.EbikeChargingStation,
-		],
-		CarService: [
-			PrimaryType.CarRepair,
-			PrimaryType.CarWash,
-			PrimaryType.TireShop,
-		],
-		CarDealer: [
-			PrimaryType.CarDealer,
-			PrimaryType.CarRental,
-			PrimaryType.TruckDealer,
-		],
-		Bus: [
-			PrimaryType.BusStop,
-			PrimaryType.BusStation,
-		],
+		Gas: [PrimaryType.GasStation],
+		EvCharging: [PrimaryType.ElectricVehicleChargingStation, PrimaryType.EbikeChargingStation],
+		CarService: [PrimaryType.CarRepair, PrimaryType.CarWash, PrimaryType.TireShop],
+		CarDealer: [PrimaryType.CarDealer, PrimaryType.CarRental, PrimaryType.TruckDealer],
+		Bus: [PrimaryType.BusStop, PrimaryType.BusStation],
 		Rail: [
 			PrimaryType.TrainStation,
 			PrimaryType.SubwayStation,
 			PrimaryType.LightRailStation,
 			PrimaryType.TramStop,
 		],
-		Ferry: [
-			PrimaryType.FerryTerminal,
-			PrimaryType.FerryService,
-		],
-		TransitHub: [
-			PrimaryType.TransitStation,
-			PrimaryType.TransitStop,
-			PrimaryType.TransitDepot,
-		],
-		Airport: [
-			PrimaryType.Airport,
-			PrimaryType.InternationalAirport,
-		],
-		Heliport: [
-			PrimaryType.Heliport,
-			PrimaryType.Airstrip,
-		],
-		Taxi: [
-			PrimaryType.TaxiStand,
-			PrimaryType.TaxiService,
-		],
-		BikeShare: [
-			PrimaryType.BikeSharingStation,
-		],
-		RestStop: [
-			PrimaryType.RestStop,
-			PrimaryType.TruckStop,
-		],
+		Ferry: [PrimaryType.FerryTerminal, PrimaryType.FerryService],
+		TransitHub: [PrimaryType.TransitStation, PrimaryType.TransitStop, PrimaryType.TransitDepot],
+		Airport: [PrimaryType.Airport, PrimaryType.InternationalAirport],
+		Heliport: [PrimaryType.Heliport, PrimaryType.Airstrip],
+		Taxi: [PrimaryType.TaxiStand, PrimaryType.TaxiService],
+		BikeShare: [PrimaryType.BikeSharingStation],
+		RestStop: [PrimaryType.RestStop, PrimaryType.TruckStop],
 	},
 
 	/** Gyms, stadiums, and sports facilities. */
 	Sports: {
-		Gym: [
-			PrimaryType.Gym,
-			PrimaryType.FitnessCenter,
-		],
-		Golf: [
-			PrimaryType.GolfCourse,
-			PrimaryType.IndoorGolfCourse,
-		],
-		Stadium: [
-			PrimaryType.Stadium,
-			PrimaryType.Arena,
-			PrimaryType.SportsComplex,
-		],
-		SportsClub: [
-			PrimaryType.SportsClub,
-			PrimaryType.SportsSchool,
-			PrimaryType.SportsCoaching,
-		],
-		Courts: [
-			PrimaryType.TennisCourt,
-			PrimaryType.AthleticField,
-		],
-		Swimming: [
-			PrimaryType.SwimmingPool,
-		],
-		IceRink: [
-			PrimaryType.IceSkatingRink,
-		],
-		Playground: [
-			PrimaryType.Playground,
-			PrimaryType.IndoorPlayground,
-		],
-		Ski: [
-			PrimaryType.SkiResort,
-		],
-		Fishing: [
-			PrimaryType.FishingPier,
-			PrimaryType.FishingPond,
-			PrimaryType.FishingCharter,
-		],
+		Gym: [PrimaryType.Gym, PrimaryType.FitnessCenter],
+		Golf: [PrimaryType.GolfCourse, PrimaryType.IndoorGolfCourse],
+		Stadium: [PrimaryType.Stadium, PrimaryType.Arena, PrimaryType.SportsComplex],
+		SportsClub: [PrimaryType.SportsClub, PrimaryType.SportsSchool, PrimaryType.SportsCoaching],
+		Courts: [PrimaryType.TennisCourt, PrimaryType.AthleticField],
+		Swimming: [PrimaryType.SwimmingPool],
+		IceRink: [PrimaryType.IceSkatingRink],
+		Playground: [PrimaryType.Playground, PrimaryType.IndoorPlayground],
+		Ski: [PrimaryType.SkiResort],
+		Fishing: [PrimaryType.FishingPier, PrimaryType.FishingPond, PrimaryType.FishingCharter],
 	},
 
 	/** Parks, museums, nightlife, and other places to visit. */
@@ -975,17 +828,8 @@ export const PrimaryTypes = {
 			PrimaryType.WildlifePark,
 			PrimaryType.WildlifeRefuge,
 		],
-		Water: [
-			PrimaryType.Beach,
-			PrimaryType.Lake,
-			PrimaryType.River,
-			PrimaryType.Island,
-		],
-		Viewpoint: [
-			PrimaryType.ScenicSpot,
-			PrimaryType.ObservationDeck,
-			PrimaryType.MountainPeak,
-		],
+		Water: [PrimaryType.Beach, PrimaryType.Lake, PrimaryType.River, PrimaryType.Island],
+		Viewpoint: [PrimaryType.ScenicSpot, PrimaryType.ObservationDeck, PrimaryType.MountainPeak],
 		Museum: [
 			PrimaryType.Museum,
 			PrimaryType.ArtMuseum,
@@ -1007,9 +851,7 @@ export const PrimaryTypes = {
 			PrimaryType.PhilharmonicHall,
 			PrimaryType.Amphitheatre,
 		],
-		Cinema: [
-			PrimaryType.MovieTheater,
-		],
+		Cinema: [PrimaryType.MovieTheater],
 		Nightlife: [
 			PrimaryType.NightClub,
 			PrimaryType.Karaoke,
@@ -1043,24 +885,13 @@ export const PrimaryTypes = {
 			PrimaryType.Mosque,
 			PrimaryType.Synagogue,
 		],
-		Temple: [
-			PrimaryType.BuddhistTemple,
-			PrimaryType.HinduTemple,
-			PrimaryType.ShintoShrine,
-		],
-		Plaza: [
-			PrimaryType.Plaza,
-			PrimaryType.TownSquare,
-		],
+		Temple: [PrimaryType.BuddhistTemple, PrimaryType.HinduTemple, PrimaryType.ShintoShrine],
+		Plaza: [PrimaryType.Plaza, PrimaryType.TownSquare],
 	},
 
 	/** Personal and professional services. */
 	Service: {
-		Hair: [
-			PrimaryType.HairSalon,
-			PrimaryType.HairCare,
-			PrimaryType.BarberShop,
-		],
+		Hair: [PrimaryType.HairSalon, PrimaryType.HairCare, PrimaryType.BarberShop],
 		Beauty: [
 			PrimaryType.BeautySalon,
 			PrimaryType.NailSalon,
@@ -1074,60 +905,31 @@ export const PrimaryTypes = {
 			PrimaryType.RoofingContractor,
 			PrimaryType.GeneralContractor,
 		],
-		Locksmith: [
-			PrimaryType.Locksmith,
-		],
-		Pets: [
-			PrimaryType.VeterinaryCare,
-			PrimaryType.PetCare,
-			PrimaryType.PetBoardingService,
-		],
+		Locksmith: [PrimaryType.Locksmith],
+		Pets: [PrimaryType.VeterinaryCare, PrimaryType.PetCare, PrimaryType.PetBoardingService],
 		Professional: [
 			PrimaryType.Lawyer,
 			PrimaryType.Accounting,
 			PrimaryType.InsuranceAgency,
 			PrimaryType.RealEstateAgency,
 		],
-		Bank: [
-			PrimaryType.Bank,
-			PrimaryType.Atm,
-		],
-		Laundry: [
-			PrimaryType.Laundry,
-			PrimaryType.Tailor,
-		],
+		Bank: [PrimaryType.Bank, PrimaryType.Atm],
+		Laundry: [PrimaryType.Laundry, PrimaryType.Tailor],
 		Travel: [
 			PrimaryType.TravelAgency,
 			PrimaryType.TourAgency,
 			PrimaryType.TouristInformationCenter,
 		],
-		Shipping: [
-			PrimaryType.CourierService,
-			PrimaryType.ShippingService,
-		],
-		Florist: [
-			PrimaryType.Florist,
-		],
-		Childcare: [
-			PrimaryType.ChildCareAgency,
-		],
-		Funeral: [
-			PrimaryType.FuneralHome,
-			PrimaryType.Cemetery,
-		],
-		Moving: [
-			PrimaryType.MovingCompany,
-			PrimaryType.Storage,
-		],
+		Shipping: [PrimaryType.CourierService, PrimaryType.ShippingService],
+		Florist: [PrimaryType.Florist],
+		Childcare: [PrimaryType.ChildCareAgency],
+		Funeral: [PrimaryType.FuneralHome, PrimaryType.Cemetery],
+		Moving: [PrimaryType.MovingCompany, PrimaryType.Storage],
 	},
 
 	/** Schools, offices, government, and housing. */
 	Civic: {
-		Office: [
-			PrimaryType.CorporateOffice,
-			PrimaryType.BusinessCenter,
-			PrimaryType.CoworkingSpace,
-		],
+		Office: [PrimaryType.CorporateOffice, PrimaryType.BusinessCenter, PrimaryType.CoworkingSpace],
 		School: [
 			PrimaryType.School,
 			PrimaryType.PrimarySchool,
@@ -1140,9 +942,7 @@ export const PrimaryTypes = {
 			PrimaryType.ResearchInstitute,
 			PrimaryType.AcademicDepartment,
 		],
-		Library: [
-			PrimaryType.Library,
-		],
+		Library: [PrimaryType.Library],
 		Government: [
 			PrimaryType.CityHall,
 			PrimaryType.GovernmentOffice,
@@ -1150,26 +950,15 @@ export const PrimaryTypes = {
 			PrimaryType.Courthouse,
 			PrimaryType.Embassy,
 		],
-		Safety: [
-			PrimaryType.Police,
-			PrimaryType.NeighborhoodPoliceStation,
-			PrimaryType.FireStation,
-		],
-		Post: [
-			PrimaryType.PostOffice,
-		],
+		Safety: [PrimaryType.Police, PrimaryType.NeighborhoodPoliceStation, PrimaryType.FireStation],
+		Post: [PrimaryType.PostOffice],
 		Housing: [
 			PrimaryType.ApartmentBuilding,
 			PrimaryType.ApartmentComplex,
 			PrimaryType.CondominiumComplex,
 			PrimaryType.HousingComplex,
 		],
-		Farm: [
-			PrimaryType.Farm,
-			PrimaryType.Ranch,
-		],
-		Restroom: [
-			PrimaryType.PublicBathroom,
-		],
+		Farm: [PrimaryType.Farm, PrimaryType.Ranch],
+		Restroom: [PrimaryType.PublicBathroom],
 	},
 } as const satisfies Record<string, Record<string, PrimaryTypePreset>>;

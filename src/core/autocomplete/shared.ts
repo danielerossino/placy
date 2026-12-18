@@ -1,5 +1,8 @@
 import type { AutocompleteOptions, AutocompleteResponse } from "./types";
-import type { OriginalPlacePredictionsResponse, OriginalQueryPredictionsResponse } from "./types/responses";
+import type {
+	OriginalPlacePredictionsResponse,
+	OriginalQueryPredictionsResponse,
+} from "./types/responses";
 
 const placesApiOrigin = "https://places.googleapis.com/v1";
 
@@ -30,53 +33,57 @@ const parseMatches = (matches?: { startOffset?: number; endOffset: number }[]) =
 
 const parseAutocompleteResponse = (
 	response: OriginalPlacePredictionsResponse | OriginalQueryPredictionsResponse
-): AutocompleteResponse[] => {
-	return (response.suggestions ?? []).flatMap((item): AutocompleteResponse[] => {
+): AutocompleteResponse[] =>
+	(response.suggestions ?? []).flatMap((item): AutocompleteResponse[] => {
 		if (item.placePrediction) {
 			const { placeId, text, structuredFormat } = item.placePrediction;
-			return [{
-				type: "place",
-				placeId,
-				text: text.text,
-				structuredFormat: {
-					mainText: structuredFormat.mainText.text,
-					mainTextMatches: parseMatches(structuredFormat.mainText.matches),
-					secondaryText: structuredFormat.secondaryText?.text ?? '',
+			return [
+				{
+					type: "place",
+					placeId,
+					text: text.text,
+					structuredFormat: {
+						mainText: structuredFormat.mainText.text,
+						mainTextMatches: parseMatches(structuredFormat.mainText.matches),
+						secondaryText: structuredFormat.secondaryText?.text ?? "",
+					},
 				},
-			}];
+			];
 		}
 		if (item.queryPrediction) {
 			const { text, structuredFormat } = item.queryPrediction;
-			return [{
-				type: "query",
-				text: text.text,
-				structuredFormat: {
-					mainText: structuredFormat.mainText.text,
-					mainTextMatches: parseMatches(structuredFormat.mainText.matches),
-					secondaryText: structuredFormat.secondaryText?.text ?? '',
+			return [
+				{
+					type: "query",
+					text: text.text,
+					structuredFormat: {
+						mainText: structuredFormat.mainText.text,
+						mainTextMatches: parseMatches(structuredFormat.mainText.matches),
+						secondaryText: structuredFormat.secondaryText?.text ?? "",
+					},
 				},
-			}];
+			];
 		}
 		return [];
 	});
-}
 
-
-const fetchAutocompleteInternal = (input: string, options: AutocompleteOptions) => {
-    return fetch(`${placesApiOrigin}/places:autocomplete`, {
+const fetchAutocompleteInternal = (input: string, options: AutocompleteOptions) =>
+	fetch(`${placesApiOrigin}/places:autocomplete`, {
 		method: "POST",
 		headers: {
 			"Content-Type": "application/json",
 			"X-Goog-Api-Key": options.apiKey,
-            "X-Goog-FieldMask": options.includeQueryPredictions ? queryPredictionsMask : placePredictionsMask,
+			"X-Goog-FieldMask": options.includeQueryPredictions
+				? queryPredictionsMask
+				: placePredictionsMask,
 		},
 		body: JSON.stringify({
 			input,
-			sessionToken: options.sessionToken ?? '',
+			sessionToken: options.sessionToken ?? "",
 			languageCode: options.languageCode,
 			includedRegionCodes: options.includedRegionCodes,
 			includedPrimaryTypes: options.includedPrimaryTypes,
-            includeFutureOpeningBusinesses: options.includeFutureOpeningBusinesses ?? false,
+			includeFutureOpeningBusinesses: options.includeFutureOpeningBusinesses ?? false,
 			includeQueryPredictions: options.includeQueryPredictions ?? false,
 			locationBias: options.locationBias,
 			locationRestriction: options.locationRestriction,
@@ -86,6 +93,5 @@ const fetchAutocompleteInternal = (input: string, options: AutocompleteOptions) 
 			origin: options.origin,
 		}),
 	});
-}
 
-export { parseAutocompleteResponse, fetchAutocompleteInternal };
+export { fetchAutocompleteInternal, parseAutocompleteResponse };

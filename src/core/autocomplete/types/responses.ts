@@ -1,22 +1,22 @@
 interface PlacePredictionResponse {
-	type: "place";
 	placeId: string;
-	text: string;
 	structuredFormat: {
-		mainText: string
-		mainTextMatches?: { startOffset: number; endOffset: number }[]
-		secondaryText?: string
+		mainText: string;
+		mainTextMatches?: { startOffset: number; endOffset: number }[];
+		secondaryText?: string;
 	};
+	text: string;
+	type: "place";
 }
 
 interface QueryPredictionResponse {
-	type: "query";
-	text: string;
 	structuredFormat: {
-		mainText: string
-		mainTextMatches?: { startOffset: number; endOffset: number }[]
-		secondaryText?: string
+		mainText: string;
+		mainTextMatches?: { startOffset: number; endOffset: number }[];
+		secondaryText?: string;
 	};
+	text: string;
+	type: "query";
 }
 
 /** Any suggestion returned by `autocomplete`. Narrow it with `type`. */
@@ -42,6 +42,7 @@ interface OriginalPlacePrediction {
 }
 
 interface OriginalQueryPrediction {
+	placePrediction?: never;
 	queryPrediction: {
 		text: {
 			text: string;
@@ -57,7 +58,6 @@ interface OriginalQueryPrediction {
 			};
 		};
 	};
-	placePrediction?: never;
 }
 
 /** Raw response of Google Places API (New) `places:autocomplete` without `includeQueryPredictions`. */
@@ -72,8 +72,8 @@ interface OriginalQueryPredictionsResponse {
 
 export type {
 	AutocompleteResponse,
-	PlacePredictionResponse,
-	QueryPredictionResponse,
 	OriginalPlacePredictionsResponse,
 	OriginalQueryPredictionsResponse,
+	PlacePredictionResponse,
+	QueryPredictionResponse,
 };

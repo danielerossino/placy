@@ -1,1 +1,1 @@
-export * from './use-place-details';
+export * from "./use-place-details";
