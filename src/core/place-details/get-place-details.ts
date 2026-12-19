@@ -1,16 +1,11 @@
 import { createGlocusError, GlocusError } from "../../shared/errors";
-import type { GetPlaceDetailsOptions, PlaceDetails, PlaceDetailsFieldMask } from "./types";
-import { PlaceDetailsPreset } from "./types";
+import type { PlaceFieldMask } from "../../shared/types";
+import { buildFieldMask } from "../../shared/types";
+import type { GetPlaceDetailsOptions, PlaceDetails } from "./types";
 
 const placesApiOrigin = "https://places.googleapis.com/v1";
 
-const buildMask = (fieldMask: PlaceDetailsFieldMask): string => {
-	const fields: readonly string[] =
-		typeof fieldMask === "string" ? PlaceDetailsPreset[fieldMask] : fieldMask;
-	return [...new Set(fields)].join(",");
-};
-
-const getPlaceDetails = async <const M extends PlaceDetailsFieldMask>(
+const getPlaceDetails = async <const M extends PlaceFieldMask>(
 	placeId: string,
 	options: GetPlaceDetailsOptions<M>
 ): Promise<PlaceDetails<M>> => {
@@ -23,7 +18,7 @@ const getPlaceDetails = async <const M extends PlaceDetailsFieldMask>(
 		response = await fetch(`${placesApiOrigin}/places/${encodeURIComponent(placeId)}?${params}`, {
 			headers: {
 				"X-Goog-Api-Key": apiKey,
-				"X-Goog-FieldMask": buildMask(fieldMask),
+				"X-Goog-FieldMask": buildFieldMask(fieldMask),
 			},
 		});
 	} catch (error) {

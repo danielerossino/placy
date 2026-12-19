@@ -535,6 +535,47 @@ export enum PrimaryType {
 type PrimaryTypeName = `${PrimaryType}`;
 type PlaceTypeCollectionName = `${PlaceTypeCollection}`;
 
+type TableBPlaceType =
+	| PrimaryType.AdministrativeAreaLevel3
+	| PrimaryType.AdministrativeAreaLevel4
+	| PrimaryType.AdministrativeAreaLevel5
+	| PrimaryType.AdministrativeAreaLevel6
+	| PrimaryType.AdministrativeAreaLevel7
+	| PrimaryType.Archipelago
+	| PrimaryType.ColloquialArea
+	| PrimaryType.Continent
+	| PrimaryType.Establishment
+	| PrimaryType.Finance
+	| PrimaryType.Food
+	| PrimaryType.GeneralContractor
+	| PrimaryType.Geocode
+	| PrimaryType.Health
+	| PrimaryType.Intersection
+	| PrimaryType.Landmark
+	| PrimaryType.NaturalFeature
+	| PrimaryType.Neighborhood
+	| PrimaryType.PlaceOfWorship
+	| PrimaryType.PlusCode
+	| PrimaryType.PointOfInterest
+	| PrimaryType.Political
+	| PrimaryType.PostalCodePrefix
+	| PrimaryType.PostalCodeSuffix
+	| PrimaryType.PostalTown
+	| PrimaryType.Premise
+	| PrimaryType.Route
+	| PrimaryType.StreetAddress
+	| PrimaryType.Sublocality
+	| PrimaryType.SublocalityLevel1
+	| PrimaryType.SublocalityLevel2
+	| PrimaryType.SublocalityLevel3
+	| PrimaryType.SublocalityLevel4
+	| PrimaryType.SublocalityLevel5
+	| PrimaryType.Subpremise
+	| PrimaryType.TownSquare;
+
+/** Place types accepted as filters by Nearby Search. */
+export type TableAPlaceType = Exclude<PrimaryTypeName, `${TableBPlaceType}`>;
+
 /**
  * Filter for Autocomplete `includedPrimaryTypes`.
  * Either one to five primary types, or exactly one type collection.

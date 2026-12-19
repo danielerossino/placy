@@ -1,5 +1,5 @@
 /*
- * Simplified, serializable shapes returned by the formatters in `utilities/formatters.ts`.
+ * Simplified, serializable shapes returned by the formatters.
  * Missing data is always `undefined` (never an empty string); lists default to `[]`.
  */
 

@@ -1,5 +1,5 @@
+export * from "../../../shared/place-types";
 export * from "./options";
-export * from "./primary-types";
 export type {
 	AutocompleteResponse,
 	PlacePredictionResponse,

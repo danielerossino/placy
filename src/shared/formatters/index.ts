@@ -1,3 +1,12 @@
+import type { PlaceWithFields } from "../types";
+import {
+	DAYS_IN_WEEK,
+	flagsToList,
+	formatTime,
+	getComponent,
+	matchWeekdayDescriptions,
+	moneyToNumber,
+} from "./helpers";
 import type {
 	DayOpeningHours,
 	OpeningInterval,
@@ -8,16 +17,7 @@ import type {
 	PlaceDetailPostalAddress,
 	PlaceDetailRestaurant,
 	PlaceDetailReviews,
-	PlaceWithFields,
-} from "../types";
-import {
-	DAYS_IN_WEEK,
-	flagsToList,
-	formatTime,
-	getComponent,
-	matchWeekdayDescriptions,
-	moneyToNumber,
-} from "./helpers";
+} from "./types";
 
 /**
  * Fields a formatter reads. `Req` must be part of the field mask (their keys
@@ -44,7 +44,7 @@ type CoordinatesInput = Input<"location", "viewport">;
  * - `location`
  * - `viewport`
  *
- * (or `PlaceDetailsPreset.coordinates` that includes both)
+ * (or `PlacePreset.coordinates` that includes both)
  *
  */
 const formatToCoordinates = (place: CoordinatesInput): PlaceDetailCoordinates | undefined => {
@@ -75,7 +75,7 @@ type AddressInput = Input<"addressComponents", "formattedAddress" | "location">;
  * - `formattedAddress`
  * - `location`
  *
- * (or `PlaceDetailsPreset.address` that includes all of them)
+ * (or `PlacePreset.address` that includes all of them)
  *
  */
 const formatToAddress = (place: AddressInput): PlaceDetailAddress => {
@@ -108,7 +108,7 @@ type PostalAddressInput = Input<"postalAddress">;
  * The place needs the maskFields:
  * - `postalAddress`
  *
- * (or `PlaceDetailsPreset.address` that includes it)
+ * (or `PlacePreset.address` that includes it)
  *
  */
 const formatToPostalAddress = (place: PostalAddressInput): PlaceDetailPostalAddress | undefined => {
@@ -141,7 +141,7 @@ type ContactInput = Input<"nationalPhoneNumber" | "internationalPhoneNumber" | "
  * - `internationalPhoneNumber`
  * - `websiteUri`
  *
- * (or `PlaceDetailsPreset.contact` that includes both)
+ * (or `PlacePreset.contact` that includes both)
  *
  */
 const formatToContact = (place: ContactInput): PlaceDetailContact => ({
@@ -191,7 +191,7 @@ const applyWeekdayDescriptions = (
  * - `regularOpeningHours`
  * - `currentOpeningHours`
  *
- * (or `PlaceDetailsPreset.contact` that includes both)
+ * (or `PlacePreset.contact` that includes both)
  *
  * Pass the request's `languageCode` in `options` so that the localized
  * descriptions are attached to the right day.
@@ -259,7 +259,7 @@ type ReviewsInput = Input<"reviews", "rating" | "userRatingCount" | "reviewSumma
  * - `userRatingCount`
  * - `reviewSummary`
  *
- * (or `PlaceDetailsPreset.reviews` that includes all of them)
+ * (or `PlacePreset.reviews` that includes all of them)
  *
  */
 const formatToReviews = (place: ReviewsInput): PlaceDetailReviews => ({
@@ -362,7 +362,7 @@ const PRICE_LEVELS: Record<string, number> = {
  * - `paymentOptions`
  * - `parkingOptions`
  *
- * (or `PlaceDetailsPreset.restaurant` that includes all of them)
+ * (or `PlacePreset.restaurant` that includes all of them)
  *
  * Pass the request's `languageCode` in `options` so that the localized
  * opening hours descriptions are attached to the right day.
@@ -475,6 +475,7 @@ const formatToRestaurant = (
 	};
 };
 
+export type * from "./types";
 export {
 	formatToAddress,
 	formatToContact,

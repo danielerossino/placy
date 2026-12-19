@@ -1,21 +1,11 @@
-import type { IncludedPrimaryTypes, PrimaryType, PrimaryTypes } from "./primary-types";
+import type { IncludedPrimaryTypes, PrimaryType, PrimaryTypes } from "../../../shared/place-types";
+import type { CircleLocation, GeoCoordinates } from "../../../shared/types";
 import type { AutocompleteResponse, PlacePredictionResponse } from "./responses";
-
-interface GeoCoordinates {
-	latitude: number;
-	longitude: number;
-}
 
 interface SquareLocation {
 	rectangle: {
 		low: GeoCoordinates;
 		high: GeoCoordinates;
-	};
-}
-interface CircleLocation {
-	circle: {
-		center: GeoCoordinates;
-		radius: number;
 	};
 }
 

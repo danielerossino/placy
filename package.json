@@ -41,6 +41,22 @@
     "./place-details": {
       "types": "./dist/place-details.d.mts",
       "import": "./dist/place-details.mjs"
+    },
+    "./nearby-search": {
+      "types": "./dist/nearby-search.d.mts",
+      "import": "./dist/nearby-search.mjs"
+    },
+    "./nearby-search/client": {
+      "types": "./dist/nearby-search/client.d.mts",
+      "import": "./dist/nearby-search/client.mjs"
+    },
+    "./nearby-search/server": {
+      "types": "./dist/nearby-search/server.d.mts",
+      "import": "./dist/nearby-search/server.mjs"
+    },
+    "./formatters": {
+      "types": "./dist/formatters.d.mts",
+      "import": "./dist/formatters.mjs"
     }
   },
   "files": [
