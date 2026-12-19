@@ -10,7 +10,7 @@ export default {
 				"feat",
 				"fix",
 				"test",
-				"ref",
+				"chore",
 				"refactor",
 				"revert",
 				"security",

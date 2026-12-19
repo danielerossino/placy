@@ -1,35 +1,56 @@
 {
-  "name": "locus",
+  "name": "glocus",
+  "version": "0.1.0",
   "sideEffects": false,
   "type": "module",
   "exports": {
     "./react": {
       "types": "./dist/react.d.mts",
-      "import": "./dist/react.mjs"
+      "import": "./dist/react.mjs",
+      "require": "./dist/react.cjs"
     },
     "./solid": {
       "types": "./dist/solid.d.mts",
-      "import": "./dist/solid.mjs"
+      "import": "./dist/solid.mjs",
+      "require": "./dist/solid.cjs"
     },
     "./vue": {
       "types": "./dist/vue.d.mts",
-      "import": "./dist/vue.mjs"
+      "import": "./dist/vue.mjs",
+      "require": "./dist/vue.cjs"
     },
     "./svelte": {
       "types": "./dist/svelte.d.mts",
-      "import": "./dist/svelte.mjs"
+      "import": "./dist/svelte.mjs",
+      "require": "./dist/svelte.cjs"
     },
     "./autocomplete": {
       "types": "./dist/autocomplete.d.mts",
-      "import": "./dist/autocomplete.mjs"
+      "import": "./dist/autocomplete.mjs",
+      "require": "./dist/autocomplete.cjs"
+    },
+    "./autocomplete/client": {
+      "types": "./dist/autocomplete/client.d.mts",
+      "import": "./dist/autocomplete/client.mjs",
+      "require": "./dist/autocomplete/client.cjs"
+    },
+    "./autocomplete/server": {
+      "types": "./dist/autocomplete/server.d.mts",
+      "import": "./dist/autocomplete/server.mjs",
+      "require": "./dist/autocomplete/server.cjs"
     },
     "./place-details": {
       "types": "./dist/place-details.d.mts",
-      "import": "./dist/place-details.mjs"
+      "import": "./dist/place-details.mjs",
+      "require": "./dist/place-details.cjs"
     }
   },
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsdown",
+    "build:dev": "tsdown --watch",
     "check": "ultracite check",
     "fix": "ultracite fix",
     "format": "biome check --write",
