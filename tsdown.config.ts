@@ -12,5 +12,6 @@ export default defineConfig({
 		"place-details": "src/core/place-details/index.ts",
 	},
 	dts: true,
-	format: ["esm", "cjs"],
+	format: ["esm"],
+	publint: true,
 });

@@ -1,48 +1,46 @@
 {
   "name": "glocus",
   "version": "0.1.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RossiFire/locus.git"
+  },
+  "license": "MIT",
+  "publisher": "rossifire",
   "sideEffects": false,
   "type": "module",
   "exports": {
     "./react": {
       "types": "./dist/react.d.mts",
-      "import": "./dist/react.mjs",
-      "require": "./dist/react.cjs"
+      "import": "./dist/react.mjs"
     },
     "./solid": {
       "types": "./dist/solid.d.mts",
-      "import": "./dist/solid.mjs",
-      "require": "./dist/solid.cjs"
+      "import": "./dist/solid.mjs"
     },
     "./vue": {
       "types": "./dist/vue.d.mts",
-      "import": "./dist/vue.mjs",
-      "require": "./dist/vue.cjs"
+      "import": "./dist/vue.mjs"
     },
     "./svelte": {
       "types": "./dist/svelte.d.mts",
-      "import": "./dist/svelte.mjs",
-      "require": "./dist/svelte.cjs"
+      "import": "./dist/svelte.mjs"
     },
     "./autocomplete": {
       "types": "./dist/autocomplete.d.mts",
-      "import": "./dist/autocomplete.mjs",
-      "require": "./dist/autocomplete.cjs"
+      "import": "./dist/autocomplete.mjs"
     },
     "./autocomplete/client": {
       "types": "./dist/autocomplete/client.d.mts",
-      "import": "./dist/autocomplete/client.mjs",
-      "require": "./dist/autocomplete/client.cjs"
+      "import": "./dist/autocomplete/client.mjs"
     },
     "./autocomplete/server": {
       "types": "./dist/autocomplete/server.d.mts",
-      "import": "./dist/autocomplete/server.mjs",
-      "require": "./dist/autocomplete/server.cjs"
+      "import": "./dist/autocomplete/server.mjs"
     },
     "./place-details": {
       "types": "./dist/place-details.d.mts",
-      "import": "./dist/place-details.mjs",
-      "require": "./dist/place-details.cjs"
+      "import": "./dist/place-details.mjs"
     }
   },
   "files": [
@@ -73,6 +71,7 @@
     "@types/react": "^19.3.4",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.0",
+    "publint": "^0.3.25",
     "react": "^19.3.1",
     "solid-js": "^2.0.5",
     "svelte": "^5.61.1",
@@ -100,5 +99,8 @@
     "vue": {
       "optional": true
     }
+  },
+  "engines": {
+    "node": ">=26"
   }
 }
