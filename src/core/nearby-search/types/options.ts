@@ -4,7 +4,7 @@ import type { CircleLocation, PlaceFieldMask } from "../../../types";
 
 /**
  * The set of informations to retrieve about each place.
- * Either a preset name, or a list of fields (enum members or their string values).
+ * Either a preset name, or a list of fields.
  */
 type NearbySearchFieldMask = PlaceFieldMask;
 
@@ -37,7 +37,6 @@ type NearbySearchOptions<M extends NearbySearchFieldMask> = {
 	 * @example
 	 * ```ts
 	 * ['restaurant', 'cafe'] // passed as string
-	 * [PrimaryType.Gym] // Single type
 	 * PrimaryTypes.Attraction.Museum // Location type preset
 	 * ```
 	 *

@@ -3,7 +3,6 @@ import type {
 	LatLng,
 	OpeningHours,
 	Photo,
-	PlaceFieldName,
 	PostalAddress,
 	Review,
 	Viewport,
@@ -15,170 +14,88 @@ import type {
  *
  * @see https://developers.google.com/maps/documentation/places/web-service/data-fields
  */
-enum PlaceField {
-	/** Pro */
-	AccessibilityOptions = "accessibilityOptions",
-	/** Essentials */
-	AddressComponents = "addressComponents",
-	/** Essentials */
-	AddressDescriptor = "addressDescriptor",
-	/** Essentials */
-	AdrFormatAddress = "adrFormatAddress",
-	/** Enterprise + Atmosphere */
-	AllowsDogs = "allowsDogs",
-	/** Essentials (IDs Only) */
-	Attributions = "attributions",
-	/** Pro */
-	BusinessStatus = "businessStatus",
-	/** Essentials (IDs Only) */
-	ConsumerAlert = "consumerAlert",
-	/** Pro */
-	ContainingPlaces = "containingPlaces",
-	/** Enterprise + Atmosphere */
-	CurbsidePickup = "curbsidePickup",
-	/** Enterprise */
-	CurrentOpeningHours = "currentOpeningHours",
-	/** Enterprise */
-	CurrentSecondaryOpeningHours = "currentSecondaryOpeningHours",
-	/** Enterprise + Atmosphere */
-	Delivery = "delivery",
-	/** Enterprise + Atmosphere */
-	DineIn = "dineIn",
-	/** Pro */
-	DisplayName = "displayName",
-	/** Enterprise + Atmosphere */
-	EditorialSummary = "editorialSummary",
-	/** Pro */
-	Entrances = "entrances",
-	/** Enterprise + Atmosphere */
-	EvChargeAmenitySummary = "evChargeAmenitySummary",
-	/** Enterprise + Atmosphere */
-	EvChargeOptions = "evChargeOptions",
-	/** Essentials */
-	FormattedAddress = "formattedAddress",
-	/** Enterprise + Atmosphere */
-	FuelOptions = "fuelOptions",
-	/** Enterprise + Atmosphere */
-	GenerativeSummary = "generativeSummary",
-	/** Enterprise + Atmosphere */
-	GoodForChildren = "goodForChildren",
-	/** Enterprise + Atmosphere */
-	GoodForGroups = "goodForGroups",
-	/** Enterprise + Atmosphere */
-	GoodForWatchingSports = "goodForWatchingSports",
-	/** Pro */
-	GoogleMapsLinks = "googleMapsLinks",
-	/** Pro */
-	GoogleMapsTypeLabel = "googleMapsTypeLabel",
-	/** Pro */
-	GoogleMapsUri = "googleMapsUri",
-	/** Pro */
-	IconBackgroundColor = "iconBackgroundColor",
-	/** Pro */
-	IconMaskBaseUri = "iconMaskBaseUri",
-	/** Enterprise */
-	InternationalPhoneNumber = "internationalPhoneNumber",
-	/** Enterprise + Atmosphere */
-	LiveMusic = "liveMusic",
-	/** Essentials */
-	Location = "location",
-	/** Enterprise + Atmosphere */
-	MenuForChildren = "menuForChildren",
-	/** Essentials (IDs Only) */
-	MovedPlace = "movedPlace",
-	/** Essentials (IDs Only) */
-	MovedPlaceId = "movedPlaceId",
-	/** Essentials (IDs Only) */
-	Name = "name",
-	/** Enterprise */
-	NationalPhoneNumber = "nationalPhoneNumber",
-	/** Pro */
-	NavigationPoints = "navigationPoints",
-	/** Enterprise + Atmosphere */
-	NeighborhoodSummary = "neighborhoodSummary",
-	/** Pro */
-	OpeningDate = "openingDate",
-	/** Enterprise + Atmosphere */
-	OutdoorSeating = "outdoorSeating",
-	/** Enterprise + Atmosphere */
-	ParkingOptions = "parkingOptions",
-	/** Enterprise + Atmosphere */
-	PaymentOptions = "paymentOptions",
-	/** Essentials (IDs Only) */
-	Photos = "photos",
-	/** Essentials (IDs Only) */
-	Id = "id",
-	/** Essentials */
-	PlusCode = "plusCode",
-	/** Essentials */
-	PostalAddress = "postalAddress",
-	/** Enterprise */
-	PriceLevel = "priceLevel",
-	/** Enterprise */
-	PriceRange = "priceRange",
-	/** Pro */
-	PrimaryType = "primaryType",
-	/** Pro */
-	PrimaryTypeDisplayName = "primaryTypeDisplayName",
-	/** Pro */
-	PureServiceAreaBusiness = "pureServiceAreaBusiness",
-	/** Enterprise */
-	Rating = "rating",
-	/** Enterprise */
-	RegularOpeningHours = "regularOpeningHours",
-	/** Enterprise */
-	RegularSecondaryOpeningHours = "regularSecondaryOpeningHours",
-	/** Enterprise + Atmosphere */
-	Reservable = "reservable",
-	/** Enterprise + Atmosphere */
-	Restroom = "restroom",
-	/** Enterprise + Atmosphere */
-	Reviews = "reviews",
-	/** Enterprise + Atmosphere */
-	ReviewSummary = "reviewSummary",
-	/** Enterprise + Atmosphere */
-	RoutingSummaries = "routingSummaries",
-	/** Enterprise + Atmosphere */
-	ServesBeer = "servesBeer",
-	/** Enterprise + Atmosphere */
-	ServesBreakfast = "servesBreakfast",
-	/** Enterprise + Atmosphere */
-	ServesBrunch = "servesBrunch",
-	/** Enterprise + Atmosphere */
-	ServesCocktails = "servesCocktails",
-	/** Enterprise + Atmosphere */
-	ServesCoffee = "servesCoffee",
-	/** Enterprise + Atmosphere */
-	ServesDessert = "servesDessert",
-	/** Enterprise + Atmosphere */
-	ServesDinner = "servesDinner",
-	/** Enterprise + Atmosphere */
-	ServesLunch = "servesLunch",
-	/** Enterprise + Atmosphere */
-	ServesVegetarianFood = "servesVegetarianFood",
-	/** Enterprise + Atmosphere */
-	ServesWine = "servesWine",
-	/** Essentials */
-	ShortFormattedAddress = "shortFormattedAddress",
-	/** Pro */
-	SubDestinations = "subDestinations",
-	/** Essentials */
-	Types = "types",
-	/** Enterprise + Atmosphere */
-	Takeout = "takeout",
-	/** Pro */
-	TimeZone = "timeZone",
-	/** Enterprise */
-	TransitStation = "transitStation",
-	/** Enterprise */
-	UserRatingCount = "userRatingCount",
-	/** Pro */
-	UtcOffsetMinutes = "utcOffsetMinutes",
-	/** Essentials */
-	Viewport = "viewport",
-	/** Enterprise */
-	WebsiteUri = "websiteUri",
-}
+type PlaceField =
+	| "accessibilityOptions"
+	| "addressComponents"
+	| "addressDescriptor"
+	| "adrFormatAddress"
+	| "allowsDogs"
+	| "attributions"
+	| "businessStatus"
+	| "consumerAlert"
+	| "containingPlaces"
+	| "curbsidePickup"
+	| "currentOpeningHours"
+	| "currentSecondaryOpeningHours"
+	| "delivery"
+	| "dineIn"
+	| "displayName"
+	| "editorialSummary"
+	| "entrances"
+	| "evChargeAmenitySummary"
+	| "evChargeOptions"
+	| "formattedAddress"
+	| "fuelOptions"
+	| "generativeSummary"
+	| "goodForChildren"
+	| "goodForGroups"
+	| "goodForWatchingSports"
+	| "googleMapsLinks"
+	| "googleMapsTypeLabel"
+	| "googleMapsUri"
+	| "iconBackgroundColor"
+	| "iconMaskBaseUri"
+	| "internationalPhoneNumber"
+	| "liveMusic"
+	| "location"
+	| "menuForChildren"
+	| "movedPlace"
+	| "movedPlaceId"
+	| "name"
+	| "nationalPhoneNumber"
+	| "navigationPoints"
+	| "neighborhoodSummary"
+	| "openingDate"
+	| "outdoorSeating"
+	| "parkingOptions"
+	| "paymentOptions"
+	| "photos"
+	| "id"
+	| "plusCode"
+	| "postalAddress"
+	| "priceLevel"
+	| "priceRange"
+	| "primaryType"
+	| "primaryTypeDisplayName"
+	| "pureServiceAreaBusiness"
+	| "rating"
+	| "regularOpeningHours"
+	| "regularSecondaryOpeningHours"
+	| "reservable"
+	| "restroom"
+	| "reviews"
+	| "reviewSummary"
+	| "routingSummaries"
+	| "servesBeer"
+	| "servesBreakfast"
+	| "servesBrunch"
+	| "servesCocktails"
+	| "servesCoffee"
+	| "servesDessert"
+	| "servesDinner"
+	| "servesLunch"
+	| "servesVegetarianFood"
+	| "servesWine"
+	| "shortFormattedAddress"
+	| "subDestinations"
+	| "types"
+	| "takeout"
+	| "timeZone"
+	| "transitStation"
+	| "userRatingCount"
+	| "utcOffsetMinutes"
+	| "viewport"
+	| "websiteUri";
 
 /**
  * Shape of the JSON returned by the Places API (New) `places.get` endpoint.
@@ -338,7 +255,6 @@ type PlaceResource = {
 
 /**
  * Narrows {@link PlaceResource} to the requested fields only.
- * Accepts both enum members and their string values.
  *
  * Every requested field is a required key whose value may be `undefined`
  * (Google omits fields it has no data for).
@@ -353,59 +269,59 @@ type PlaceWithFields<F extends string, R = PlaceResource> = {
  * the response. The `join(",")` happens only when the request is built.
  */
 
-const coordinates = [PlaceField.Id, PlaceField.Location, PlaceField.Viewport] as const;
+const coordinates = ["id", "location", "viewport"] as const;
 
 const address = [
 	...coordinates,
-	PlaceField.FormattedAddress,
-	PlaceField.ShortFormattedAddress,
-	PlaceField.AddressComponents,
-	PlaceField.PostalAddress,
-	PlaceField.PlusCode,
-	PlaceField.Types,
+	"formattedAddress",
+	"shortFormattedAddress",
+	"addressComponents",
+	"postalAddress",
+	"plusCode",
+	"types",
 ] as const;
 
 const place = [
 	...address,
-	PlaceField.DisplayName,
-	PlaceField.PrimaryType,
-	PlaceField.PrimaryTypeDisplayName,
-	PlaceField.GoogleMapsTypeLabel,
-	PlaceField.IconMaskBaseUri,
-	PlaceField.IconBackgroundColor,
-	PlaceField.BusinessStatus,
-	PlaceField.GoogleMapsUri,
-	PlaceField.Photos,
-	PlaceField.UtcOffsetMinutes,
-	PlaceField.TimeZone,
+	"displayName",
+	"primaryType",
+	"primaryTypeDisplayName",
+	"googleMapsTypeLabel",
+	"iconMaskBaseUri",
+	"iconBackgroundColor",
+	"businessStatus",
+	"googleMapsUri",
+	"photos",
+	"utcOffsetMinutes",
+	"timeZone",
 ] as const;
 
 const navigation = [
-	PlaceField.Id,
-	PlaceField.DisplayName,
-	PlaceField.Location,
-	PlaceField.PostalAddress,
-	PlaceField.NavigationPoints,
-	PlaceField.Entrances,
-	PlaceField.AddressDescriptor,
-	PlaceField.SubDestinations,
-	PlaceField.GoogleMapsLinks,
+	"id",
+	"displayName",
+	"location",
+	"postalAddress",
+	"navigationPoints",
+	"entrances",
+	"addressDescriptor",
+	"subDestinations",
+	"googleMapsLinks",
 ] as const;
 
 const contact = [
 	...place,
-	PlaceField.NationalPhoneNumber,
-	PlaceField.InternationalPhoneNumber,
-	PlaceField.WebsiteUri,
-	PlaceField.RegularOpeningHours,
-	PlaceField.CurrentOpeningHours,
-	PlaceField.Rating,
-	PlaceField.UserRatingCount,
+	"nationalPhoneNumber",
+	"internationalPhoneNumber",
+	"websiteUri",
+	"regularOpeningHours",
+	"currentOpeningHours",
+	"rating",
+	"userRatingCount",
 ] as const;
 
 const secondaryOpeningHours = [
-	PlaceField.RegularSecondaryOpeningHours,
-	PlaceField.CurrentSecondaryOpeningHours,
+	"regularSecondaryOpeningHours",
+	"currentSecondaryOpeningHours",
 ] as const;
 
 /**
@@ -425,140 +341,137 @@ const PlacePreset = {
 	contact,
 	restaurant: [
 		...contact,
-		PlaceField.PriceLevel,
-		PlaceField.PriceRange,
-		PlaceField.Reservable,
-		PlaceField.DineIn,
-		PlaceField.Takeout,
-		PlaceField.Delivery,
-		PlaceField.CurbsidePickup,
-		PlaceField.OutdoorSeating,
-		PlaceField.ServesBreakfast,
-		PlaceField.ServesBrunch,
-		PlaceField.ServesLunch,
-		PlaceField.ServesDinner,
-		PlaceField.ServesCoffee,
-		PlaceField.ServesDessert,
-		PlaceField.ServesBeer,
-		PlaceField.ServesWine,
-		PlaceField.ServesCocktails,
-		PlaceField.ServesVegetarianFood,
-		PlaceField.MenuForChildren,
-		PlaceField.GoodForChildren,
-		PlaceField.GoodForGroups,
-		PlaceField.GoodForWatchingSports,
-		PlaceField.LiveMusic,
-		PlaceField.AllowsDogs,
-		PlaceField.PaymentOptions,
-		PlaceField.ParkingOptions,
-		PlaceField.EditorialSummary,
-		PlaceField.Reviews,
+		"priceLevel",
+		"priceRange",
+		"reservable",
+		"dineIn",
+		"takeout",
+		"delivery",
+		"curbsidePickup",
+		"outdoorSeating",
+		"servesBreakfast",
+		"servesBrunch",
+		"servesLunch",
+		"servesDinner",
+		"servesCoffee",
+		"servesDessert",
+		"servesBeer",
+		"servesWine",
+		"servesCocktails",
+		"servesVegetarianFood",
+		"menuForChildren",
+		"goodForChildren",
+		"goodForGroups",
+		"goodForWatchingSports",
+		"liveMusic",
+		"allowsDogs",
+		"paymentOptions",
+		"parkingOptions",
+		"editorialSummary",
+		"reviews",
 	],
 	publicVenue: [
 		...contact,
 		...secondaryOpeningHours,
-		PlaceField.EditorialSummary,
-		PlaceField.AccessibilityOptions,
-		PlaceField.Restroom,
-		PlaceField.GoodForChildren,
-		PlaceField.AllowsDogs,
-		PlaceField.ParkingOptions,
-		PlaceField.PaymentOptions,
-		PlaceField.Entrances,
-		PlaceField.ContainingPlaces,
-		PlaceField.SubDestinations,
-		PlaceField.Reviews,
+		"editorialSummary",
+		"accessibilityOptions",
+		"restroom",
+		"goodForChildren",
+		"allowsDogs",
+		"parkingOptions",
+		"paymentOptions",
+		"entrances",
+		"containingPlaces",
+		"subDestinations",
+		"reviews",
 	],
 	gym: [
 		...contact,
 		...secondaryOpeningHours,
-		PlaceField.AccessibilityOptions,
-		PlaceField.ParkingOptions,
-		PlaceField.PaymentOptions,
-		PlaceField.Restroom,
-		PlaceField.GoodForChildren,
-		PlaceField.OpeningDate,
+		"accessibilityOptions",
+		"parkingOptions",
+		"paymentOptions",
+		"restroom",
+		"goodForChildren",
+		"openingDate",
 	],
 	retail: [
 		...contact,
 		...secondaryOpeningHours,
-		PlaceField.PriceLevel,
-		PlaceField.PaymentOptions,
-		PlaceField.ParkingOptions,
-		PlaceField.AccessibilityOptions,
-		PlaceField.CurbsidePickup,
-		PlaceField.Delivery,
-		PlaceField.ContainingPlaces,
-		PlaceField.Restroom,
+		"priceLevel",
+		"paymentOptions",
+		"parkingOptions",
+		"accessibilityOptions",
+		"curbsidePickup",
+		"delivery",
+		"containingPlaces",
+		"restroom",
 	],
 	lodging: [
 		...contact,
-		PlaceField.PriceLevel,
-		PlaceField.PriceRange,
-		PlaceField.AllowsDogs,
-		PlaceField.ParkingOptions,
-		PlaceField.PaymentOptions,
-		PlaceField.AccessibilityOptions,
-		PlaceField.GoodForChildren,
-		PlaceField.EditorialSummary,
-		PlaceField.Reviews,
-		PlaceField.Entrances,
+		"priceLevel",
+		"priceRange",
+		"allowsDogs",
+		"parkingOptions",
+		"paymentOptions",
+		"accessibilityOptions",
+		"goodForChildren",
+		"editorialSummary",
+		"reviews",
+		"entrances",
 	],
 	health: [
 		...contact,
 		...secondaryOpeningHours,
-		PlaceField.AccessibilityOptions,
-		PlaceField.ParkingOptions,
-		PlaceField.PaymentOptions,
+		"accessibilityOptions",
+		"parkingOptions",
+		"paymentOptions",
 	],
 	fuel: [
 		...contact,
-		PlaceField.FuelOptions,
-		PlaceField.EvChargeOptions,
-		PlaceField.EvChargeAmenitySummary,
-		PlaceField.PaymentOptions,
-		PlaceField.Restroom,
-		PlaceField.NavigationPoints,
+		"fuelOptions",
+		"evChargeOptions",
+		"evChargeAmenitySummary",
+		"paymentOptions",
+		"restroom",
+		"navigationPoints",
 	],
 	transit: [
 		...place,
-		PlaceField.TransitStation,
-		PlaceField.RegularOpeningHours,
-		PlaceField.Entrances,
-		PlaceField.NavigationPoints,
-		PlaceField.AccessibilityOptions,
-		PlaceField.Restroom,
-		PlaceField.SubDestinations,
+		"transitStation",
+		"regularOpeningHours",
+		"entrances",
+		"navigationPoints",
+		"accessibilityOptions",
+		"restroom",
+		"subDestinations",
 	],
 	/** Reviews information for a specific place */
 	reviews: [
-		PlaceField.Id,
-		PlaceField.DisplayName,
-		PlaceField.Rating,
-		PlaceField.UserRatingCount,
-		PlaceField.Reviews,
-		PlaceField.ReviewSummary,
-		PlaceField.Photos,
-		PlaceField.GoogleMapsLinks,
+		"id",
+		"displayName",
+		"rating",
+		"userRatingCount",
+		"reviews",
+		"reviewSummary",
+		"photos",
+		"googleMapsLinks",
 	],
 	/** AI summary information for a specific place */
 	aiSummary: [
-		PlaceField.Id,
-		PlaceField.DisplayName,
-		PlaceField.GenerativeSummary,
-		PlaceField.ReviewSummary,
-		PlaceField.NeighborhoodSummary,
-		PlaceField.EditorialSummary,
+		"id",
+		"displayName",
+		"generativeSummary",
+		"reviewSummary",
+		"neighborhoodSummary",
+		"editorialSummary",
 	],
 } as const satisfies Record<string, readonly PlaceField[]>;
 
 type PlacePresetName = keyof typeof PlacePreset;
 
 /** Fields that can be requested in a field mask. */
-type MaskField = Exclude<
-	PlaceField | PlaceFieldName,
-	PlaceField.RoutingSummaries | "routingSummaries"
->;
+type MaskField = Exclude<PlaceField, "routingSummaries">;
 
 /** Extracts the union of requested fields from a field mask. */
 type FieldsOf<M extends PlacePresetName | readonly string[]> = M extends PlacePresetName
@@ -582,9 +495,10 @@ export type {
 	FieldsOf,
 	LocalizedText,
 	MaskField,
+	PlaceField,
 	PlacePresetName,
 	PlaceResource,
 	PlaceWithFields,
 	Xor,
 };
-export { buildFieldMask, PlaceField, PlacePreset };
+export { buildFieldMask, PlacePreset };

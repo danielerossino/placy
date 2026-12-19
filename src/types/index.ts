@@ -1,4 +1,4 @@
-import type { LocalizedText, MaskField, PlaceField, PlacePresetName } from "../shared/types";
+import type { LocalizedText, MaskField, PlacePresetName } from "../shared/types";
 
 type LatLng = { latitude: number; longitude: number };
 
@@ -76,12 +76,9 @@ type Review = {
 	googleMapsUri?: string;
 };
 
-/** Plain string literal version of {@link PlaceField}, e.g. `"displayName"`. */
-type PlaceFieldName = `${PlaceField}`;
-
 /**
  * The set of informations to retrieve about the place.
- * Either a preset name, or a list of fields (enum members or their string values).
+ * Either a preset name, or a list of fields.
  */
 type PlaceFieldMask = PlacePresetName | readonly MaskField[];
 
@@ -102,7 +99,6 @@ export type {
 	OpeningHours,
 	Photo,
 	PlaceFieldMask,
-	PlaceFieldName,
 	PostalAddress,
 	RectangleLocation,
 	Review,

@@ -10,18 +10,13 @@ import type {
 } from "../../../shared/types";
 import type { CircleLocation, RectangleLocation } from "../../../types";
 
-enum TextSearchPlaceField {
-	SearchUri = "searchUri",
-	DarkIconBackgroundColor = "darkIconBackgroundColor",
-}
+type TextSearchPlaceField = "searchUri" | "darkIconBackgroundColor";
 
-type TextSearchPlaceFieldName = `${TextSearchPlaceField}`;
-
-type TextSearchField = MaskField | TextSearchPlaceField | TextSearchPlaceFieldName;
+type TextSearchField = MaskField | TextSearchPlaceField;
 
 /**
  * The set of informations to retrieve about each place.
- * Either a preset name, or a list of fields (enum members or their string values).
+ * Either a preset name, or a list of fields.
  */
 type TextSearchFieldMask = PlacePresetName | readonly TextSearchField[];
 
@@ -67,15 +62,14 @@ type TextSearchLocationOptions = Xor<
 type TextSearchTypeOptions =
 	| {
 			/**
-			 * Results are biased towards places of this type.
+			 * Results are biased towards places of this type. Only one type is allowed.
 			 *
 			 * @example
 			 * ```ts
-			 * 'restaurant' // passed as string
-			 * PrimaryType.Gym
+			 * 'restaurant'
 			 * ```
 			 *
-			 * @see {@link PrimaryType} for single types
+			 * @see {@link PrimaryType} for types
 			 */
 			includedType: TableAPlaceType;
 			/**
@@ -206,8 +200,7 @@ export type {
 	TextSearchFunction,
 	TextSearchOptions,
 	TextSearchPlace,
-	TextSearchPlaceFieldName,
+	TextSearchPlaceField,
 	TextSearchPriceLevel,
 	TextSearchResponse,
 };
-export { TextSearchPlaceField };

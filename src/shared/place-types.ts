@@ -4,10 +4,7 @@
  *
  * @see https://developers.google.com/maps/documentation/places/web-service/place-types#table-c
  */
-export enum PlaceTypeCollection {
-	Regions = "(regions)",
-	Cities = "(cities)",
-}
+export type PlaceTypeCollection = "(regions)" | "(cities)";
 
 /**
  * Primary place types accepted by Autocomplete `includedPrimaryTypes`
@@ -15,580 +12,570 @@ export enum PlaceTypeCollection {
  *
  * @see https://developers.google.com/maps/documentation/places/web-service/place-types
  */
-export enum PrimaryType {
-	CarDealer = "car_dealer",
-	CarRental = "car_rental",
-	CarRepair = "car_repair",
-	CarWash = "car_wash",
-	EbikeChargingStation = "ebike_charging_station",
-	ElectricVehicleChargingStation = "electric_vehicle_charging_station",
-	GasStation = "gas_station",
-	Parking = "parking",
-	ParkingGarage = "parking_garage",
-	ParkingLot = "parking_lot",
-	RestStop = "rest_stop",
-	TireShop = "tire_shop",
-	TruckDealer = "truck_dealer",
-	BusinessCenter = "business_center",
-	CorporateOffice = "corporate_office",
-	CoworkingSpace = "coworking_space",
-	Farm = "farm",
-	Manufacturer = "manufacturer",
-	Ranch = "ranch",
-	Supplier = "supplier",
-	TelevisionStudio = "television_studio",
-	ArtGallery = "art_gallery",
-	ArtMuseum = "art_museum",
-	ArtStudio = "art_studio",
-	Auditorium = "auditorium",
-	Castle = "castle",
-	CulturalLandmark = "cultural_landmark",
-	Fountain = "fountain",
-	HistoricalPlace = "historical_place",
-	HistoryMuseum = "history_museum",
-	Monument = "monument",
-	Museum = "museum",
-	PerformingArtsTheater = "performing_arts_theater",
-	Sculpture = "sculpture",
-	AcademicDepartment = "academic_department",
-	EducationalInstitution = "educational_institution",
-	Library = "library",
-	Preschool = "preschool",
-	PrimarySchool = "primary_school",
-	ResearchInstitute = "research_institute",
-	School = "school",
-	SecondarySchool = "secondary_school",
-	University = "university",
-	AdventureSportsCenter = "adventure_sports_center",
-	Amphitheatre = "amphitheatre",
-	AmusementCenter = "amusement_center",
-	AmusementPark = "amusement_park",
-	Aquarium = "aquarium",
-	BanquetHall = "banquet_hall",
-	BarbecueArea = "barbecue_area",
-	BotanicalGarden = "botanical_garden",
-	BowlingAlley = "bowling_alley",
-	Casino = "casino",
-	ChildrensCamp = "childrens_camp",
-	CityPark = "city_park",
-	ComedyClub = "comedy_club",
-	CommunityCenter = "community_center",
-	ConcertHall = "concert_hall",
-	ConventionCenter = "convention_center",
-	CulturalCenter = "cultural_center",
-	CyclingPark = "cycling_park",
-	DanceHall = "dance_hall",
-	DogPark = "dog_park",
-	EventVenue = "event_venue",
-	FerrisWheel = "ferris_wheel",
-	Garden = "garden",
-	GoKartingVenue = "go_karting_venue",
-	HikingArea = "hiking_area",
-	HistoricalLandmark = "historical_landmark",
-	IndoorPlayground = "indoor_playground",
-	InternetCafe = "internet_cafe",
-	Karaoke = "karaoke",
-	LiveMusicVenue = "live_music_venue",
-	Marina = "marina",
-	MiniatureGolfCourse = "miniature_golf_course",
-	MovieRental = "movie_rental",
-	MovieTheater = "movie_theater",
-	NationalPark = "national_park",
-	NightClub = "night_club",
-	ObservationDeck = "observation_deck",
-	OffRoadingArea = "off_roading_area",
-	OperaHouse = "opera_house",
-	PaintballCenter = "paintball_center",
-	Park = "park",
-	PhilharmonicHall = "philharmonic_hall",
-	PicnicGround = "picnic_ground",
-	Planetarium = "planetarium",
-	Plaza = "plaza",
-	RollerCoaster = "roller_coaster",
-	SkateboardPark = "skateboard_park",
-	StatePark = "state_park",
-	TouristAttraction = "tourist_attraction",
-	VideoArcade = "video_arcade",
-	Vineyard = "vineyard",
-	VisitorCenter = "visitor_center",
-	WaterPark = "water_park",
-	WeddingVenue = "wedding_venue",
-	WildlifePark = "wildlife_park",
-	WildlifeRefuge = "wildlife_refuge",
-	Zoo = "zoo",
-	PublicBath = "public_bath",
-	PublicBathroom = "public_bathroom",
-	Stable = "stable",
-	Accounting = "accounting",
-	Atm = "atm",
-	Bank = "bank",
-	AcaiShop = "acai_shop",
-	AfghaniRestaurant = "afghani_restaurant",
-	AfricanRestaurant = "african_restaurant",
-	AmericanRestaurant = "american_restaurant",
-	ArgentinianRestaurant = "argentinian_restaurant",
-	AsianFusionRestaurant = "asian_fusion_restaurant",
-	AsianRestaurant = "asian_restaurant",
-	AustralianRestaurant = "australian_restaurant",
-	AustrianRestaurant = "austrian_restaurant",
-	BagelShop = "bagel_shop",
-	Bakery = "bakery",
-	BangladeshiRestaurant = "bangladeshi_restaurant",
-	Bar = "bar",
-	BarAndGrill = "bar_and_grill",
-	BarbecueRestaurant = "barbecue_restaurant",
-	BasqueRestaurant = "basque_restaurant",
-	BavarianRestaurant = "bavarian_restaurant",
-	BeerGarden = "beer_garden",
-	BelgianRestaurant = "belgian_restaurant",
-	Bistro = "bistro",
-	BrazilianRestaurant = "brazilian_restaurant",
-	BreakfastRestaurant = "breakfast_restaurant",
-	Brewery = "brewery",
-	Brewpub = "brewpub",
-	BritishRestaurant = "british_restaurant",
-	BrunchRestaurant = "brunch_restaurant",
-	BuffetRestaurant = "buffet_restaurant",
-	BurmeseRestaurant = "burmese_restaurant",
-	BurritoRestaurant = "burrito_restaurant",
-	Cafe = "cafe",
-	Cafeteria = "cafeteria",
-	CajunRestaurant = "cajun_restaurant",
-	CakeShop = "cake_shop",
-	CalifornianRestaurant = "californian_restaurant",
-	CambodianRestaurant = "cambodian_restaurant",
-	CandyStore = "candy_store",
-	CantoneseRestaurant = "cantonese_restaurant",
-	CaribbeanRestaurant = "caribbean_restaurant",
-	CatCafe = "cat_cafe",
-	ChickenRestaurant = "chicken_restaurant",
-	ChickenWingsRestaurant = "chicken_wings_restaurant",
-	ChileanRestaurant = "chilean_restaurant",
-	ChineseNoodleRestaurant = "chinese_noodle_restaurant",
-	ChineseRestaurant = "chinese_restaurant",
-	ChocolateFactory = "chocolate_factory",
-	ChocolateShop = "chocolate_shop",
-	CocktailBar = "cocktail_bar",
-	CoffeeRoastery = "coffee_roastery",
-	CoffeeShop = "coffee_shop",
-	CoffeeStand = "coffee_stand",
-	ColombianRestaurant = "colombian_restaurant",
-	Confectionery = "confectionery",
-	CroatianRestaurant = "croatian_restaurant",
-	CubanRestaurant = "cuban_restaurant",
-	CzechRestaurant = "czech_restaurant",
-	DanishRestaurant = "danish_restaurant",
-	Deli = "deli",
-	DessertRestaurant = "dessert_restaurant",
-	DessertShop = "dessert_shop",
-	DimSumRestaurant = "dim_sum_restaurant",
-	Diner = "diner",
-	DogCafe = "dog_cafe",
-	DonutShop = "donut_shop",
-	DumplingRestaurant = "dumpling_restaurant",
-	DutchRestaurant = "dutch_restaurant",
-	EasternEuropeanRestaurant = "eastern_european_restaurant",
-	EthiopianRestaurant = "ethiopian_restaurant",
-	EuropeanRestaurant = "european_restaurant",
-	FalafelRestaurant = "falafel_restaurant",
-	FamilyRestaurant = "family_restaurant",
-	FastFoodRestaurant = "fast_food_restaurant",
-	FilipinoRestaurant = "filipino_restaurant",
-	FineDiningRestaurant = "fine_dining_restaurant",
-	FishAndChipsRestaurant = "fish_and_chips_restaurant",
-	FondueRestaurant = "fondue_restaurant",
-	FoodCourt = "food_court",
-	FrenchRestaurant = "french_restaurant",
-	FusionRestaurant = "fusion_restaurant",
-	Gastropub = "gastropub",
-	GermanRestaurant = "german_restaurant",
-	GreekRestaurant = "greek_restaurant",
-	GyroRestaurant = "gyro_restaurant",
-	HalalRestaurant = "halal_restaurant",
-	HamburgerRestaurant = "hamburger_restaurant",
-	HawaiianRestaurant = "hawaiian_restaurant",
-	HookahBar = "hookah_bar",
-	HotDogRestaurant = "hot_dog_restaurant",
-	HotDogStand = "hot_dog_stand",
-	HotPotRestaurant = "hot_pot_restaurant",
-	HungarianRestaurant = "hungarian_restaurant",
-	IceCreamShop = "ice_cream_shop",
-	IndianRestaurant = "indian_restaurant",
-	IndonesianRestaurant = "indonesian_restaurant",
-	IrishPub = "irish_pub",
-	IrishRestaurant = "irish_restaurant",
-	IsraeliRestaurant = "israeli_restaurant",
-	ItalianRestaurant = "italian_restaurant",
-	JapaneseCurryRestaurant = "japanese_curry_restaurant",
-	JapaneseIzakayaRestaurant = "japanese_izakaya_restaurant",
-	JapaneseRestaurant = "japanese_restaurant",
-	JuiceShop = "juice_shop",
-	KebabShop = "kebab_shop",
-	KoreanBarbecueRestaurant = "korean_barbecue_restaurant",
-	KoreanRestaurant = "korean_restaurant",
-	LatinAmericanRestaurant = "latin_american_restaurant",
-	LebaneseRestaurant = "lebanese_restaurant",
-	LoungeBar = "lounge_bar",
-	MalaysianRestaurant = "malaysian_restaurant",
-	MealDelivery = "meal_delivery",
-	MealTakeaway = "meal_takeaway",
-	MediterraneanRestaurant = "mediterranean_restaurant",
-	MexicanRestaurant = "mexican_restaurant",
-	MiddleEasternRestaurant = "middle_eastern_restaurant",
-	MongolianBarbecueRestaurant = "mongolian_barbecue_restaurant",
-	MoroccanRestaurant = "moroccan_restaurant",
-	NoodleShop = "noodle_shop",
-	NorthIndianRestaurant = "north_indian_restaurant",
-	OysterBarRestaurant = "oyster_bar_restaurant",
-	PakistaniRestaurant = "pakistani_restaurant",
-	PastryShop = "pastry_shop",
-	PersianRestaurant = "persian_restaurant",
-	PeruvianRestaurant = "peruvian_restaurant",
-	PizzaDelivery = "pizza_delivery",
-	PizzaRestaurant = "pizza_restaurant",
-	PolishRestaurant = "polish_restaurant",
-	PortugueseRestaurant = "portuguese_restaurant",
-	Pub = "pub",
-	RamenRestaurant = "ramen_restaurant",
-	Restaurant = "restaurant",
-	RomanianRestaurant = "romanian_restaurant",
-	RussianRestaurant = "russian_restaurant",
-	SaladShop = "salad_shop",
-	SandwichShop = "sandwich_shop",
-	ScandinavianRestaurant = "scandinavian_restaurant",
-	SeafoodRestaurant = "seafood_restaurant",
-	ShawarmaRestaurant = "shawarma_restaurant",
-	SnackBar = "snack_bar",
-	SoulFoodRestaurant = "soul_food_restaurant",
-	SoupRestaurant = "soup_restaurant",
-	SouthAmericanRestaurant = "south_american_restaurant",
-	SouthIndianRestaurant = "south_indian_restaurant",
-	SouthwesternUsRestaurant = "southwestern_us_restaurant",
-	SpanishRestaurant = "spanish_restaurant",
-	SportsBar = "sports_bar",
-	SriLankanRestaurant = "sri_lankan_restaurant",
-	SteakHouse = "steak_house",
-	SushiRestaurant = "sushi_restaurant",
-	SwissRestaurant = "swiss_restaurant",
-	TacoRestaurant = "taco_restaurant",
-	TaiwaneseRestaurant = "taiwanese_restaurant",
-	TapasRestaurant = "tapas_restaurant",
-	TeaHouse = "tea_house",
-	TexMexRestaurant = "tex_mex_restaurant",
-	ThaiRestaurant = "thai_restaurant",
-	TibetanRestaurant = "tibetan_restaurant",
-	TonkatsuRestaurant = "tonkatsu_restaurant",
-	TurkishRestaurant = "turkish_restaurant",
-	UkrainianRestaurant = "ukrainian_restaurant",
-	VeganRestaurant = "vegan_restaurant",
-	VegetarianRestaurant = "vegetarian_restaurant",
-	VietnameseRestaurant = "vietnamese_restaurant",
-	WesternRestaurant = "western_restaurant",
-	WineBar = "wine_bar",
-	Winery = "winery",
-	YakinikuRestaurant = "yakiniku_restaurant",
-	YakitoriRestaurant = "yakitori_restaurant",
-	AdministrativeAreaLevel1 = "administrative_area_level_1",
-	AdministrativeAreaLevel2 = "administrative_area_level_2",
-	Country = "country",
-	Locality = "locality",
-	PostalCode = "postal_code",
-	SchoolDistrict = "school_district",
-	CityHall = "city_hall",
-	Courthouse = "courthouse",
-	Embassy = "embassy",
-	FireStation = "fire_station",
-	GovernmentOffice = "government_office",
-	LocalGovernmentOffice = "local_government_office",
-	NeighborhoodPoliceStation = "neighborhood_police_station",
-	Police = "police",
-	PostOffice = "post_office",
-	Chiropractor = "chiropractor",
-	DentalClinic = "dental_clinic",
-	Dentist = "dentist",
-	Doctor = "doctor",
-	Drugstore = "drugstore",
-	GeneralHospital = "general_hospital",
-	Hospital = "hospital",
-	Massage = "massage",
-	MassageSpa = "massage_spa",
-	MedicalCenter = "medical_center",
-	MedicalClinic = "medical_clinic",
-	MedicalLab = "medical_lab",
-	Pharmacy = "pharmacy",
-	Physiotherapist = "physiotherapist",
-	Sauna = "sauna",
-	SkinCareClinic = "skin_care_clinic",
-	Spa = "spa",
-	TanningStudio = "tanning_studio",
-	WellnessCenter = "wellness_center",
-	YogaStudio = "yoga_studio",
-	ApartmentBuilding = "apartment_building",
-	ApartmentComplex = "apartment_complex",
-	CondominiumComplex = "condominium_complex",
-	HousingComplex = "housing_complex",
-	BedAndBreakfast = "bed_and_breakfast",
-	BudgetJapaneseInn = "budget_japanese_inn",
-	Campground = "campground",
-	CampingCabin = "camping_cabin",
-	Cottage = "cottage",
-	ExtendedStayHotel = "extended_stay_hotel",
-	Farmstay = "farmstay",
-	GuestHouse = "guest_house",
-	Hostel = "hostel",
-	Hotel = "hotel",
-	Inn = "inn",
-	JapaneseInn = "japanese_inn",
-	Lodging = "lodging",
-	MobileHomePark = "mobile_home_park",
-	Motel = "motel",
-	PrivateGuestRoom = "private_guest_room",
-	ResortHotel = "resort_hotel",
-	RvPark = "rv_park",
-	Beach = "beach",
-	Island = "island",
-	Lake = "lake",
-	MountainPeak = "mountain_peak",
-	NaturePreserve = "nature_preserve",
-	River = "river",
-	ScenicSpot = "scenic_spot",
-	Woods = "woods",
-	BuddhistTemple = "buddhist_temple",
-	Church = "church",
-	HinduTemple = "hindu_temple",
-	Mosque = "mosque",
-	ShintoShrine = "shinto_shrine",
-	Synagogue = "synagogue",
-	AircraftRentalService = "aircraft_rental_service",
-	AssociationOrOrganization = "association_or_organization",
-	Astrologer = "astrologer",
-	BarberShop = "barber_shop",
-	Beautician = "beautician",
-	BeautySalon = "beauty_salon",
-	BodyArtService = "body_art_service",
-	CateringService = "catering_service",
-	Cemetery = "cemetery",
-	ChauffeurService = "chauffeur_service",
-	ChildCareAgency = "child_care_agency",
-	Consultant = "consultant",
-	CourierService = "courier_service",
-	Electrician = "electrician",
-	EmploymentAgency = "employment_agency",
-	Florist = "florist",
-	FoodDelivery = "food_delivery",
-	FootCare = "foot_care",
-	FuneralHome = "funeral_home",
-	HairCare = "hair_care",
-	HairSalon = "hair_salon",
-	InsuranceAgency = "insurance_agency",
-	Laundry = "laundry",
-	Lawyer = "lawyer",
-	Locksmith = "locksmith",
-	MakeupArtist = "makeup_artist",
-	MarketingConsultant = "marketing_consultant",
-	MovingCompany = "moving_company",
-	NailSalon = "nail_salon",
-	NonProfitOrganization = "non_profit_organization",
-	Painter = "painter",
-	PetBoardingService = "pet_boarding_service",
-	PetCare = "pet_care",
-	Plumber = "plumber",
-	Psychic = "psychic",
-	RealEstateAgency = "real_estate_agency",
-	RoofingContractor = "roofing_contractor",
-	Service = "service",
-	ShippingService = "shipping_service",
-	Storage = "storage",
-	SummerCampOrganizer = "summer_camp_organizer",
-	Tailor = "tailor",
-	TelecommunicationsServiceProvider = "telecommunications_service_provider",
-	TourAgency = "tour_agency",
-	TouristInformationCenter = "tourist_information_center",
-	TravelAgency = "travel_agency",
-	VeterinaryCare = "veterinary_care",
-	AsianGroceryStore = "asian_grocery_store",
-	AutoPartsStore = "auto_parts_store",
-	BicycleStore = "bicycle_store",
-	BookStore = "book_store",
-	BuildingMaterialsStore = "building_materials_store",
-	ButcherShop = "butcher_shop",
-	CellPhoneStore = "cell_phone_store",
-	ClothingStore = "clothing_store",
-	ConvenienceStore = "convenience_store",
-	CosmeticsStore = "cosmetics_store",
-	DepartmentStore = "department_store",
-	DiscountStore = "discount_store",
-	DiscountSupermarket = "discount_supermarket",
-	ElectronicsStore = "electronics_store",
-	FarmersMarket = "farmers_market",
-	FleaMarket = "flea_market",
-	FoodStore = "food_store",
-	FurnitureStore = "furniture_store",
-	GardenCenter = "garden_center",
-	GeneralStore = "general_store",
-	GiftShop = "gift_shop",
-	GroceryStore = "grocery_store",
-	HardwareStore = "hardware_store",
-	HealthFoodStore = "health_food_store",
-	HomeGoodsStore = "home_goods_store",
-	HomeImprovementStore = "home_improvement_store",
-	Hypermarket = "hypermarket",
-	JewelryStore = "jewelry_store",
-	LiquorStore = "liquor_store",
-	Market = "market",
-	PetStore = "pet_store",
-	ShoeStore = "shoe_store",
-	ShoppingMall = "shopping_mall",
-	SportingGoodsStore = "sporting_goods_store",
-	SportswearStore = "sportswear_store",
-	Store = "store",
-	Supermarket = "supermarket",
-	TeaStore = "tea_store",
-	ThriftStore = "thrift_store",
-	ToyStore = "toy_store",
-	WarehouseStore = "warehouse_store",
-	Wholesaler = "wholesaler",
-	WomensClothingStore = "womens_clothing_store",
-	Arena = "arena",
-	AthleticField = "athletic_field",
-	FishingCharter = "fishing_charter",
-	FishingPier = "fishing_pier",
-	FishingPond = "fishing_pond",
-	FitnessCenter = "fitness_center",
-	GolfCourse = "golf_course",
-	Gym = "gym",
-	IceSkatingRink = "ice_skating_rink",
-	IndoorGolfCourse = "indoor_golf_course",
-	Playground = "playground",
-	RaceCourse = "race_course",
-	SkiResort = "ski_resort",
-	SportsActivityLocation = "sports_activity_location",
-	SportsClub = "sports_club",
-	SportsCoaching = "sports_coaching",
-	SportsComplex = "sports_complex",
-	SportsSchool = "sports_school",
-	Stadium = "stadium",
-	SwimmingPool = "swimming_pool",
-	TennisCourt = "tennis_court",
-	Airport = "airport",
-	Airstrip = "airstrip",
-	BikeSharingStation = "bike_sharing_station",
-	Bridge = "bridge",
-	BusStation = "bus_station",
-	BusStop = "bus_stop",
-	FerryService = "ferry_service",
-	FerryTerminal = "ferry_terminal",
-	Heliport = "heliport",
-	InternationalAirport = "international_airport",
-	LightRailStation = "light_rail_station",
-	ParkAndRide = "park_and_ride",
-	SubwayStation = "subway_station",
-	TaxiService = "taxi_service",
-	TaxiStand = "taxi_stand",
-	TollStation = "toll_station",
-	TrainStation = "train_station",
-	TrainTicketOffice = "train_ticket_office",
-	TramStop = "tram_stop",
-	TransitDepot = "transit_depot",
-	TransitStation = "transit_station",
-	TransitStop = "transit_stop",
-	TransportationService = "transportation_service",
-	TruckStop = "truck_stop",
-	AdministrativeAreaLevel3 = "administrative_area_level_3",
-	AdministrativeAreaLevel4 = "administrative_area_level_4",
-	AdministrativeAreaLevel5 = "administrative_area_level_5",
-	AdministrativeAreaLevel6 = "administrative_area_level_6",
-	AdministrativeAreaLevel7 = "administrative_area_level_7",
-	Archipelago = "archipelago",
-	ColloquialArea = "colloquial_area",
-	Continent = "continent",
-	Establishment = "establishment",
-	Finance = "finance",
-	Food = "food",
-	GeneralContractor = "general_contractor",
-	Geocode = "geocode",
-	Health = "health",
-	Intersection = "intersection",
-	Landmark = "landmark",
-	NaturalFeature = "natural_feature",
-	Neighborhood = "neighborhood",
-	PlaceOfWorship = "place_of_worship",
-	PlusCode = "plus_code",
-	PointOfInterest = "point_of_interest",
-	Political = "political",
-	PostalCodePrefix = "postal_code_prefix",
-	PostalCodeSuffix = "postal_code_suffix",
-	PostalTown = "postal_town",
-	Premise = "premise",
-	Route = "route",
-	StreetAddress = "street_address",
-	Sublocality = "sublocality",
-	SublocalityLevel1 = "sublocality_level_1",
-	SublocalityLevel2 = "sublocality_level_2",
-	SublocalityLevel3 = "sublocality_level_3",
-	SublocalityLevel4 = "sublocality_level_4",
-	SublocalityLevel5 = "sublocality_level_5",
-	Subpremise = "subpremise",
-	TownSquare = "town_square",
-}
-
-type PrimaryTypeName = `${PrimaryType}`;
-type PlaceTypeCollectionName = `${PlaceTypeCollection}`;
+export type PrimaryType =
+	| "car_dealer"
+	| "car_rental"
+	| "car_repair"
+	| "car_wash"
+	| "ebike_charging_station"
+	| "electric_vehicle_charging_station"
+	| "gas_station"
+	| "parking"
+	| "parking_garage"
+	| "parking_lot"
+	| "rest_stop"
+	| "tire_shop"
+	| "truck_dealer"
+	| "business_center"
+	| "corporate_office"
+	| "coworking_space"
+	| "farm"
+	| "manufacturer"
+	| "ranch"
+	| "supplier"
+	| "television_studio"
+	| "art_gallery"
+	| "art_museum"
+	| "art_studio"
+	| "auditorium"
+	| "castle"
+	| "cultural_landmark"
+	| "fountain"
+	| "historical_place"
+	| "history_museum"
+	| "monument"
+	| "museum"
+	| "performing_arts_theater"
+	| "sculpture"
+	| "academic_department"
+	| "educational_institution"
+	| "library"
+	| "preschool"
+	| "primary_school"
+	| "research_institute"
+	| "school"
+	| "secondary_school"
+	| "university"
+	| "adventure_sports_center"
+	| "amphitheatre"
+	| "amusement_center"
+	| "amusement_park"
+	| "aquarium"
+	| "banquet_hall"
+	| "barbecue_area"
+	| "botanical_garden"
+	| "bowling_alley"
+	| "casino"
+	| "childrens_camp"
+	| "city_park"
+	| "comedy_club"
+	| "community_center"
+	| "concert_hall"
+	| "convention_center"
+	| "cultural_center"
+	| "cycling_park"
+	| "dance_hall"
+	| "dog_park"
+	| "event_venue"
+	| "ferris_wheel"
+	| "garden"
+	| "go_karting_venue"
+	| "hiking_area"
+	| "historical_landmark"
+	| "indoor_playground"
+	| "internet_cafe"
+	| "karaoke"
+	| "live_music_venue"
+	| "marina"
+	| "miniature_golf_course"
+	| "movie_rental"
+	| "movie_theater"
+	| "national_park"
+	| "night_club"
+	| "observation_deck"
+	| "off_roading_area"
+	| "opera_house"
+	| "paintball_center"
+	| "park"
+	| "philharmonic_hall"
+	| "picnic_ground"
+	| "planetarium"
+	| "plaza"
+	| "roller_coaster"
+	| "skateboard_park"
+	| "state_park"
+	| "tourist_attraction"
+	| "video_arcade"
+	| "vineyard"
+	| "visitor_center"
+	| "water_park"
+	| "wedding_venue"
+	| "wildlife_park"
+	| "wildlife_refuge"
+	| "zoo"
+	| "public_bath"
+	| "public_bathroom"
+	| "stable"
+	| "accounting"
+	| "atm"
+	| "bank"
+	| "acai_shop"
+	| "afghani_restaurant"
+	| "african_restaurant"
+	| "american_restaurant"
+	| "argentinian_restaurant"
+	| "asian_fusion_restaurant"
+	| "asian_restaurant"
+	| "australian_restaurant"
+	| "austrian_restaurant"
+	| "bagel_shop"
+	| "bakery"
+	| "bangladeshi_restaurant"
+	| "bar"
+	| "bar_and_grill"
+	| "barbecue_restaurant"
+	| "basque_restaurant"
+	| "bavarian_restaurant"
+	| "beer_garden"
+	| "belgian_restaurant"
+	| "bistro"
+	| "brazilian_restaurant"
+	| "breakfast_restaurant"
+	| "brewery"
+	| "brewpub"
+	| "british_restaurant"
+	| "brunch_restaurant"
+	| "buffet_restaurant"
+	| "burmese_restaurant"
+	| "burrito_restaurant"
+	| "cafe"
+	| "cafeteria"
+	| "cajun_restaurant"
+	| "cake_shop"
+	| "californian_restaurant"
+	| "cambodian_restaurant"
+	| "candy_store"
+	| "cantonese_restaurant"
+	| "caribbean_restaurant"
+	| "cat_cafe"
+	| "chicken_restaurant"
+	| "chicken_wings_restaurant"
+	| "chilean_restaurant"
+	| "chinese_noodle_restaurant"
+	| "chinese_restaurant"
+	| "chocolate_factory"
+	| "chocolate_shop"
+	| "cocktail_bar"
+	| "coffee_roastery"
+	| "coffee_shop"
+	| "coffee_stand"
+	| "colombian_restaurant"
+	| "confectionery"
+	| "croatian_restaurant"
+	| "cuban_restaurant"
+	| "czech_restaurant"
+	| "danish_restaurant"
+	| "deli"
+	| "dessert_restaurant"
+	| "dessert_shop"
+	| "dim_sum_restaurant"
+	| "diner"
+	| "dog_cafe"
+	| "donut_shop"
+	| "dumpling_restaurant"
+	| "dutch_restaurant"
+	| "eastern_european_restaurant"
+	| "ethiopian_restaurant"
+	| "european_restaurant"
+	| "falafel_restaurant"
+	| "family_restaurant"
+	| "fast_food_restaurant"
+	| "filipino_restaurant"
+	| "fine_dining_restaurant"
+	| "fish_and_chips_restaurant"
+	| "fondue_restaurant"
+	| "food_court"
+	| "french_restaurant"
+	| "fusion_restaurant"
+	| "gastropub"
+	| "german_restaurant"
+	| "greek_restaurant"
+	| "gyro_restaurant"
+	| "halal_restaurant"
+	| "hamburger_restaurant"
+	| "hawaiian_restaurant"
+	| "hookah_bar"
+	| "hot_dog_restaurant"
+	| "hot_dog_stand"
+	| "hot_pot_restaurant"
+	| "hungarian_restaurant"
+	| "ice_cream_shop"
+	| "indian_restaurant"
+	| "indonesian_restaurant"
+	| "irish_pub"
+	| "irish_restaurant"
+	| "israeli_restaurant"
+	| "italian_restaurant"
+	| "japanese_curry_restaurant"
+	| "japanese_izakaya_restaurant"
+	| "japanese_restaurant"
+	| "juice_shop"
+	| "kebab_shop"
+	| "korean_barbecue_restaurant"
+	| "korean_restaurant"
+	| "latin_american_restaurant"
+	| "lebanese_restaurant"
+	| "lounge_bar"
+	| "malaysian_restaurant"
+	| "meal_delivery"
+	| "meal_takeaway"
+	| "mediterranean_restaurant"
+	| "mexican_restaurant"
+	| "middle_eastern_restaurant"
+	| "mongolian_barbecue_restaurant"
+	| "moroccan_restaurant"
+	| "noodle_shop"
+	| "north_indian_restaurant"
+	| "oyster_bar_restaurant"
+	| "pakistani_restaurant"
+	| "pastry_shop"
+	| "persian_restaurant"
+	| "peruvian_restaurant"
+	| "pizza_delivery"
+	| "pizza_restaurant"
+	| "polish_restaurant"
+	| "portuguese_restaurant"
+	| "pub"
+	| "ramen_restaurant"
+	| "restaurant"
+	| "romanian_restaurant"
+	| "russian_restaurant"
+	| "salad_shop"
+	| "sandwich_shop"
+	| "scandinavian_restaurant"
+	| "seafood_restaurant"
+	| "shawarma_restaurant"
+	| "snack_bar"
+	| "soul_food_restaurant"
+	| "soup_restaurant"
+	| "south_american_restaurant"
+	| "south_indian_restaurant"
+	| "southwestern_us_restaurant"
+	| "spanish_restaurant"
+	| "sports_bar"
+	| "sri_lankan_restaurant"
+	| "steak_house"
+	| "sushi_restaurant"
+	| "swiss_restaurant"
+	| "taco_restaurant"
+	| "taiwanese_restaurant"
+	| "tapas_restaurant"
+	| "tea_house"
+	| "tex_mex_restaurant"
+	| "thai_restaurant"
+	| "tibetan_restaurant"
+	| "tonkatsu_restaurant"
+	| "turkish_restaurant"
+	| "ukrainian_restaurant"
+	| "vegan_restaurant"
+	| "vegetarian_restaurant"
+	| "vietnamese_restaurant"
+	| "western_restaurant"
+	| "wine_bar"
+	| "winery"
+	| "yakiniku_restaurant"
+	| "yakitori_restaurant"
+	| "administrative_area_level_1"
+	| "administrative_area_level_2"
+	| "country"
+	| "locality"
+	| "postal_code"
+	| "school_district"
+	| "city_hall"
+	| "courthouse"
+	| "embassy"
+	| "fire_station"
+	| "government_office"
+	| "local_government_office"
+	| "neighborhood_police_station"
+	| "police"
+	| "post_office"
+	| "chiropractor"
+	| "dental_clinic"
+	| "dentist"
+	| "doctor"
+	| "drugstore"
+	| "general_hospital"
+	| "hospital"
+	| "massage"
+	| "massage_spa"
+	| "medical_center"
+	| "medical_clinic"
+	| "medical_lab"
+	| "pharmacy"
+	| "physiotherapist"
+	| "sauna"
+	| "skin_care_clinic"
+	| "spa"
+	| "tanning_studio"
+	| "wellness_center"
+	| "yoga_studio"
+	| "apartment_building"
+	| "apartment_complex"
+	| "condominium_complex"
+	| "housing_complex"
+	| "bed_and_breakfast"
+	| "budget_japanese_inn"
+	| "campground"
+	| "camping_cabin"
+	| "cottage"
+	| "extended_stay_hotel"
+	| "farmstay"
+	| "guest_house"
+	| "hostel"
+	| "hotel"
+	| "inn"
+	| "japanese_inn"
+	| "lodging"
+	| "mobile_home_park"
+	| "motel"
+	| "private_guest_room"
+	| "resort_hotel"
+	| "rv_park"
+	| "beach"
+	| "island"
+	| "lake"
+	| "mountain_peak"
+	| "nature_preserve"
+	| "river"
+	| "scenic_spot"
+	| "woods"
+	| "buddhist_temple"
+	| "church"
+	| "hindu_temple"
+	| "mosque"
+	| "shinto_shrine"
+	| "synagogue"
+	| "aircraft_rental_service"
+	| "association_or_organization"
+	| "astrologer"
+	| "barber_shop"
+	| "beautician"
+	| "beauty_salon"
+	| "body_art_service"
+	| "catering_service"
+	| "cemetery"
+	| "chauffeur_service"
+	| "child_care_agency"
+	| "consultant"
+	| "courier_service"
+	| "electrician"
+	| "employment_agency"
+	| "florist"
+	| "food_delivery"
+	| "foot_care"
+	| "funeral_home"
+	| "hair_care"
+	| "hair_salon"
+	| "insurance_agency"
+	| "laundry"
+	| "lawyer"
+	| "locksmith"
+	| "makeup_artist"
+	| "marketing_consultant"
+	| "moving_company"
+	| "nail_salon"
+	| "non_profit_organization"
+	| "painter"
+	| "pet_boarding_service"
+	| "pet_care"
+	| "plumber"
+	| "psychic"
+	| "real_estate_agency"
+	| "roofing_contractor"
+	| "service"
+	| "shipping_service"
+	| "storage"
+	| "summer_camp_organizer"
+	| "tailor"
+	| "telecommunications_service_provider"
+	| "tour_agency"
+	| "tourist_information_center"
+	| "travel_agency"
+	| "veterinary_care"
+	| "asian_grocery_store"
+	| "auto_parts_store"
+	| "bicycle_store"
+	| "book_store"
+	| "building_materials_store"
+	| "butcher_shop"
+	| "cell_phone_store"
+	| "clothing_store"
+	| "convenience_store"
+	| "cosmetics_store"
+	| "department_store"
+	| "discount_store"
+	| "discount_supermarket"
+	| "electronics_store"
+	| "farmers_market"
+	| "flea_market"
+	| "food_store"
+	| "furniture_store"
+	| "garden_center"
+	| "general_store"
+	| "gift_shop"
+	| "grocery_store"
+	| "hardware_store"
+	| "health_food_store"
+	| "home_goods_store"
+	| "home_improvement_store"
+	| "hypermarket"
+	| "jewelry_store"
+	| "liquor_store"
+	| "market"
+	| "pet_store"
+	| "shoe_store"
+	| "shopping_mall"
+	| "sporting_goods_store"
+	| "sportswear_store"
+	| "store"
+	| "supermarket"
+	| "tea_store"
+	| "thrift_store"
+	| "toy_store"
+	| "warehouse_store"
+	| "wholesaler"
+	| "womens_clothing_store"
+	| "arena"
+	| "athletic_field"
+	| "fishing_charter"
+	| "fishing_pier"
+	| "fishing_pond"
+	| "fitness_center"
+	| "golf_course"
+	| "gym"
+	| "ice_skating_rink"
+	| "indoor_golf_course"
+	| "playground"
+	| "race_course"
+	| "ski_resort"
+	| "sports_activity_location"
+	| "sports_club"
+	| "sports_coaching"
+	| "sports_complex"
+	| "sports_school"
+	| "stadium"
+	| "swimming_pool"
+	| "tennis_court"
+	| "airport"
+	| "airstrip"
+	| "bike_sharing_station"
+	| "bridge"
+	| "bus_station"
+	| "bus_stop"
+	| "ferry_service"
+	| "ferry_terminal"
+	| "heliport"
+	| "international_airport"
+	| "light_rail_station"
+	| "park_and_ride"
+	| "subway_station"
+	| "taxi_service"
+	| "taxi_stand"
+	| "toll_station"
+	| "train_station"
+	| "train_ticket_office"
+	| "tram_stop"
+	| "transit_depot"
+	| "transit_station"
+	| "transit_stop"
+	| "transportation_service"
+	| "truck_stop"
+	| "administrative_area_level_3"
+	| "administrative_area_level_4"
+	| "administrative_area_level_5"
+	| "administrative_area_level_6"
+	| "administrative_area_level_7"
+	| "archipelago"
+	| "colloquial_area"
+	| "continent"
+	| "establishment"
+	| "finance"
+	| "food"
+	| "general_contractor"
+	| "geocode"
+	| "health"
+	| "intersection"
+	| "landmark"
+	| "natural_feature"
+	| "neighborhood"
+	| "place_of_worship"
+	| "plus_code"
+	| "point_of_interest"
+	| "political"
+	| "postal_code_prefix"
+	| "postal_code_suffix"
+	| "postal_town"
+	| "premise"
+	| "route"
+	| "street_address"
+	| "sublocality"
+	| "sublocality_level_1"
+	| "sublocality_level_2"
+	| "sublocality_level_3"
+	| "sublocality_level_4"
+	| "sublocality_level_5"
+	| "subpremise"
+	| "town_square";
 
 type TableBPlaceType =
-	| PrimaryType.AdministrativeAreaLevel3
-	| PrimaryType.AdministrativeAreaLevel4
-	| PrimaryType.AdministrativeAreaLevel5
-	| PrimaryType.AdministrativeAreaLevel6
-	| PrimaryType.AdministrativeAreaLevel7
-	| PrimaryType.Archipelago
-	| PrimaryType.ColloquialArea
-	| PrimaryType.Continent
-	| PrimaryType.Establishment
-	| PrimaryType.Finance
-	| PrimaryType.Food
-	| PrimaryType.GeneralContractor
-	| PrimaryType.Geocode
-	| PrimaryType.Health
-	| PrimaryType.Intersection
-	| PrimaryType.Landmark
-	| PrimaryType.NaturalFeature
-	| PrimaryType.Neighborhood
-	| PrimaryType.PlaceOfWorship
-	| PrimaryType.PlusCode
-	| PrimaryType.PointOfInterest
-	| PrimaryType.Political
-	| PrimaryType.PostalCodePrefix
-	| PrimaryType.PostalCodeSuffix
-	| PrimaryType.PostalTown
-	| PrimaryType.Premise
-	| PrimaryType.Route
-	| PrimaryType.StreetAddress
-	| PrimaryType.Sublocality
-	| PrimaryType.SublocalityLevel1
-	| PrimaryType.SublocalityLevel2
-	| PrimaryType.SublocalityLevel3
-	| PrimaryType.SublocalityLevel4
-	| PrimaryType.SublocalityLevel5
-	| PrimaryType.Subpremise
-	| PrimaryType.TownSquare;
+	| "administrative_area_level_3"
+	| "administrative_area_level_4"
+	| "administrative_area_level_5"
+	| "administrative_area_level_6"
+	| "administrative_area_level_7"
+	| "archipelago"
+	| "colloquial_area"
+	| "continent"
+	| "establishment"
+	| "finance"
+	| "food"
+	| "general_contractor"
+	| "geocode"
+	| "health"
+	| "intersection"
+	| "landmark"
+	| "natural_feature"
+	| "neighborhood"
+	| "place_of_worship"
+	| "plus_code"
+	| "point_of_interest"
+	| "political"
+	| "postal_code_prefix"
+	| "postal_code_suffix"
+	| "postal_town"
+	| "premise"
+	| "route"
+	| "street_address"
+	| "sublocality"
+	| "sublocality_level_1"
+	| "sublocality_level_2"
+	| "sublocality_level_3"
+	| "sublocality_level_4"
+	| "sublocality_level_5"
+	| "subpremise"
+	| "town_square";
 
 /** Place types accepted as filters by Nearby Search. */
-export type TableAPlaceType = Exclude<PrimaryTypeName, `${TableBPlaceType}`>;
+export type TableAPlaceType = Exclude<PrimaryType, TableBPlaceType>;
 
 /**
  * Filter for Autocomplete `includedPrimaryTypes`.
  * Either one to five primary types, or exactly one type collection.
  */
 export type IncludedPrimaryTypes =
-	| readonly [PlaceTypeCollectionName]
-	| readonly [
-			PrimaryTypeName,
-			PrimaryTypeName?,
-			PrimaryTypeName?,
-			PrimaryTypeName?,
-			PrimaryTypeName?,
-	  ];
+	| readonly [PlaceTypeCollection]
+	| readonly [PrimaryType, PrimaryType?, PrimaryType?, PrimaryType?, PrimaryType?];
 
 type PrimaryTypePreset =
 	| readonly [PrimaryType]
@@ -604,402 +591,239 @@ type PrimaryTypePreset =
 export const PrimaryTypes = {
 	/** Restaurants, bars, cafes, and other food and drink places. */
 	FoodAndDrink: {
-		Coffee: [
-			PrimaryType.Cafe,
-			PrimaryType.CoffeeShop,
-			PrimaryType.CoffeeRoastery,
-			PrimaryType.CoffeeStand,
-		],
-		Tea: [PrimaryType.TeaHouse],
-		Bakery: [
-			PrimaryType.Bakery,
-			PrimaryType.PastryShop,
-			PrimaryType.CakeShop,
-			PrimaryType.BagelShop,
-			PrimaryType.DonutShop,
-		],
+		Coffee: ["cafe", "coffee_shop", "coffee_roastery", "coffee_stand"],
+		Tea: ["tea_house"],
+		Bakery: ["bakery", "pastry_shop", "cake_shop", "bagel_shop", "donut_shop"],
 		Desserts: [
-			PrimaryType.IceCreamShop,
-			PrimaryType.DessertShop,
-			PrimaryType.DessertRestaurant,
-			PrimaryType.CandyStore,
-			PrimaryType.ChocolateShop,
+			"ice_cream_shop",
+			"dessert_shop",
+			"dessert_restaurant",
+			"candy_store",
+			"chocolate_shop",
 		],
-		Bars: [
-			PrimaryType.Bar,
-			PrimaryType.Pub,
-			PrimaryType.CocktailBar,
-			PrimaryType.WineBar,
-			PrimaryType.SportsBar,
-		],
-		Beer: [
-			PrimaryType.Brewery,
-			PrimaryType.Brewpub,
-			PrimaryType.BeerGarden,
-			PrimaryType.IrishPub,
-			PrimaryType.Gastropub,
-		],
-		Pizza: [PrimaryType.PizzaRestaurant, PrimaryType.PizzaDelivery],
-		Italian: [PrimaryType.ItalianRestaurant, PrimaryType.PizzaRestaurant],
+		Bars: ["bar", "pub", "cocktail_bar", "wine_bar", "sports_bar"],
+		Beer: ["brewery", "brewpub", "beer_garden", "irish_pub", "gastropub"],
+		Pizza: ["pizza_restaurant", "pizza_delivery"],
+		Italian: ["italian_restaurant", "pizza_restaurant"],
 		Japanese: [
-			PrimaryType.JapaneseRestaurant,
-			PrimaryType.SushiRestaurant,
-			PrimaryType.RamenRestaurant,
-			PrimaryType.JapaneseIzakayaRestaurant,
-			PrimaryType.JapaneseCurryRestaurant,
+			"japanese_restaurant",
+			"sushi_restaurant",
+			"ramen_restaurant",
+			"japanese_izakaya_restaurant",
+			"japanese_curry_restaurant",
 		],
-		JapaneseGrill: [
-			PrimaryType.YakinikuRestaurant,
-			PrimaryType.YakitoriRestaurant,
-			PrimaryType.TonkatsuRestaurant,
-		],
+		JapaneseGrill: ["yakiniku_restaurant", "yakitori_restaurant", "tonkatsu_restaurant"],
 		Chinese: [
-			PrimaryType.ChineseRestaurant,
-			PrimaryType.CantoneseRestaurant,
-			PrimaryType.DimSumRestaurant,
-			PrimaryType.ChineseNoodleRestaurant,
-			PrimaryType.HotPotRestaurant,
+			"chinese_restaurant",
+			"cantonese_restaurant",
+			"dim_sum_restaurant",
+			"chinese_noodle_restaurant",
+			"hot_pot_restaurant",
 		],
-		Indian: [
-			PrimaryType.IndianRestaurant,
-			PrimaryType.NorthIndianRestaurant,
-			PrimaryType.SouthIndianRestaurant,
-		],
-		Korean: [PrimaryType.KoreanRestaurant, PrimaryType.KoreanBarbecueRestaurant],
-		Thai: [PrimaryType.ThaiRestaurant],
-		Vietnamese: [PrimaryType.VietnameseRestaurant],
-		Mexican: [
-			PrimaryType.MexicanRestaurant,
-			PrimaryType.TexMexRestaurant,
-			PrimaryType.TacoRestaurant,
-			PrimaryType.BurritoRestaurant,
-		],
+		Indian: ["indian_restaurant", "north_indian_restaurant", "south_indian_restaurant"],
+		Korean: ["korean_restaurant", "korean_barbecue_restaurant"],
+		Thai: ["thai_restaurant"],
+		Vietnamese: ["vietnamese_restaurant"],
+		Mexican: ["mexican_restaurant", "tex_mex_restaurant", "taco_restaurant", "burrito_restaurant"],
 		MiddleEastern: [
-			PrimaryType.MiddleEasternRestaurant,
-			PrimaryType.KebabShop,
-			PrimaryType.FalafelRestaurant,
-			PrimaryType.ShawarmaRestaurant,
-			PrimaryType.TurkishRestaurant,
+			"middle_eastern_restaurant",
+			"kebab_shop",
+			"falafel_restaurant",
+			"shawarma_restaurant",
+			"turkish_restaurant",
 		],
 		Mediterranean: [
-			PrimaryType.MediterraneanRestaurant,
-			PrimaryType.GreekRestaurant,
-			PrimaryType.SpanishRestaurant,
-			PrimaryType.TapasRestaurant,
+			"mediterranean_restaurant",
+			"greek_restaurant",
+			"spanish_restaurant",
+			"tapas_restaurant",
 		],
 		American: [
-			PrimaryType.AmericanRestaurant,
-			PrimaryType.HamburgerRestaurant,
-			PrimaryType.Diner,
-			PrimaryType.BarbecueRestaurant,
-			PrimaryType.SteakHouse,
+			"american_restaurant",
+			"hamburger_restaurant",
+			"diner",
+			"barbecue_restaurant",
+			"steak_house",
 		],
 		FastFood: [
-			PrimaryType.FastFoodRestaurant,
-			PrimaryType.HamburgerRestaurant,
-			PrimaryType.SandwichShop,
-			PrimaryType.HotDogRestaurant,
-			PrimaryType.MealTakeaway,
+			"fast_food_restaurant",
+			"hamburger_restaurant",
+			"sandwich_shop",
+			"hot_dog_restaurant",
+			"meal_takeaway",
 		],
-		QuickBites: [
-			PrimaryType.SandwichShop,
-			PrimaryType.Deli,
-			PrimaryType.SnackBar,
-			PrimaryType.FoodCourt,
-			PrimaryType.Cafeteria,
-		],
-		Breakfast: [
-			PrimaryType.BreakfastRestaurant,
-			PrimaryType.BrunchRestaurant,
-			PrimaryType.BagelShop,
-			PrimaryType.Diner,
-		],
-		Seafood: [
-			PrimaryType.SeafoodRestaurant,
-			PrimaryType.OysterBarRestaurant,
-			PrimaryType.FishAndChipsRestaurant,
-		],
-		Vegetarian: [PrimaryType.VeganRestaurant, PrimaryType.VegetarianRestaurant],
-		Restaurant: [PrimaryType.Restaurant],
-		Winery: [PrimaryType.Winery, PrimaryType.Vineyard],
+		QuickBites: ["sandwich_shop", "deli", "snack_bar", "food_court", "cafeteria"],
+		Breakfast: ["breakfast_restaurant", "brunch_restaurant", "bagel_shop", "diner"],
+		Seafood: ["seafood_restaurant", "oyster_bar_restaurant", "fish_and_chips_restaurant"],
+		Vegetarian: ["vegan_restaurant", "vegetarian_restaurant"],
+		Restaurant: ["restaurant"],
+		Winery: ["winery", "vineyard"],
 	},
 
 	/** Stores, markets, and shopping centers. */
 	Shopping: {
 		Grocery: [
-			PrimaryType.GroceryStore,
-			PrimaryType.Supermarket,
-			PrimaryType.ConvenienceStore,
-			PrimaryType.Hypermarket,
-			PrimaryType.DiscountSupermarket,
+			"grocery_store",
+			"supermarket",
+			"convenience_store",
+			"hypermarket",
+			"discount_supermarket",
 		],
-		Market: [
-			PrimaryType.Market,
-			PrimaryType.FarmersMarket,
-			PrimaryType.FleaMarket,
-			PrimaryType.FoodStore,
-		],
-		Clothing: [
-			PrimaryType.ClothingStore,
-			PrimaryType.WomensClothingStore,
-			PrimaryType.ShoeStore,
-			PrimaryType.SportswearStore,
-		],
-		Mall: [PrimaryType.ShoppingMall, PrimaryType.DepartmentStore],
-		Discount: [PrimaryType.DiscountStore, PrimaryType.WarehouseStore, PrimaryType.ThriftStore],
-		Electronics: [PrimaryType.ElectronicsStore, PrimaryType.CellPhoneStore],
+		Market: ["market", "farmers_market", "flea_market", "food_store"],
+		Clothing: ["clothing_store", "womens_clothing_store", "shoe_store", "sportswear_store"],
+		Mall: ["shopping_mall", "department_store"],
+		Discount: ["discount_store", "warehouse_store", "thrift_store"],
+		Electronics: ["electronics_store", "cell_phone_store"],
 		Home: [
-			PrimaryType.FurnitureStore,
-			PrimaryType.HomeGoodsStore,
-			PrimaryType.HomeImprovementStore,
-			PrimaryType.HardwareStore,
-			PrimaryType.BuildingMaterialsStore,
+			"furniture_store",
+			"home_goods_store",
+			"home_improvement_store",
+			"hardware_store",
+			"building_materials_store",
 		],
-		BooksAndGifts: [PrimaryType.BookStore, PrimaryType.GiftShop, PrimaryType.ToyStore],
-		Garden: [PrimaryType.GardenCenter],
-		Liquor: [PrimaryType.LiquorStore],
-		Pets: [PrimaryType.PetStore],
-		Jewelry: [PrimaryType.JewelryStore],
-		Cosmetics: [PrimaryType.CosmeticsStore],
-		AutoParts: [PrimaryType.AutoPartsStore],
-		Butcher: [PrimaryType.ButcherShop],
-		AsianGrocery: [PrimaryType.AsianGroceryStore],
+		BooksAndGifts: ["book_store", "gift_shop", "toy_store"],
+		Garden: ["garden_center"],
+		Liquor: ["liquor_store"],
+		Pets: ["pet_store"],
+		Jewelry: ["jewelry_store"],
+		Cosmetics: ["cosmetics_store"],
+		AutoParts: ["auto_parts_store"],
+		Butcher: ["butcher_shop"],
+		AsianGrocery: ["asian_grocery_store"],
 	},
 
 	/** Clinics, pharmacies, hospitals, and wellness places. */
 	Health: {
-		Pharmacy: [PrimaryType.Pharmacy, PrimaryType.Drugstore],
-		Doctor: [
-			PrimaryType.Doctor,
-			PrimaryType.MedicalClinic,
-			PrimaryType.MedicalCenter,
-			PrimaryType.MedicalLab,
-		],
-		Dentist: [PrimaryType.Dentist, PrimaryType.DentalClinic],
-		Hospital: [PrimaryType.Hospital, PrimaryType.GeneralHospital],
-		Physio: [PrimaryType.Physiotherapist, PrimaryType.Chiropractor],
-		Spa: [
-			PrimaryType.Spa,
-			PrimaryType.Massage,
-			PrimaryType.MassageSpa,
-			PrimaryType.Sauna,
-			PrimaryType.WellnessCenter,
-		],
-		Skin: [PrimaryType.SkinCareClinic],
-		Yoga: [PrimaryType.YogaStudio],
+		Pharmacy: ["pharmacy", "drugstore"],
+		Doctor: ["doctor", "medical_clinic", "medical_center", "medical_lab"],
+		Dentist: ["dentist", "dental_clinic"],
+		Hospital: ["hospital", "general_hospital"],
+		Physio: ["physiotherapist", "chiropractor"],
+		Spa: ["spa", "massage", "massage_spa", "sauna", "wellness_center"],
+		Skin: ["skin_care_clinic"],
+		Yoga: ["yoga_studio"],
 	},
 
 	/** Hotels, hostels, campgrounds, and other lodging. */
 	Lodging: {
-		Hotel: [
-			PrimaryType.Hotel,
-			PrimaryType.Motel,
-			PrimaryType.ResortHotel,
-			PrimaryType.ExtendedStayHotel,
-			PrimaryType.Lodging,
-		],
-		Guesthouse: [
-			PrimaryType.Inn,
-			PrimaryType.GuestHouse,
-			PrimaryType.BedAndBreakfast,
-			PrimaryType.PrivateGuestRoom,
-			PrimaryType.Cottage,
-		],
-		Hostel: [PrimaryType.Hostel],
-		Camping: [PrimaryType.Campground, PrimaryType.CampingCabin, PrimaryType.RvPark],
-		JapaneseInn: [PrimaryType.JapaneseInn, PrimaryType.BudgetJapaneseInn],
-		Farmstay: [PrimaryType.Farmstay],
+		Hotel: ["hotel", "motel", "resort_hotel", "extended_stay_hotel", "lodging"],
+		Guesthouse: ["inn", "guest_house", "bed_and_breakfast", "private_guest_room", "cottage"],
+		Hostel: ["hostel"],
+		Camping: ["campground", "camping_cabin", "rv_park"],
+		JapaneseInn: ["japanese_inn", "budget_japanese_inn"],
+		Farmstay: ["farmstay"],
 	},
 
 	/** Vehicles, parking, and transit. */
 	Mobility: {
-		Parking: [
-			PrimaryType.Parking,
-			PrimaryType.ParkingGarage,
-			PrimaryType.ParkingLot,
-			PrimaryType.ParkAndRide,
-		],
-		Gas: [PrimaryType.GasStation],
-		EvCharging: [PrimaryType.ElectricVehicleChargingStation, PrimaryType.EbikeChargingStation],
-		CarService: [PrimaryType.CarRepair, PrimaryType.CarWash, PrimaryType.TireShop],
-		CarDealer: [PrimaryType.CarDealer, PrimaryType.CarRental, PrimaryType.TruckDealer],
-		Bus: [PrimaryType.BusStop, PrimaryType.BusStation],
-		Rail: [
-			PrimaryType.TrainStation,
-			PrimaryType.SubwayStation,
-			PrimaryType.LightRailStation,
-			PrimaryType.TramStop,
-		],
-		Ferry: [PrimaryType.FerryTerminal, PrimaryType.FerryService],
-		TransitHub: [PrimaryType.TransitStation, PrimaryType.TransitStop, PrimaryType.TransitDepot],
-		Airport: [PrimaryType.Airport, PrimaryType.InternationalAirport],
-		Heliport: [PrimaryType.Heliport, PrimaryType.Airstrip],
-		Taxi: [PrimaryType.TaxiStand, PrimaryType.TaxiService],
-		BikeShare: [PrimaryType.BikeSharingStation],
-		RestStop: [PrimaryType.RestStop, PrimaryType.TruckStop],
+		Parking: ["parking", "parking_garage", "parking_lot", "park_and_ride"],
+		Gas: ["gas_station"],
+		EvCharging: ["electric_vehicle_charging_station", "ebike_charging_station"],
+		CarService: ["car_repair", "car_wash", "tire_shop"],
+		CarDealer: ["car_dealer", "car_rental", "truck_dealer"],
+		Bus: ["bus_stop", "bus_station"],
+		Rail: ["train_station", "subway_station", "light_rail_station", "tram_stop"],
+		Ferry: ["ferry_terminal", "ferry_service"],
+		TransitHub: ["transit_station", "transit_stop", "transit_depot"],
+		Airport: ["airport", "international_airport"],
+		Heliport: ["heliport", "airstrip"],
+		Taxi: ["taxi_stand", "taxi_service"],
+		BikeShare: ["bike_sharing_station"],
+		RestStop: ["rest_stop", "truck_stop"],
 	},
 
 	/** Gyms, stadiums, and sports facilities. */
 	Sports: {
-		Gym: [PrimaryType.Gym, PrimaryType.FitnessCenter],
-		Golf: [PrimaryType.GolfCourse, PrimaryType.IndoorGolfCourse],
-		Stadium: [PrimaryType.Stadium, PrimaryType.Arena, PrimaryType.SportsComplex],
-		SportsClub: [PrimaryType.SportsClub, PrimaryType.SportsSchool, PrimaryType.SportsCoaching],
-		Courts: [PrimaryType.TennisCourt, PrimaryType.AthleticField],
-		Swimming: [PrimaryType.SwimmingPool],
-		IceRink: [PrimaryType.IceSkatingRink],
-		Playground: [PrimaryType.Playground, PrimaryType.IndoorPlayground],
-		Ski: [PrimaryType.SkiResort],
-		Fishing: [PrimaryType.FishingPier, PrimaryType.FishingPond, PrimaryType.FishingCharter],
+		Gym: ["gym", "fitness_center"],
+		Golf: ["golf_course", "indoor_golf_course"],
+		Stadium: ["stadium", "arena", "sports_complex"],
+		SportsClub: ["sports_club", "sports_school", "sports_coaching"],
+		Courts: ["tennis_court", "athletic_field"],
+		Swimming: ["swimming_pool"],
+		IceRink: ["ice_skating_rink"],
+		Playground: ["playground", "indoor_playground"],
+		Ski: ["ski_resort"],
+		Fishing: ["fishing_pier", "fishing_pond", "fishing_charter"],
 	},
 
 	/** Parks, museums, nightlife, and other places to visit. */
 	Attraction: {
-		CityPark: [
-			PrimaryType.Park,
-			PrimaryType.CityPark,
-			PrimaryType.DogPark,
-			PrimaryType.Garden,
-			PrimaryType.BotanicalGarden,
-		],
-		Nature: [
-			PrimaryType.NationalPark,
-			PrimaryType.StatePark,
-			PrimaryType.NaturePreserve,
-			PrimaryType.WildlifePark,
-			PrimaryType.WildlifeRefuge,
-		],
-		Water: [PrimaryType.Beach, PrimaryType.Lake, PrimaryType.River, PrimaryType.Island],
-		Viewpoint: [PrimaryType.ScenicSpot, PrimaryType.ObservationDeck, PrimaryType.MountainPeak],
-		Museum: [
-			PrimaryType.Museum,
-			PrimaryType.ArtMuseum,
-			PrimaryType.HistoryMuseum,
-			PrimaryType.ArtGallery,
-			PrimaryType.Planetarium,
-		],
+		CityPark: ["park", "city_park", "dog_park", "garden", "botanical_garden"],
+		Nature: ["national_park", "state_park", "nature_preserve", "wildlife_park", "wildlife_refuge"],
+		Water: ["beach", "lake", "river", "island"],
+		Viewpoint: ["scenic_spot", "observation_deck", "mountain_peak"],
+		Museum: ["museum", "art_museum", "history_museum", "art_gallery", "planetarium"],
 		Sights: [
-			PrimaryType.TouristAttraction,
-			PrimaryType.HistoricalLandmark,
-			PrimaryType.HistoricalPlace,
-			PrimaryType.Monument,
-			PrimaryType.CulturalLandmark,
+			"tourist_attraction",
+			"historical_landmark",
+			"historical_place",
+			"monument",
+			"cultural_landmark",
 		],
 		PerformingArts: [
-			PrimaryType.PerformingArtsTheater,
-			PrimaryType.ConcertHall,
-			PrimaryType.OperaHouse,
-			PrimaryType.PhilharmonicHall,
-			PrimaryType.Amphitheatre,
+			"performing_arts_theater",
+			"concert_hall",
+			"opera_house",
+			"philharmonic_hall",
+			"amphitheatre",
 		],
-		Cinema: [PrimaryType.MovieTheater],
-		Nightlife: [
-			PrimaryType.NightClub,
-			PrimaryType.Karaoke,
-			PrimaryType.LiveMusicVenue,
-			PrimaryType.ComedyClub,
-			PrimaryType.Casino,
-		],
-		Amusement: [
-			PrimaryType.AmusementPark,
-			PrimaryType.AmusementCenter,
-			PrimaryType.WaterPark,
-			PrimaryType.Zoo,
-			PrimaryType.Aquarium,
-		],
+		Cinema: ["movie_theater"],
+		Nightlife: ["night_club", "karaoke", "live_music_venue", "comedy_club", "casino"],
+		Amusement: ["amusement_park", "amusement_center", "water_park", "zoo", "aquarium"],
 		Activities: [
-			PrimaryType.BowlingAlley,
-			PrimaryType.VideoArcade,
-			PrimaryType.MiniatureGolfCourse,
-			PrimaryType.GoKartingVenue,
-			PrimaryType.PaintballCenter,
+			"bowling_alley",
+			"video_arcade",
+			"miniature_golf_course",
+			"go_karting_venue",
+			"paintball_center",
 		],
-		Events: [
-			PrimaryType.WeddingVenue,
-			PrimaryType.EventVenue,
-			PrimaryType.BanquetHall,
-			PrimaryType.ConventionCenter,
-		],
-		Worship: [
-			PrimaryType.PlaceOfWorship,
-			PrimaryType.Church,
-			PrimaryType.Mosque,
-			PrimaryType.Synagogue,
-		],
-		Temple: [PrimaryType.BuddhistTemple, PrimaryType.HinduTemple, PrimaryType.ShintoShrine],
-		Plaza: [PrimaryType.Plaza, PrimaryType.TownSquare],
+		Events: ["wedding_venue", "event_venue", "banquet_hall", "convention_center"],
+		Worship: ["place_of_worship", "church", "mosque", "synagogue"],
+		Temple: ["buddhist_temple", "hindu_temple", "shinto_shrine"],
+		Plaza: ["plaza", "town_square"],
 	},
 
 	/** Personal and professional services. */
 	Service: {
-		Hair: [PrimaryType.HairSalon, PrimaryType.HairCare, PrimaryType.BarberShop],
-		Beauty: [
-			PrimaryType.BeautySalon,
-			PrimaryType.NailSalon,
-			PrimaryType.MakeupArtist,
-			PrimaryType.Beautician,
-		],
-		Trades: [
-			PrimaryType.Electrician,
-			PrimaryType.Plumber,
-			PrimaryType.Painter,
-			PrimaryType.RoofingContractor,
-			PrimaryType.GeneralContractor,
-		],
-		Locksmith: [PrimaryType.Locksmith],
-		Pets: [PrimaryType.VeterinaryCare, PrimaryType.PetCare, PrimaryType.PetBoardingService],
-		Professional: [
-			PrimaryType.Lawyer,
-			PrimaryType.Accounting,
-			PrimaryType.InsuranceAgency,
-			PrimaryType.RealEstateAgency,
-		],
-		Bank: [PrimaryType.Bank, PrimaryType.Atm],
-		Laundry: [PrimaryType.Laundry, PrimaryType.Tailor],
-		Travel: [
-			PrimaryType.TravelAgency,
-			PrimaryType.TourAgency,
-			PrimaryType.TouristInformationCenter,
-		],
-		Shipping: [PrimaryType.CourierService, PrimaryType.ShippingService],
-		Florist: [PrimaryType.Florist],
-		Childcare: [PrimaryType.ChildCareAgency],
-		Funeral: [PrimaryType.FuneralHome, PrimaryType.Cemetery],
-		Moving: [PrimaryType.MovingCompany, PrimaryType.Storage],
+		Hair: ["hair_salon", "hair_care", "barber_shop"],
+		Beauty: ["beauty_salon", "nail_salon", "makeup_artist", "beautician"],
+		Trades: ["electrician", "plumber", "painter", "roofing_contractor", "general_contractor"],
+		Locksmith: ["locksmith"],
+		Pets: ["veterinary_care", "pet_care", "pet_boarding_service"],
+		Professional: ["lawyer", "accounting", "insurance_agency", "real_estate_agency"],
+		Bank: ["bank", "atm"],
+		Laundry: ["laundry", "tailor"],
+		Travel: ["travel_agency", "tour_agency", "tourist_information_center"],
+		Shipping: ["courier_service", "shipping_service"],
+		Florist: ["florist"],
+		Childcare: ["child_care_agency"],
+		Funeral: ["funeral_home", "cemetery"],
+		Moving: ["moving_company", "storage"],
 	},
 
 	/** Schools, offices, government, and housing. */
 	Civic: {
-		Office: [PrimaryType.CorporateOffice, PrimaryType.BusinessCenter, PrimaryType.CoworkingSpace],
+		Office: ["corporate_office", "business_center", "coworking_space"],
 		School: [
-			PrimaryType.School,
-			PrimaryType.PrimarySchool,
-			PrimaryType.SecondarySchool,
-			PrimaryType.Preschool,
-			PrimaryType.EducationalInstitution,
+			"school",
+			"primary_school",
+			"secondary_school",
+			"preschool",
+			"educational_institution",
 		],
-		University: [
-			PrimaryType.University,
-			PrimaryType.ResearchInstitute,
-			PrimaryType.AcademicDepartment,
-		],
-		Library: [PrimaryType.Library],
+		University: ["university", "research_institute", "academic_department"],
+		Library: ["library"],
 		Government: [
-			PrimaryType.CityHall,
-			PrimaryType.GovernmentOffice,
-			PrimaryType.LocalGovernmentOffice,
-			PrimaryType.Courthouse,
-			PrimaryType.Embassy,
+			"city_hall",
+			"government_office",
+			"local_government_office",
+			"courthouse",
+			"embassy",
 		],
-		Safety: [PrimaryType.Police, PrimaryType.NeighborhoodPoliceStation, PrimaryType.FireStation],
-		Post: [PrimaryType.PostOffice],
-		Housing: [
-			PrimaryType.ApartmentBuilding,
-			PrimaryType.ApartmentComplex,
-			PrimaryType.CondominiumComplex,
-			PrimaryType.HousingComplex,
-		],
-		Farm: [PrimaryType.Farm, PrimaryType.Ranch],
-		Restroom: [PrimaryType.PublicBathroom],
+		Safety: ["police", "neighborhood_police_station", "fire_station"],
+		Post: ["post_office"],
+		Housing: ["apartment_building", "apartment_complex", "condominium_complex", "housing_complex"],
+		Farm: ["farm", "ranch"],
+		Restroom: ["public_bathroom"],
 	},
 } as const satisfies Record<string, Record<string, PrimaryTypePreset>>;

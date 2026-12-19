@@ -133,13 +133,12 @@ type PlacePredictionsOptions = {
 	 *
 	 * @example
 	 * ```ts
-	 * ['business', 'place', 'atm'] // passed as string
-	 * [PrimaryType.Gym] // Single type
+	 * ['business', 'place', 'atm'] // single types strictly typed
 	 * PrimaryTypes.Attraction.Museum // Location type preset
 	 * ```
 	 *
-	 * @see {@link PrimaryTypes} for presets
 	 * @see {@link PrimaryType} for single types
+	 * @see {@link PrimaryTypes} for presets
 	 */
 	includedPrimaryTypes?: IncludedPrimaryTypes;
 	includeQueryPredictions?: false;
