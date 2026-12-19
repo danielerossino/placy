@@ -1,4 +1,5 @@
-import type { FieldsOf, PlaceFieldMask, PlaceWithFields } from "../../../shared/types";
+import type { FieldsOf, PlaceWithFields } from "../../../shared/types";
+import type { PlaceFieldMask } from "../../../types";
 
 /** Response type of {@link getPlaceDetails} for the given field mask. */
 type PlaceDetails<M extends PlaceFieldMask> = PlaceWithFields<FieldsOf<M>>;

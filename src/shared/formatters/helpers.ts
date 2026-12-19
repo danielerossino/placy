@@ -1,4 +1,4 @@
-import type { AddressComponent } from "../types";
+import type { AddressComponent } from "../../types";
 
 type ComponentLength = "long" | "short";
 

@@ -1,6 +1,6 @@
 import { createGlocusError, GlocusError } from "../../shared/errors";
-import type { PlaceFieldMask } from "../../shared/types";
 import { buildFieldMask } from "../../shared/types";
+import type { PlaceFieldMask } from "../../types";
 import type { GetPlaceDetailsOptions, PlaceDetails } from "./types";
 
 const placesApiOrigin = "https://places.googleapis.com/v1";

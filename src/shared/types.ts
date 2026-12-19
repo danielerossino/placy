@@ -1,3 +1,14 @@
+import type {
+	AddressComponent,
+	LatLng,
+	OpeningHours,
+	Photo,
+	PlaceFieldName,
+	PostalAddress,
+	Review,
+	Viewport,
+} from "../types";
+
 /**
  * Fields accepted by the Place Details (New) `X-Goog-FieldMask` header.
  * The request is billed at the highest SKU among the requested fields.
@@ -180,70 +191,7 @@ enum PlaceField {
  */
 
 type LocalizedText = { text: string; languageCode: string };
-type LatLng = { latitude: number; longitude: number };
-type Viewport = { low: LatLng; high: LatLng };
 type Money = { currencyCode: string; units?: string; nanos?: number };
-
-/** Google omits empty fields: `types` is missing for unclassified components (e.g. a shopping centre name). */
-type AddressComponent = {
-	longText?: string;
-	shortText?: string;
-	types?: string[];
-	languageCode?: string;
-};
-
-type PostalAddress = {
-	revision?: number;
-	regionCode: string;
-	languageCode?: string;
-	postalCode?: string;
-	sortingCode?: string;
-	administrativeArea?: string;
-	locality?: string;
-	sublocality?: string;
-	addressLines?: string[];
-	recipients?: string[];
-	organization?: string;
-};
-
-type OpeningHoursPoint = {
-	day: number;
-	hour: number;
-	minute: number;
-	date?: { year: number; month: number; day: number };
-	truncated?: boolean;
-};
-
-type OpeningHours = {
-	openNow?: boolean;
-	periods?: { open: OpeningHoursPoint; close?: OpeningHoursPoint }[];
-	weekdayDescriptions?: string[];
-	secondaryHoursType?: string;
-	specialDays?: { date: { year: number; month: number; day: number } }[];
-	nextOpenTime?: string;
-	nextCloseTime?: string;
-};
-
-type Photo = {
-	name: string;
-	widthPx: number;
-	heightPx: number;
-	authorAttributions: { displayName: string; uri: string; photoUri: string }[];
-	flagContentUri?: string;
-	googleMapsUri?: string;
-};
-
-type Review = {
-	name: string;
-	relativePublishTimeDescription: string;
-	rating: number;
-	text?: LocalizedText;
-	originalText?: LocalizedText;
-	authorAttribution: { displayName: string; uri: string; photoUri: string };
-	publishTime: string;
-	flagContentUri?: string;
-	googleMapsUri?: string;
-};
 
 type PlaceSummary = {
 	text?: LocalizedText;
@@ -276,6 +224,7 @@ type PlaceResource = {
 		| "OPERATIONAL"
 		| "CLOSED_TEMPORARILY"
 		| "CLOSED_PERMANENTLY"
+		| "FUTURE_OPENING"
 		| "BUSINESS_STATUS_UNSPECIFIED";
 	consumerAlert?: Record<string, unknown>;
 	containingPlaces?: PlaceReference[];
@@ -387,9 +336,6 @@ type PlaceResource = {
 	websiteUri?: string;
 };
 
-/** Plain string literal version of {@link PlaceField}, e.g. `"displayName"`. */
-type PlaceFieldName = `${PlaceField}`;
-
 /**
  * Narrows {@link PlaceResource} to the requested fields only.
  * Accepts both enum members and their string values.
@@ -397,8 +343,8 @@ type PlaceFieldName = `${PlaceField}`;
  * Every requested field is a required key whose value may be `undefined`
  * (Google omits fields it has no data for).
  */
-type PlaceWithFields<F extends string> = {
-	[K in Extract<keyof PlaceResource, `${F}`>]: PlaceResource[K];
+type PlaceWithFields<F extends string, R = PlaceResource> = {
+	[K in Extract<keyof R, `${F}`>]: R[K];
 };
 
 /*
@@ -608,14 +554,14 @@ const PlacePreset = {
 
 type PlacePresetName = keyof typeof PlacePreset;
 
-/**
- * The set of informations to retrieve about the place.
- * Either a preset name, or a list of fields (enum members or their string values).
- */
-type PlaceFieldMask = PlacePresetName | readonly (PlaceField | PlaceFieldName)[];
+/** Fields that can be requested in a field mask. */
+type MaskField = Exclude<
+	PlaceField | PlaceFieldName,
+	PlaceField.RoutingSummaries | "routingSummaries"
+>;
 
 /** Extracts the union of requested fields from a field mask. */
-type FieldsOf<M extends PlaceFieldMask> = M extends PlacePresetName
+type FieldsOf<M extends PlacePresetName | readonly string[]> = M extends PlacePresetName
 	? (typeof PlacePreset)[M] extends readonly (infer F)[]
 		? F
 		: never
@@ -623,40 +569,22 @@ type FieldsOf<M extends PlaceFieldMask> = M extends PlacePresetName
 		? F
 		: never;
 
-const buildFieldMask = (fieldMask: PlaceFieldMask, prefix = ""): string => {
+const buildFieldMask = (fieldMask: PlacePresetName | readonly string[], prefix = ""): string => {
 	const fields: readonly string[] =
 		typeof fieldMask === "string" ? PlacePreset[fieldMask] : fieldMask;
 	return [...new Set(fields)].map((field) => `${prefix}${field}`).join(",");
 };
 
-type GeoCoordinates = {
-	latitude: number;
-	longitude: number;
-};
-
-type CircleLocation = {
-	circle: {
-		center: GeoCoordinates;
-		radius: number;
-	};
-};
+type Without<T, U> = Partial<Record<Exclude<keyof U, keyof T>, never>>;
+type Xor<T, U> = (T & Without<T, U>) | (U & Without<U, T>);
 
 export type {
-	AddressComponent,
-	CircleLocation,
 	FieldsOf,
-	GeoCoordinates,
-	LatLng,
 	LocalizedText,
-	OpeningHours,
-	Photo,
-	PlaceFieldMask,
-	PlaceFieldName,
+	MaskField,
 	PlacePresetName,
 	PlaceResource,
 	PlaceWithFields,
-	PostalAddress,
-	Review,
-	Viewport,
+	Xor,
 };
 export { buildFieldMask, PlaceField, PlacePreset };

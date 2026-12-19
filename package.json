@@ -54,9 +54,25 @@
       "types": "./dist/nearby-search/server.d.mts",
       "import": "./dist/nearby-search/server.mjs"
     },
+    "./text-search": {
+      "types": "./dist/text-search.d.mts",
+      "import": "./dist/text-search.mjs"
+    },
+    "./text-search/client": {
+      "types": "./dist/text-search/client.d.mts",
+      "import": "./dist/text-search/client.mjs"
+    },
+    "./text-search/server": {
+      "types": "./dist/text-search/server.d.mts",
+      "import": "./dist/text-search/server.mjs"
+    },
     "./formatters": {
       "types": "./dist/formatters.d.mts",
       "import": "./dist/formatters.mjs"
+    },
+    "./types": {
+      "types": "./dist/types.d.mts",
+      "import": "./dist/types.mjs"
     }
   },
   "files": [

@@ -1,24 +1,12 @@
 import type { PrimaryTypes, TableAPlaceType } from "../../../shared/place-types";
-import type {
-	CircleLocation,
-	FieldsOf,
-	PlaceField,
-	PlaceFieldName,
-	PlacePreset,
-	PlacePresetName,
-	PlaceWithFields,
-} from "../../../shared/types";
-
-type NearbySearchField = Exclude<
-	PlaceField | PlaceFieldName,
-	PlaceField.RoutingSummaries | "routingSummaries"
->;
+import type { FieldsOf, PlacePreset, PlaceWithFields } from "../../../shared/types";
+import type { CircleLocation, PlaceFieldMask } from "../../../types";
 
 /**
  * The set of informations to retrieve about each place.
  * Either a preset name, or a list of fields (enum members or their string values).
  */
-type NearbySearchFieldMask = PlacePresetName | readonly NearbySearchField[];
+type NearbySearchFieldMask = PlaceFieldMask;
 
 /** Up to 50 place types. */
 type PlaceTypeFilter = readonly TableAPlaceType[];
@@ -124,7 +112,6 @@ type NearbySearchClientFunction = <const M extends NearbySearchFieldMask>(
 export type {
 	NearbySearchClientFunction,
 	NearbySearchClientOptions,
-	NearbySearchField,
 	NearbySearchFieldMask,
 	NearbySearchFunction,
 	NearbySearchOptions,

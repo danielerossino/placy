@@ -1,17 +1,9 @@
 import type { IncludedPrimaryTypes, PrimaryType, PrimaryTypes } from "../../../shared/place-types";
-import type { CircleLocation, GeoCoordinates } from "../../../shared/types";
+import type { Xor } from "../../../shared/types";
+import type { CircleLocation, LatLng, RectangleLocation } from "../../../types";
 import type { AutocompleteResponse, PlacePredictionResponse } from "./responses";
 
-interface SquareLocation {
-	rectangle: {
-		low: GeoCoordinates;
-		high: GeoCoordinates;
-	};
-}
-
-type Without<T, U> = Partial<Record<Exclude<keyof U, keyof T>, never>>;
-type Xor<T, U> = (T & Without<T, U>) | (U & Without<U, T>);
-type LocationArea = Xor<SquareLocation, CircleLocation>;
+type LocationArea = Xor<RectangleLocation, CircleLocation>;
 type LocationsOptions = Xor<
 	{
 		/**
@@ -84,7 +76,7 @@ type BaseAutocompleteOptions = {
 	 * @default 'en'
 	 */
 	languageCode?: string;
-	origin?: GeoCoordinates;
+	origin?: LatLng;
 	/**
 	 * Whether to include businesses without a physical legal location
 	 *

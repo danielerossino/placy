@@ -1,10 +1,4 @@
-/** Error body returned by Google on non-2xx responses. */
-type GoogleApiError = {
-	code: number;
-	message: string;
-	status: string;
-	details?: unknown[];
-};
+import type { GoogleApiError } from "../types";
 
 class GlocusError extends Error {
 	/** HTTP status code, when a response was received. */
@@ -27,4 +21,4 @@ const createGlocusError = async (
 	return new GlocusError(message, { name: options.name, cause, status: response.status });
 };
 
-export { createGlocusError, GlocusError, type GoogleApiError };
+export { createGlocusError, GlocusError };
