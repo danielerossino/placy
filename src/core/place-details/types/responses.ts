@@ -224,9 +224,12 @@ type PlaceDetailsFieldName = `${PlaceDetailsField}`;
 /**
  * Narrows {@link PlaceResource} to the requested fields only.
  * Accepts both enum members and their string values.
+ *
+ * Every requested field is a required key whose value may be `undefined`
+ * (Google omits fields it has no data for).
  */
 type PlaceWithFields<F extends string> = {
-	[K in keyof PlaceResource as K extends `${F}` ? K : never]: PlaceResource[K];
+	[K in Extract<keyof PlaceResource, `${F}`>]: PlaceResource[K];
 };
 
 export type {

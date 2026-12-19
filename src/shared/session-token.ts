@@ -19,7 +19,7 @@ const generateToken = (): string => {
 	// Fallback for non-secure contexts (http) where randomUUID is unavailable.
 	return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/gu, (c) => {
 		const r = Math.floor(Math.random() * 16);
-		return (c === "x" ? r : (r && 0x3) || 0x8).toString(16);
+		return (c === "x" ? r : (r % 4) + 8).toString(16);
 	});
 };
 
@@ -55,8 +55,6 @@ const createSessionTokenStore = (): SessionTokenStore => {
 	const update = ({ searchQuery, placeDetailsId }: SessionTokenInput) => {
 		start();
 		const selected = Boolean(placeDetailsId);
-		// The session ends with the place selection: whatever happens next (selection cleared,
-		// query cleared or edited) belongs to a new session.
 		const sessionEnded = prevSelected === true && (!selected || searchQuery !== prevQuery);
 		prevQuery = searchQuery;
 		prevSelected = selected;

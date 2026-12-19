@@ -10,14 +10,22 @@ import type {
 	PlaceDetailReviews,
 	PlaceWithFields,
 } from "../types";
-import { flagsToList, formatTime, getComponent, moneyToNumber } from "./helpers";
+import {
+	DAYS_IN_WEEK,
+	flagsToList,
+	formatTime,
+	getComponent,
+	matchWeekdayDescriptions,
+	moneyToNumber,
+} from "./helpers";
 
 /**
- * Fields a formatter reads. `Req` are the ones it can't work without, `Opt`
- * only add detail. All of them are optional in the type, since Google omits
- * fields it has no data for even when requested.
+ * Fields a formatter reads. `Req` must be part of the field mask (their keys
+ * are required, values may still be `undefined` when Google has no data),
+ * `Opt` only add detail and may be missing from the mask entirely.
  */
-type Input<Req extends string, Opt extends string = never> = PlaceWithFields<Req | Opt>;
+type Input<Req extends string, Opt extends string = never> = PlaceWithFields<Req> &
+	Partial<PlaceWithFields<Opt>>;
 
 /*
  * Each formatter declares the minimum set of fields it needs, so it accepts
@@ -38,7 +46,6 @@ type CoordinatesInput = Input<"location", "viewport">;
  *
  * (or `PlaceDetailsPreset.coordinates` that includes both)
  *
- * Returns `undefined` when the place has no coordinates information.
  */
 const formatToCoordinates = (place: CoordinatesInput): PlaceDetailCoordinates | undefined => {
 	const { location, viewport } = place;
@@ -70,7 +77,6 @@ type AddressInput = Input<"addressComponents", "formattedAddress" | "location">;
  *
  * (or `PlaceDetailsPreset.address` that includes all of them)
  *
- * Returns `undefined` when the place has no address information.
  */
 const formatToAddress = (place: AddressInput): PlaceDetailAddress => {
 	const components = place.addressComponents;
@@ -104,7 +110,6 @@ type PostalAddressInput = Input<"postalAddress">;
  *
  * (or `PlaceDetailsPreset.address` that includes it)
  *
- * Returns `undefined` when the place has no postal address information.
  */
 const formatToPostalAddress = (place: PostalAddressInput): PlaceDetailPostalAddress | undefined => {
 	const address = place.postalAddress;
@@ -138,7 +143,6 @@ type ContactInput = Input<"nationalPhoneNumber" | "internationalPhoneNumber" | "
  *
  * (or `PlaceDetailsPreset.contact` that includes both)
  *
- * Returns `undefined` when the place has no contact information.
  */
 const formatToContact = (place: ContactInput): PlaceDetailContact => ({
 	phone: place.nationalPhoneNumber,
@@ -152,14 +156,32 @@ const formatToContact = (place: ContactInput): PlaceDetailContact => ({
 
 type OpeningHoursInput = Input<"regularOpeningHours", "currentOpeningHours">;
 
-const DAYS_IN_WEEK = 7;
+type FormatOptions = {
+	/**
+	 * The `languageCode` used for the request. Needed to attach Google's
+	 * localized `weekdayDescriptions` to the right day: their order and first
+	 * day of the week depend on the locale. Defaults to the runtime locale.
+	 */
+	languageCode?: string;
+};
 
-/** `descriptions` starts from Monday, `days` from Sunday. */
-const applyWeekdayDescriptions = (days: DayOpeningHours[], descriptions: string[]): void => {
-	for (const [i, description] of descriptions.entries()) {
-		const day = days[(i + 1) % DAYS_IN_WEEK];
+/**
+ * Attaches each description to its day by matching the localized day name.
+ * Leaves `description` unset when the descriptions can't be matched reliably.
+ */
+const applyWeekdayDescriptions = (
+	days: DayOpeningHours[],
+	descriptions: readonly string[],
+	languageCode: string | undefined
+): void => {
+	const matched = matchWeekdayDescriptions(descriptions, languageCode);
+	if (!matched) {
+		return;
+	}
+	for (const [i, dayIndex] of matched.entries()) {
+		const day = days[dayIndex];
 		if (day) {
-			day.description = description;
+			day.description = descriptions[i];
 		}
 	}
 };
@@ -171,9 +193,14 @@ const applyWeekdayDescriptions = (days: DayOpeningHours[], descriptions: string[
  *
  * (or `PlaceDetailsPreset.contact` that includes both)
  *
- * Returns `undefined` when the place has no opening hours information.
+ * Pass the request's `languageCode` in `options` so that the localized
+ * descriptions are attached to the right day.
+ *
  */
-const formatToOpeningHours = (place: OpeningHoursInput): PlaceDetailOpeningHours | undefined => {
+const formatToOpeningHours = (
+	place: OpeningHoursInput,
+	options: FormatOptions = {}
+): PlaceDetailOpeningHours | undefined => {
 	const current = place.currentOpeningHours;
 	const hours = place.regularOpeningHours ?? current;
 	if (!hours) {
@@ -207,10 +234,9 @@ const formatToOpeningHours = (place: OpeningHoursInput): PlaceDetailOpeningHours
 		}
 	}
 
-	// `weekdayDescriptions` starts from Monday, `day` from Sunday
-	const descriptions = hours.weekdayDescriptions;
-	if (descriptions?.length === DAYS_IN_WEEK) {
-		applyWeekdayDescriptions(days, descriptions);
+	// `weekdayDescriptions` order depends on the locale, `day` starts from Sunday
+	if (hours.weekdayDescriptions) {
+		applyWeekdayDescriptions(days, hours.weekdayDescriptions, options.languageCode);
 	}
 
 	return {
@@ -235,7 +261,6 @@ type ReviewsInput = Input<"reviews", "rating" | "userRatingCount" | "reviewSumma
  *
  * (or `PlaceDetailsPreset.reviews` that includes all of them)
  *
- * Returns `undefined` when the place has no reviews information.
  */
 const formatToReviews = (place: ReviewsInput): PlaceDetailReviews => ({
 	rating: place.rating,
@@ -339,9 +364,14 @@ const PRICE_LEVELS: Record<string, number> = {
  *
  * (or `PlaceDetailsPreset.restaurant` that includes all of them)
  *
- * Returns `undefined` when the place has no restaurant information.
+ * Pass the request's `languageCode` in `options` so that the localized
+ * opening hours descriptions are attached to the right day.
+ *
  */
-const formatToRestaurant = (place: RestaurantInput): PlaceDetailRestaurant => {
+const formatToRestaurant = (
+	place: RestaurantInput,
+	options: FormatOptions = {}
+): PlaceDetailRestaurant => {
 	const { priceRange } = place;
 	const currency = priceRange?.startPrice?.currencyCode ?? priceRange?.endPrice?.currencyCode;
 
@@ -351,7 +381,7 @@ const formatToRestaurant = (place: RestaurantInput): PlaceDetailRestaurant => {
 		category: place.primaryTypeDisplayName?.text,
 		address: formatToAddress(place),
 		contact: formatToContact(place),
-		openingHours: formatToOpeningHours(place),
+		openingHours: formatToOpeningHours(place, options),
 		rating: place.rating,
 		ratingCount: place.userRatingCount,
 		priceLevel: place.priceLevel ? PRICE_LEVELS[place.priceLevel] : undefined,
