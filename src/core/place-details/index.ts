@@ -1,2 +1,2 @@
+export * from "./get-place-details";
 export * from "./types";
-export * from "./use-place-details";

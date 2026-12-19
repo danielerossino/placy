@@ -1,3 +1,4 @@
+import { createGlocusError, GlocusError } from "../../shared/errors";
 import type { AutocompleteOptions, AutocompleteResponse } from "./types";
 import type {
 	OriginalPlacePredictionsResponse,
@@ -67,9 +68,13 @@ const parseAutocompleteResponse = (
 		return [];
 	});
 
-const fetchAutocompleteInternal = (input: string, options: AutocompleteOptions) =>
+const fetchAutocompleteInternal = (
+	input: string,
+	options: AutocompleteOptions & { signal?: AbortSignal }
+) =>
 	fetch(`${placesApiOrigin}/places:autocomplete`, {
 		method: "POST",
+		signal: options.signal,
 		headers: {
 			"Content-Type": "application/json",
 			"X-Goog-Api-Key": options.apiKey,
@@ -80,7 +85,7 @@ const fetchAutocompleteInternal = (input: string, options: AutocompleteOptions) 
 		body: JSON.stringify({
 			input,
 			sessionToken: options.sessionToken ?? "",
-			languageCode: options.languageCode,
+			languageCode: options.languageCode ?? "en",
 			includedRegionCodes: options.includedRegionCodes,
 			includedPrimaryTypes: options.includedPrimaryTypes,
 			includeFutureOpeningBusinesses: options.includeFutureOpeningBusinesses ?? false,
@@ -94,4 +99,38 @@ const fetchAutocompleteInternal = (input: string, options: AutocompleteOptions) 
 		}),
 	});
 
-export { fetchAutocompleteInternal, parseAutocompleteResponse };
+const requestAutocomplete = async (
+	input: string,
+	options: AutocompleteOptions & { signal?: AbortSignal }
+): Promise<AutocompleteResponse[]> => {
+	let response: Response;
+	try {
+		response = await fetchAutocompleteInternal(input, options);
+	} catch (error) {
+		throw new GlocusError("Failed to fetch place suggestions", {
+			name: "Autocomplete",
+			cause: error,
+		});
+	}
+
+	if (!response.ok) {
+		throw await createGlocusError(response, `Places API responded with status ${response.status}`, {
+			name: "Autocomplete",
+		});
+	}
+
+	try {
+		const data = (await response.json()) as
+			| OriginalPlacePredictionsResponse
+			| OriginalQueryPredictionsResponse;
+		return parseAutocompleteResponse(data);
+	} catch (error) {
+		throw new GlocusError("Invalid response from Places API", {
+			name: "Autocomplete",
+			cause: error,
+			status: response.status,
+		});
+	}
+};
+
+export { requestAutocomplete };

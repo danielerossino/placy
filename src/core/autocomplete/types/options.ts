@@ -93,7 +93,7 @@ type BaseAutocompleteOptions = {
 	 *
 	 * @default 'en'
 	 */
-	languageCode: string;
+	languageCode?: string;
 	origin?: GeoCoordinates;
 	/**
 	 * Whether to include businesses without a physical legal location

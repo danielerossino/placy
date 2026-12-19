@@ -1,21 +1,7 @@
-import { fetchAutocompleteInternal, parseAutocompleteResponse } from "../shared";
+import { requestAutocomplete } from "../shared";
 import type { AutocompleteFunction, AutocompleteOptions, AutocompleteResponse } from "../types";
 
-export const fetchAutocomplete = (
-	input: string,
-	options: AutocompleteOptions & { signal?: AbortSignal }
-): Promise<AutocompleteResponse[]> =>
-	fetchAutocompleteInternal(input, options)
-		.then((response) => {
-			if (!response.ok) {
-				throw new Error(`Places API responded with status ${response.status}`);
-			}
-			return response.json();
-		})
-		.then(parseAutocompleteResponse)
-		.catch((error) => {
-			throw new Error("Failed to fetch place suggestions", { cause: error });
-		});
+export const fetchAutocomplete = requestAutocomplete;
 
 type PendingSuggestion = {
 	resolve: (value: AutocompleteResponse[]) => void;
@@ -30,7 +16,7 @@ type AutocompleteState = {
 
 const states = new Map<string | null, AutocompleteState>();
 
-// The field mask, picked from `isQueryPredictions`, decides which suggestions types come back.
+// The field mask, picked from `includeQueryPredictions`, decides which suggestions types come back.
 const autocomplete = ((
 	search: string,
 	{ debounceMs = 200, id = null, ...options }: AutocompleteOptions
