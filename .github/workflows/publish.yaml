@@ -1,0 +1,22 @@
+name: Publish Package
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build & Publish Package
+        run: |
+          echo "Publishing package for tag ${{ github.ref_name }}..."
+          # es. npm publish / twine upload / docker push
+        env:
+          # Usa sempre i GitHub Secrets per i token, mai hardcodati
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
