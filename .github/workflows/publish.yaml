@@ -12,7 +12,7 @@ jobs:
       contents: read
       packages: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build & Publish Package
         run: |
           echo "Publishing package for tag ${{ github.ref_name }}..."

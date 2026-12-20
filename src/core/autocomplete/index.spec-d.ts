@@ -162,7 +162,6 @@ describe("autocomplete options", () => {
 			autocompleteServer("Berlin", {
 				...baseOptions,
 				includedRegionCodes: [
-					// @ts-expect-error at most 15 region codes are allowed
 					"de",
 					"it",
 					"fr",
@@ -178,6 +177,7 @@ describe("autocomplete options", () => {
 					"se",
 					"no",
 					"fi",
+					// @ts-expect-error at most 15 region codes are allowed
 					"ie",
 				],
 			});
