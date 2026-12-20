@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { notFoundError, placeDetailsOptions } from "../../test/fixtures/get-place-details";
 import { GlocusError } from "../../types";
-import { getPlaceDetails } from "./get-place-details";
+import { placeDetails } from "./get-place-details";
 
 const mockFetch = (response: Response) => {
 	const fetchMock = vi.fn((_url: string, _init: RequestInit) => Promise.resolve(response));
@@ -9,12 +9,12 @@ const mockFetch = (response: Response) => {
 	return fetchMock;
 };
 
-describe("getPlaceDetails", () => {
+describe("placeDetails", () => {
 	it("handles unexpected Google API errors", async () => {
 		const fetchMock = vi.fn(() => Promise.reject(new Error("Test API Error")));
 		vi.stubGlobal("fetch", fetchMock);
 
-		const pending = getPlaceDetails("berlin-id", placeDetailsOptions);
+		const pending = placeDetails("berlin-id", placeDetailsOptions);
 
 		await expect(pending).rejects.toThrow(GlocusError);
 		await expect(pending).rejects.toMatchObject({
@@ -27,7 +27,7 @@ describe("getPlaceDetails", () => {
 	it("handles expected Google API errors when response is not ok", async () => {
 		const fetchMock = mockFetch(Response.json({ error: notFoundError }, { status: 404 }));
 
-		const pending = getPlaceDetails("unknown-id", placeDetailsOptions);
+		const pending = placeDetails("unknown-id", placeDetailsOptions);
 
 		await expect(pending).rejects.toThrow(GlocusError);
 		await expect(pending).rejects.toMatchObject({
@@ -43,7 +43,7 @@ describe("getPlaceDetails", () => {
 			new Response("Internal Server Error", { status: 500, statusText: "Internal Server Error" })
 		);
 
-		const pending = getPlaceDetails("berlin-id", placeDetailsOptions);
+		const pending = placeDetails("berlin-id", placeDetailsOptions);
 
 		await expect(pending).rejects.toThrow(GlocusError);
 		await expect(pending).rejects.toMatchObject({

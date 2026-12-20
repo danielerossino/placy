@@ -1,7 +1,7 @@
-import type { GetPlaceDetailsOptions } from "../../core/place-details/types";
+import type { PlaceDetailsOptions } from "../../core/place-details/types";
 import type { GoogleApiError } from "../../types";
 
-const placeDetailsOptions: GetPlaceDetailsOptions<readonly ["id", "displayName"]> = {
+const placeDetailsOptions: PlaceDetailsOptions<readonly ["id", "displayName"]> = {
 	apiKey: "test-key",
 	languageCode: "en",
 	sessionToken: "test-session-token",

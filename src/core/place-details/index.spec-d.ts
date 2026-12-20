@@ -1,13 +1,13 @@
 import { describe, expectTypeOf, it } from "vitest";
 import type { PlaceResource } from "../../shared/types";
-import { getPlaceDetails } from "./get-place-details";
+import { placeDetails } from "./get-place-details";
 
 const baseOptions = { apiKey: "test-key", languageCode: "en", sessionToken: "test-session-token" };
 
-describe("getPlaceDetails return type", () => {
+describe("placeDetails return type", () => {
 	it("contains only the fields passed in the fieldMask array", () => {
 		const request = () =>
-			getPlaceDetails("berlin-id", { ...baseOptions, fieldMask: ["id", "displayName", "rating"] });
+			placeDetails("berlin-id", { ...baseOptions, fieldMask: ["id", "displayName", "rating"] });
 
 		expectTypeOf<Awaited<ReturnType<typeof request>>>().toEqualTypeOf<{
 			id: PlaceResource["id"];
@@ -21,8 +21,7 @@ describe("getPlaceDetails return type", () => {
 	});
 
 	it("contains the fields of the preset passed as fieldMask", () => {
-		const request = () =>
-			getPlaceDetails("berlin-id", { ...baseOptions, fieldMask: "coordinates" });
+		const request = () => placeDetails("berlin-id", { ...baseOptions, fieldMask: "coordinates" });
 
 		expectTypeOf<Awaited<ReturnType<typeof request>>>().toEqualTypeOf<{
 			id: PlaceResource["id"];
@@ -36,7 +35,7 @@ describe("getPlaceDetails return type", () => {
 	});
 
 	it("does not contain fields missing from the fieldMask", () => {
-		const request = () => getPlaceDetails("berlin-id", { ...baseOptions, fieldMask: ["id"] });
+		const request = () => placeDetails("berlin-id", { ...baseOptions, fieldMask: ["id"] });
 
 		expectTypeOf<Awaited<ReturnType<typeof request>>>().not.toHaveProperty("displayName");
 		expectTypeOf<Awaited<ReturnType<typeof request>>>().not.toHaveProperty("rating");
@@ -49,7 +48,7 @@ describe("getPlaceDetails return type", () => {
 	it("rejects routingSummaries that cannot be requested in placeDetails", () => {
 		const request = () =>
 			// @ts-expect-error routingSummaries is not a valid field mask entry
-			getPlaceDetails("berlin-id", { ...baseOptions, fieldMask: ["routingSummaries"] });
+			placeDetails("berlin-id", { ...baseOptions, fieldMask: ["routingSummaries"] });
 
 		expectTypeOf(request).toBeFunction();
 	});
@@ -57,7 +56,7 @@ describe("getPlaceDetails return type", () => {
 	it("rejects searchUri that cannot be requested in placeDetails", () => {
 		const request = () =>
 			// @ts-expect-error searchUri is not a valid field mask entry
-			getPlaceDetails("berlin-id", { ...baseOptions, fieldMask: ["searchUri"] });
+			placeDetails("berlin-id", { ...baseOptions, fieldMask: ["searchUri"] });
 
 		expectTypeOf(request).toBeFunction();
 	});
@@ -65,7 +64,7 @@ describe("getPlaceDetails return type", () => {
 	it("rejects darkIconBackgroundColor that cannot be requested in placeDetails", () => {
 		const request = () =>
 			// @ts-expect-error searchUri is not a valid field mask entry
-			getPlaceDetails("berlin-id", { ...baseOptions, fieldMask: ["darkIconBackgroundColor"] });
+			placeDetails("berlin-id", { ...baseOptions, fieldMask: ["darkIconBackgroundColor"] });
 
 		expectTypeOf(request).toBeFunction();
 	});

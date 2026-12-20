@@ -1,13 +1,13 @@
 import { createGlocusError, GlocusError } from "../../shared/errors";
 import { buildFieldMask } from "../../shared/types";
 import type { PlaceFieldMask } from "../../types";
-import type { GetPlaceDetailsOptions, PlaceDetails } from "./types";
+import type { PlaceDetails, PlaceDetailsOptions } from "./types";
 
 const placesApiOrigin = "https://places.googleapis.com/v1";
 
-const getPlaceDetails = async <const M extends PlaceFieldMask>(
+const placeDetails = async <const M extends PlaceFieldMask>(
 	placeId: string,
-	options: GetPlaceDetailsOptions<M>
+	options: PlaceDetailsOptions<M>
 ): Promise<PlaceDetails<M>> => {
 	const { languageCode, sessionToken, apiKey, fieldMask } = options;
 
@@ -34,4 +34,4 @@ const getPlaceDetails = async <const M extends PlaceFieldMask>(
 	return response.json();
 };
 
-export { getPlaceDetails };
+export { placeDetails };

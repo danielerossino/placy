@@ -1,10 +1,10 @@
 import type { FieldsOf, PlaceWithFields } from "../../../shared/types";
 import type { PlaceFieldMask } from "../../../types";
 
-/** Response type of {@link getPlaceDetails} for the given field mask. */
+/** Response type of {@link placeDetails} for the given field mask. */
 type PlaceDetails<M extends PlaceFieldMask> = PlaceWithFields<FieldsOf<M>>;
 
-type GetPlaceDetailsOptions<M extends PlaceFieldMask> = {
+type PlaceDetailsOptions<M extends PlaceFieldMask> = {
 	/**
 	 * The language used for results localization.
 	 */
@@ -24,4 +24,4 @@ type GetPlaceDetailsOptions<M extends PlaceFieldMask> = {
 	fieldMask: M;
 };
 
-export type { GetPlaceDetailsOptions, PlaceDetails };
+export type { PlaceDetails, PlaceDetailsOptions };
