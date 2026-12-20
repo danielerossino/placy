@@ -22,5 +22,15 @@ export default defineConfig({
 	},
 	dts: true,
 	format: ["esm"],
+	outputOptions: (options, _format, { cjsDts }) => {
+		if (cjsDts) {
+			return options;
+		}
+
+		// Svelte compiles runes only in `.svelte.js` / `.svelte.ts` modules.
+		options.entryFileNames = (chunk) =>
+			chunk.name === "svelte" ? "svelte.svelte.js" : `${chunk.name}.mjs`;
+		return options;
+	},
 	publint: true,
 });
