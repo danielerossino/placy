@@ -6,7 +6,7 @@ import {
 	rawLastPageResponse,
 	textSearchOptions,
 } from "../../test/fixtures/text-search";
-import { GlocusError } from "../../types";
+import { PlaclyError } from "../../types";
 import { requestTextSearch } from "./shared";
 
 const mockFetch = (...responses: Response[]) => {
@@ -190,7 +190,7 @@ describe("requestTextSearch", () => {
 
 			const pending = requestTextSearch("museums in Milan", textSearchOptions);
 
-			await expect(pending).rejects.toThrow(GlocusError);
+			await expect(pending).rejects.toThrow(PlaclyError);
 			await expect(pending).rejects.toMatchObject({
 				name: "TextSearch",
 				message: "Failed to search places",
@@ -207,7 +207,7 @@ describe("requestTextSearch", () => {
 				pageToken: "expired-token",
 			});
 
-			await expect(pending).rejects.toThrow(GlocusError);
+			await expect(pending).rejects.toThrow(PlaclyError);
 			await expect(pending).rejects.toMatchObject({
 				name: "TextSearch",
 				message: "Places API responded with status 400",
@@ -223,7 +223,7 @@ describe("requestTextSearch", () => {
 
 			const pending = requestTextSearch("museums in Milan", textSearchOptions);
 
-			await expect(pending).rejects.toThrow(GlocusError);
+			await expect(pending).rejects.toThrow(PlaclyError);
 			await expect(pending).rejects.toMatchObject({
 				name: "TextSearch",
 				status: 500,
@@ -236,7 +236,7 @@ describe("requestTextSearch", () => {
 
 			const pending = requestTextSearch("museums in Milan", textSearchOptions);
 
-			await expect(pending).rejects.toThrow(GlocusError);
+			await expect(pending).rejects.toThrow(PlaclyError);
 			await expect(pending).rejects.toMatchObject({
 				name: "TextSearch",
 				message: "Invalid response from Places API",

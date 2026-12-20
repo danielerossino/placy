@@ -1,9 +1,9 @@
 {
-  "name": "glocus",
+  "name": "placly",
   "version": "0.1.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/RossiFire/locus.git"
+    "url": "git+https://github.com/RossiFire/placly.git"
   },
   "license": "MIT",
   "publisher": "rossifire",

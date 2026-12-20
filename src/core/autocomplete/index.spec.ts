@@ -8,7 +8,7 @@ import {
 	rawPlacesResponse,
 	rawQueryPredictionsResponse,
 } from "../../test/fixtures/autocomplete";
-import { GlocusError } from "../../types";
+import { PlaclyError } from "../../types";
 import { requestAutocomplete } from "./shared";
 
 const options = { apiKey: "test-key" };
@@ -162,7 +162,7 @@ describe("requestAutocomplete", () => {
 
 			const pending = requestAutocomplete("Berlin", options);
 
-			await expect(pending).rejects.toThrow(GlocusError);
+			await expect(pending).rejects.toThrow(PlaclyError);
 			await expect(pending).rejects.toMatchObject({
 				name: "Autocomplete",
 				message: "Failed to fetch place suggestions",
@@ -176,7 +176,7 @@ describe("requestAutocomplete", () => {
 
 			const pending = requestAutocomplete("Berlin", options);
 
-			await expect(pending).rejects.toThrow(GlocusError);
+			await expect(pending).rejects.toThrow(PlaclyError);
 			await expect(pending).rejects.toMatchObject({
 				name: "Autocomplete",
 				message: "Places API responded with status 400",
@@ -192,7 +192,7 @@ describe("requestAutocomplete", () => {
 
 			const pending = requestAutocomplete("Berlin", options);
 
-			await expect(pending).rejects.toThrow(GlocusError);
+			await expect(pending).rejects.toThrow(PlaclyError);
 			await expect(pending).rejects.toMatchObject({
 				name: "Autocomplete",
 				status: 500,
@@ -205,7 +205,7 @@ describe("requestAutocomplete", () => {
 
 			const pending = requestAutocomplete("Berlin", options);
 
-			await expect(pending).rejects.toThrow(GlocusError);
+			await expect(pending).rejects.toThrow(PlaclyError);
 			await expect(pending).rejects.toMatchObject({
 				name: "Autocomplete",
 				message: "Invalid response from Places API",

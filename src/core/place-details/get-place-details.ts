@@ -1,4 +1,4 @@
-import { createGlocusError, GlocusError } from "../../shared/errors";
+import { createPlaclyError, PlaclyError } from "../../shared/errors";
 import { buildFieldMask } from "../../shared/types";
 import type { PlaceFieldMask } from "../../types";
 import type { PlaceDetails, PlaceDetailsOptions } from "./types";
@@ -22,11 +22,11 @@ const placeDetails = async <const M extends PlaceFieldMask>(
 			},
 		});
 	} catch (error) {
-		throw new GlocusError("Place Details request failed", { name: "PlaceDetails", cause: error });
+		throw new PlaclyError("Place Details request failed", { name: "PlaceDetails", cause: error });
 	}
 
 	if (!response.ok) {
-		throw await createGlocusError(response, "Place Details request failed", {
+		throw await createPlaclyError(response, "Place Details request failed", {
 			name: "PlaceDetails",
 		});
 	}

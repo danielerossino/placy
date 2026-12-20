@@ -1,6 +1,6 @@
 import type { GoogleApiError } from "../types";
 
-class GlocusError extends Error {
+class PlaclyError extends Error {
 	/** HTTP status code, when a response was received. */
 	readonly status?: number;
 
@@ -11,14 +11,14 @@ class GlocusError extends Error {
 	}
 }
 
-const createGlocusError = async (
+const createPlaclyError = async (
 	response: Response,
 	message: string,
 	options: { name: string }
 ) => {
 	const body: { error?: GoogleApiError } | null = await response.json().catch(() => null);
 	const cause = body?.error ?? { code: response.status, message: response.statusText };
-	return new GlocusError(message, { name: options.name, cause, status: response.status });
+	return new PlaclyError(message, { name: options.name, cause, status: response.status });
 };
 
-export { createGlocusError, GlocusError };
+export { createPlaclyError, PlaclyError };
