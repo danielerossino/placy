@@ -1,0 +1,217 @@
+import { describe, expect, it, vi } from "vitest";
+import {
+	invalidArgumentError,
+	minimalPlacePrediction,
+	placePrediction,
+	queryPrediction,
+	rawMinimalPlacesResponse,
+	rawPlacesResponse,
+	rawQueryPredictionsResponse,
+} from "../../test/fixtures/autocomplete";
+import { GlocusError } from "../../types";
+import { requestAutocomplete } from "./shared";
+
+const options = { apiKey: "test-key" };
+
+const mockFetch = (response: Response) => {
+	const fetchMock = vi.fn((_url: string, _init: RequestInit) => Promise.resolve(response));
+	vi.stubGlobal("fetch", fetchMock);
+	return fetchMock;
+};
+
+const getRequest = (fetchMock: ReturnType<typeof mockFetch>) => {
+	const [url, init] = fetchMock.mock.calls[0] ?? [];
+	return {
+		url,
+		init,
+		headers: init?.headers as Record<string, string | undefined>,
+		body: JSON.parse(init?.body as string) as Record<string, unknown>,
+	};
+};
+
+describe("requestAutocomplete", () => {
+	describe("request", () => {
+		it("sends a POST request to the autocomplete endpoint", async () => {
+			const fetchMock = mockFetch(Response.json(rawPlacesResponse));
+
+			await requestAutocomplete("Berlin", options);
+
+			const { url, init, headers } = getRequest(fetchMock);
+			expect(fetchMock).toHaveBeenCalledOnce();
+			expect(url).toBe("https://places.googleapis.com/v1/places:autocomplete");
+			expect(init?.method).toBe("POST");
+			expect(headers["Content-Type"]).toBe("application/json");
+			expect(headers["X-Goog-Api-Key"]).toBe("test-key");
+		});
+
+		it("requests only place prediction fields by default", async () => {
+			const fetchMock = mockFetch(Response.json(rawPlacesResponse));
+
+			await requestAutocomplete("Berlin", options);
+
+			const fields = getRequest(fetchMock).headers["X-Goog-FieldMask"]?.split(",");
+			expect(fields?.length).toBeGreaterThan(0);
+			expect(fields?.every((field) => field.startsWith("suggestions.placePrediction."))).toBe(true);
+		});
+
+		it("requests both place and query prediction fields when includeQueryPredictions is true", async () => {
+			const fetchMock = mockFetch(Response.json(rawQueryPredictionsResponse));
+
+			await requestAutocomplete("Berlin", { ...options, includeQueryPredictions: true });
+
+			const fields = getRequest(fetchMock).headers["X-Goog-FieldMask"]?.split(",");
+			expect(fields?.some((field) => field.startsWith("suggestions.placePrediction."))).toBe(true);
+			expect(fields?.some((field) => field.startsWith("suggestions.queryPrediction."))).toBe(true);
+		});
+
+		it("sends the input and the default options in the body", async () => {
+			const fetchMock = mockFetch(Response.json(rawPlacesResponse));
+
+			await requestAutocomplete("Berlin", options);
+
+			expect(getRequest(fetchMock).body).toEqual({
+				input: "Berlin",
+				sessionToken: "",
+				languageCode: "en",
+				includeFutureOpeningBusinesses: false,
+				includeQueryPredictions: false,
+				includePureServiceAreaBusinesses: false,
+			});
+		});
+
+		it("sends the search options in the body, without apiKey and signal", async () => {
+			const fetchMock = mockFetch(Response.json(rawPlacesResponse));
+			const { signal } = new AbortController();
+
+			await requestAutocomplete("Berlin", {
+				...options,
+				sessionToken: "test-session-token",
+				languageCode: "de",
+				regionCode: "de",
+				includedRegionCodes: ["de"],
+				inputOffset: 3,
+				origin: { latitude: 52.52, longitude: 13.405 },
+				signal,
+			});
+
+			const { init, body } = getRequest(fetchMock);
+			expect(body).toMatchObject({
+				input: "Berlin",
+				sessionToken: "test-session-token",
+				languageCode: "de",
+				regionCode: "de",
+				includedRegionCodes: ["de"],
+				inputOffset: 3,
+				origin: { latitude: 52.52, longitude: 13.405 },
+			});
+			expect(body).not.toHaveProperty("apiKey");
+			expect(body).not.toHaveProperty("signal");
+			expect(init?.signal).toBe(signal);
+		});
+	});
+
+	describe("response", () => {
+		it("parses place predictions", async () => {
+			mockFetch(Response.json(rawPlacesResponse));
+
+			await expect(requestAutocomplete("Berlin", options)).resolves.toEqual([placePrediction]);
+		});
+
+		it("parses query predictions", async () => {
+			mockFetch(Response.json(rawQueryPredictionsResponse));
+
+			await expect(
+				requestAutocomplete("Berlin", { ...options, includeQueryPredictions: true })
+			).resolves.toEqual([queryPrediction]);
+		});
+
+		it("keeps the order of mixed place and query predictions", async () => {
+			mockFetch(
+				Response.json({
+					suggestions: [
+						...(rawQueryPredictionsResponse.suggestions ?? []),
+						...(rawPlacesResponse.suggestions ?? []),
+					],
+				})
+			);
+
+			await expect(
+				requestAutocomplete("Berlin", { ...options, includeQueryPredictions: true })
+			).resolves.toEqual([queryPrediction, placePrediction]);
+		});
+
+		it("defaults missing matches and secondary text", async () => {
+			mockFetch(Response.json(rawMinimalPlacesResponse));
+
+			await expect(requestAutocomplete("Berlin", options)).resolves.toEqual([
+				minimalPlacePrediction,
+			]);
+		});
+
+		it("returns an empty array when the API finds no suggestions", async () => {
+			mockFetch(Response.json({}));
+
+			await expect(requestAutocomplete("Berlin", options)).resolves.toEqual([]);
+		});
+	});
+
+	describe("errors", () => {
+		it("handles unexpected HTTP errors", async () => {
+			const fetchMock = vi.fn(() => Promise.reject(new Error("Test API Error")));
+			vi.stubGlobal("fetch", fetchMock);
+
+			const pending = requestAutocomplete("Berlin", options);
+
+			await expect(pending).rejects.toThrow(GlocusError);
+			await expect(pending).rejects.toMatchObject({
+				name: "Autocomplete",
+				message: "Failed to fetch place suggestions",
+				cause: new Error("Test API Error"),
+			});
+			expect(fetchMock).toHaveBeenCalledOnce();
+		});
+
+		it("handles Google API errors when response is not ok", async () => {
+			mockFetch(Response.json({ error: invalidArgumentError }, { status: 400 }));
+
+			const pending = requestAutocomplete("Berlin", options);
+
+			await expect(pending).rejects.toThrow(GlocusError);
+			await expect(pending).rejects.toMatchObject({
+				name: "Autocomplete",
+				message: "Places API responded with status 400",
+				status: 400,
+				cause: invalidArgumentError,
+			});
+		});
+
+		it("falls back to the HTTP status when the error response has no JSON body", async () => {
+			mockFetch(
+				new Response("Internal Server Error", { status: 500, statusText: "Internal Server Error" })
+			);
+
+			const pending = requestAutocomplete("Berlin", options);
+
+			await expect(pending).rejects.toThrow(GlocusError);
+			await expect(pending).rejects.toMatchObject({
+				name: "Autocomplete",
+				status: 500,
+				cause: { code: 500, message: "Internal Server Error" },
+			});
+		});
+
+		it("handles invalid JSON in a successful response", async () => {
+			mockFetch(new Response("not json", { status: 200 }));
+
+			const pending = requestAutocomplete("Berlin", options);
+
+			await expect(pending).rejects.toThrow(GlocusError);
+			await expect(pending).rejects.toMatchObject({
+				name: "Autocomplete",
+				message: "Invalid response from Places API",
+				status: 200,
+				cause: expect.any(SyntaxError),
+			});
+		});
+	});
+});

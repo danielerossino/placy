@@ -6,7 +6,6 @@ export const fetchAutocomplete = requestAutocomplete;
 
 const debounce = createDebouncer();
 
-// The field mask, picked from `includeQueryPredictions`, decides which suggestions types come back.
 const autocomplete = ((
 	search: string,
 	{ debounceMs = 200, id = null, ...options }: AutocompleteOptions

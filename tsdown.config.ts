@@ -6,6 +6,7 @@ export default defineConfig({
 		solid: "src/session-token/solid/index.ts",
 		vue: "src/session-token/vue/index.ts",
 		svelte: "src/session-token/svelte/index.ts",
+		angular: "src/session-token/angular/index.ts",
 		autocomplete: "src/core/autocomplete/index.ts",
 		"autocomplete/client": "src/core/autocomplete/client/index.ts",
 		"autocomplete/server": "src/core/autocomplete/server/index.ts",

@@ -1,0 +1,239 @@
+import { describe, expectTypeOf, it } from "vitest";
+import { autocomplete as autocompleteClient } from "./client";
+import { autocomplete as autocompleteServer } from "./server";
+import type {
+	AutocompleteResponse,
+	PlacePredictionResponse,
+	QueryPredictionResponse,
+} from "./types";
+import { PrimaryTypes } from "./types";
+
+const baseOptions = { apiKey: "test-key" };
+const circle = { circle: { center: { latitude: 52.52, longitude: 13.405 }, radius: 500 } };
+const rectangle = {
+	rectangle: {
+		low: { latitude: 52.4, longitude: 13.3 },
+		high: { latitude: 52.6, longitude: 13.5 },
+	},
+};
+
+describe("autocomplete return type", () => {
+	it("contains only place predictions without includeQueryPredictions", () => {
+		const request = () => autocompleteServer("Berlin", baseOptions);
+
+		expectTypeOf<Awaited<ReturnType<typeof request>>>().toEqualTypeOf<PlacePredictionResponse[]>();
+	});
+
+	it("contains only place predictions with includeQueryPredictions: false", () => {
+		const request = () =>
+			autocompleteServer("Berlin", { ...baseOptions, includeQueryPredictions: false });
+
+		expectTypeOf<Awaited<ReturnType<typeof request>>>().toEqualTypeOf<PlacePredictionResponse[]>();
+	});
+
+	it("contains place and query predictions with includeQueryPredictions: true", () => {
+		const request = () =>
+			autocompleteServer("Berlin", { ...baseOptions, includeQueryPredictions: true });
+
+		expectTypeOf<Awaited<ReturnType<typeof request>>>().toEqualTypeOf<AutocompleteResponse[]>();
+	});
+
+	it("contains place and query predictions when includeQueryPredictions is known only at runtime", () => {
+		const request = (includeQueryPredictions: boolean) =>
+			autocompleteServer("Berlin", { ...baseOptions, includeQueryPredictions });
+
+		expectTypeOf<Awaited<ReturnType<typeof request>>>().toEqualTypeOf<AutocompleteResponse[]>();
+	});
+
+	it("narrows predictions by type", () => {
+		const narrow = (prediction: AutocompleteResponse) => {
+			if (prediction.type === "query") {
+				expectTypeOf(prediction).toEqualTypeOf<QueryPredictionResponse>();
+			} else {
+				expectTypeOf(prediction).toEqualTypeOf<PlacePredictionResponse>();
+			}
+		};
+
+		expectTypeOf(narrow).toBeFunction();
+	});
+
+	it("is the same for the client function", () => {
+		expectTypeOf(autocompleteClient).toEqualTypeOf(autocompleteServer);
+	});
+});
+
+describe("autocomplete options", () => {
+	it("rejects includedRegionCodes with includeQueryPredictions: true", () => {
+		const options = {
+			...baseOptions,
+			includeQueryPredictions: true,
+			includedRegionCodes: ["de"],
+		} as const;
+		// @ts-expect-error includedRegionCodes is not available with query predictions
+		const request = () => autocompleteServer("Berlin", options);
+
+		expectTypeOf(request).toBeFunction();
+	});
+
+	it("rejects includedPrimaryTypes with includeQueryPredictions: true", () => {
+		const options = {
+			...baseOptions,
+			includeQueryPredictions: true,
+			includedPrimaryTypes: ["museum"],
+		} as const;
+		// @ts-expect-error includedPrimaryTypes is not available with query predictions
+		const request = () => autocompleteServer("Berlin", options);
+
+		expectTypeOf(request).toBeFunction();
+	});
+
+	it("accepts either locationBias or locationRestriction, as circle or rectangle", () => {
+		const requests = [
+			() => autocompleteServer("Berlin", { ...baseOptions, locationBias: circle }),
+			() => autocompleteServer("Berlin", { ...baseOptions, locationBias: rectangle }),
+			() => autocompleteServer("Berlin", { ...baseOptions, locationRestriction: circle }),
+			() => autocompleteServer("Berlin", { ...baseOptions, locationRestriction: rectangle }),
+		];
+
+		expectTypeOf(requests).toBeArray();
+	});
+
+	it("rejects locationBias and locationRestriction together", () => {
+		const request = () =>
+			// @ts-expect-error locationBias and locationRestriction are mutually exclusive
+			autocompleteServer("Berlin", {
+				...baseOptions,
+				locationBias: circle,
+				locationRestriction: rectangle,
+			});
+
+		expectTypeOf(request).toBeFunction();
+	});
+
+	it("rejects a location area with both circle and rectangle", () => {
+		const request = () =>
+			// @ts-expect-error a location area is either a circle or a rectangle
+			autocompleteServer("Berlin", { ...baseOptions, locationBias: { ...circle, ...rectangle } });
+
+		expectTypeOf(request).toBeFunction();
+	});
+
+	it("accepts from 1 to 15 includedRegionCodes", () => {
+		const one = () => autocompleteServer("Berlin", { ...baseOptions, includedRegionCodes: ["de"] });
+		const fifteen = () =>
+			autocompleteServer("Berlin", {
+				...baseOptions,
+				includedRegionCodes: [
+					"de",
+					"it",
+					"fr",
+					"es",
+					"pt",
+					"nl",
+					"be",
+					"at",
+					"ch",
+					"pl",
+					"cz",
+					"dk",
+					"se",
+					"no",
+					"fi",
+				],
+			});
+
+		expectTypeOf(one).toBeFunction();
+		expectTypeOf(fifteen).toBeFunction();
+	});
+
+	it("rejects empty includedRegionCodes", () => {
+		const request = () =>
+			autocompleteServer("Berlin", {
+				...baseOptions,
+				// @ts-expect-error at least one region code is required
+				includedRegionCodes: [],
+			});
+
+		expectTypeOf(request).toBeFunction();
+	});
+
+	it("rejects more than 15 includedRegionCodes", () => {
+		const request = () =>
+			autocompleteServer("Berlin", {
+				...baseOptions,
+				includedRegionCodes: [
+					// @ts-expect-error at most 15 region codes are allowed
+					"de",
+					"it",
+					"fr",
+					"es",
+					"pt",
+					"nl",
+					"be",
+					"at",
+					"ch",
+					"pl",
+					"cz",
+					"dk",
+					"se",
+					"no",
+					"fi",
+					"ie",
+				],
+			});
+
+		expectTypeOf(request).toBeFunction();
+	});
+
+	it("accepts up to 5 includedPrimaryTypes, a type collection or a preset", () => {
+		const types = () =>
+			autocompleteServer("Berlin", {
+				...baseOptions,
+				includedPrimaryTypes: ["museum", "art_gallery", "park", "zoo", "aquarium"],
+			});
+		const collection = () =>
+			autocompleteServer("Berlin", { ...baseOptions, includedPrimaryTypes: ["(cities)"] });
+		const preset = () =>
+			autocompleteServer("Berlin", {
+				...baseOptions,
+				includedPrimaryTypes: PrimaryTypes.Attraction.Museum,
+			});
+
+		expectTypeOf(types).toBeFunction();
+		expectTypeOf(collection).toBeFunction();
+		expectTypeOf(preset).toBeFunction();
+	});
+
+	it("rejects more than 5 includedPrimaryTypes", () => {
+		const request = () =>
+			autocompleteServer("Berlin", {
+				...baseOptions,
+				// @ts-expect-error at most 5 primary types are allowed
+				includedPrimaryTypes: ["museum", "art_gallery", "park", "zoo", "aquarium", "library"],
+			});
+
+		expectTypeOf(request).toBeFunction();
+	});
+
+	it("rejects a type collection combined with other types", () => {
+		const request = () =>
+			autocompleteServer("Berlin", {
+				...baseOptions,
+				// @ts-expect-error a type collection must be the only entry
+				includedPrimaryTypes: ["(cities)", "museum"],
+			});
+
+		expectTypeOf(request).toBeFunction();
+	});
+
+	it("rejects invalid includedPrimaryTypes", () => {
+		const request = () =>
+			autocompleteServer("Berlin", {
+				...baseOptions,
+				// @ts-expect-error not-a-type is not a valid primary type
+				includedPrimaryTypes: ["not-a-type"],
+			});
+
+		expectTypeOf(request).toBeFunction();
+	});
+});
