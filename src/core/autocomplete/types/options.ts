@@ -165,8 +165,7 @@ type QueryPredictionsAutocompleteOptions = BaseAutocompleteOptions &
 	LocationsOptions &
 	QueryPredictionsOptions;
 type AutocompleteOptions =
-	| PlacePredictionsAutocompleteOptions
-	| QueryPredictionsAutocompleteOptions;
+	PlacePredictionsAutocompleteOptions | QueryPredictionsAutocompleteOptions;
 
 /**
  * Signature of `autocomplete`: the suggestions type follows the options.
