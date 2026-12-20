@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { notFoundError, placeDetailsOptions } from "../../test/fixtures/get-place-details";
-import { PlaclyError } from "../../types";
+import { PlacyError } from "../../types";
 import { placeDetails } from "./get-place-details";
 
 const mockFetch = (response: Response) => {
@@ -16,7 +16,7 @@ describe("placeDetails", () => {
 
 		const pending = placeDetails("berlin-id", placeDetailsOptions);
 
-		await expect(pending).rejects.toThrow(PlaclyError);
+		await expect(pending).rejects.toThrow(PlacyError);
 		await expect(pending).rejects.toMatchObject({
 			name: "PlaceDetails",
 			cause: new Error("Test API Error"),
@@ -29,7 +29,7 @@ describe("placeDetails", () => {
 
 		const pending = placeDetails("unknown-id", placeDetailsOptions);
 
-		await expect(pending).rejects.toThrow(PlaclyError);
+		await expect(pending).rejects.toThrow(PlacyError);
 		await expect(pending).rejects.toMatchObject({
 			name: "PlaceDetails",
 			status: 404,
@@ -45,7 +45,7 @@ describe("placeDetails", () => {
 
 		const pending = placeDetails("berlin-id", placeDetailsOptions);
 
-		await expect(pending).rejects.toThrow(PlaclyError);
+		await expect(pending).rejects.toThrow(PlacyError);
 		await expect(pending).rejects.toMatchObject({
 			name: "PlaceDetails",
 			status: 500,

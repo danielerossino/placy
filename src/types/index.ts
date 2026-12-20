@@ -90,7 +90,7 @@ type GoogleApiError = {
 	details?: unknown[];
 };
 
-export { PlaclyError } from "../shared/errors";
+export { PlacyError } from "../shared/errors";
 export type {
 	AddressComponent,
 	CircleLocation,

@@ -5,7 +5,7 @@ import {
 	nearbySearchOptions,
 	rawNearbySearchResponse,
 } from "../../test/fixtures/nearby-search";
-import { PlaclyError } from "../../types";
+import { PlacyError } from "../../types";
 import { requestNearbySearch } from "./shared";
 
 const mockFetch = (response: Response) => {
@@ -107,7 +107,7 @@ describe("requestNearbySearch", () => {
 
 			const pending = requestNearbySearch(nearbySearchOptions);
 
-			await expect(pending).rejects.toThrow(PlaclyError);
+			await expect(pending).rejects.toThrow(PlacyError);
 			await expect(pending).rejects.toMatchObject({
 				name: "NearbySearch",
 				message: "Failed to fetch nearby places",
@@ -121,7 +121,7 @@ describe("requestNearbySearch", () => {
 
 			const pending = requestNearbySearch(nearbySearchOptions);
 
-			await expect(pending).rejects.toThrow(PlaclyError);
+			await expect(pending).rejects.toThrow(PlacyError);
 			await expect(pending).rejects.toMatchObject({
 				name: "NearbySearch",
 				message: "Places API responded with status 400",
@@ -137,7 +137,7 @@ describe("requestNearbySearch", () => {
 
 			const pending = requestNearbySearch(nearbySearchOptions);
 
-			await expect(pending).rejects.toThrow(PlaclyError);
+			await expect(pending).rejects.toThrow(PlacyError);
 			await expect(pending).rejects.toMatchObject({
 				name: "NearbySearch",
 				status: 500,
@@ -150,7 +150,7 @@ describe("requestNearbySearch", () => {
 
 			const pending = requestNearbySearch(nearbySearchOptions);
 
-			await expect(pending).rejects.toThrow(PlaclyError);
+			await expect(pending).rejects.toThrow(PlacyError);
 			await expect(pending).rejects.toMatchObject({
 				name: "NearbySearch",
 				message: "Invalid response from Places API",

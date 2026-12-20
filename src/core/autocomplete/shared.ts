@@ -1,4 +1,4 @@
-import { createPlaclyError, PlaclyError } from "../../shared/errors";
+import { createPlacyError, PlacyError } from "../../shared/errors";
 import type { AutocompleteOptions, AutocompleteResponse } from "./types";
 import type {
 	OriginalPlacePredictionsResponse,
@@ -107,14 +107,14 @@ const requestAutocomplete = async (
 	try {
 		response = await fetchAutocompleteInternal(input, options);
 	} catch (error) {
-		throw new PlaclyError("Failed to fetch place suggestions", {
+		throw new PlacyError("Failed to fetch place suggestions", {
 			name: "Autocomplete",
 			cause: error,
 		});
 	}
 
 	if (!response.ok) {
-		throw await createPlaclyError(response, `Places API responded with status ${response.status}`, {
+		throw await createPlacyError(response, `Places API responded with status ${response.status}`, {
 			name: "Autocomplete",
 		});
 	}
@@ -125,7 +125,7 @@ const requestAutocomplete = async (
 			| OriginalQueryPredictionsResponse;
 		return parseAutocompleteResponse(data);
 	} catch (error) {
-		throw new PlaclyError("Invalid response from Places API", {
+		throw new PlacyError("Invalid response from Places API", {
 			name: "Autocomplete",
 			cause: error,
 			status: response.status,
