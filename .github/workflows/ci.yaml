@@ -11,7 +11,7 @@ jobs:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Lint & Test
         run: |
           echo "Running linter and test..."
@@ -22,7 +22,7 @@ jobs:
     if: always() && (github.event_name == 'push' || needs.lint-and-test.result == 'success')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build Package
         run: |
           echo "Building package..."
