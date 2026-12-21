@@ -18,7 +18,9 @@ describe("placeDetails", () => {
 
 		await expect(pending).rejects.toThrow(PlacyError);
 		await expect(pending).rejects.toMatchObject({
-			name: "PlaceDetails",
+			name: "PlacyError",
+			operation: "PlaceDetails",
+			kind: "network",
 			cause: new Error("Test API Error"),
 		});
 		expect(fetchMock).toHaveBeenCalledOnce();
@@ -31,9 +33,12 @@ describe("placeDetails", () => {
 
 		await expect(pending).rejects.toThrow(PlacyError);
 		await expect(pending).rejects.toMatchObject({
-			name: "PlaceDetails",
+			name: "PlacyError",
+			operation: "PlaceDetails",
+			kind: "http",
 			status: 404,
 			cause: notFoundError,
+			details: notFoundError,
 		});
 		expect(fetchMock).toHaveBeenCalledOnce();
 	});
@@ -47,10 +52,27 @@ describe("placeDetails", () => {
 
 		await expect(pending).rejects.toThrow(PlacyError);
 		await expect(pending).rejects.toMatchObject({
-			name: "PlaceDetails",
+			name: "PlacyError",
+			operation: "PlaceDetails",
+			kind: "http",
 			status: 500,
 			cause: { code: 500, message: "Internal Server Error" },
+			details: undefined,
 		});
 		expect(fetchMock).toHaveBeenCalledOnce();
+	});
+
+	it("handles invalid JSON in a successful response", async () => {
+		mockFetch(new Response("not json", { status: 200 }));
+
+		const pending = placeDetails("berlin-id", placeDetailsOptions);
+
+		await expect(pending).rejects.toMatchObject({
+			name: "PlacyError",
+			operation: "PlaceDetails",
+			kind: "invalid_response",
+			status: 200,
+			cause: expect.any(SyntaxError),
+		});
 	});
 });

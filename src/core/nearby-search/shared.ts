@@ -1,4 +1,8 @@
-import { createPlacyError, PlacyError } from "../../shared/errors";
+import {
+	createHttpError,
+	createInvalidResponseError,
+	createNetworkError,
+} from "../../shared/errors";
 import { buildFieldMask } from "../../shared/types";
 import type { NearbySearchFunction, NearbySearchResponse } from "./types";
 
@@ -23,24 +27,22 @@ const requestNearbySearch: NearbySearchFunction = async ({
 			body: JSON.stringify(body),
 		});
 	} catch (error) {
-		throw new PlacyError("Failed to fetch nearby places", { name: "NearbySearch", cause: error });
+		throw createNetworkError("Failed to fetch nearby places", "NearbySearch", error);
 	}
 
 	if (!response.ok) {
-		throw await createPlacyError(response, `Places API responded with status ${response.status}`, {
-			name: "NearbySearch",
-		});
+		throw await createHttpError(
+			response,
+			`Places API responded with status ${response.status}`,
+			"NearbySearch"
+		);
 	}
 
 	try {
 		const data = (await response.json()) as { places?: NearbySearchResponse<typeof fieldMask> };
 		return data.places ?? [];
 	} catch (error) {
-		throw new PlacyError("Invalid response from Places API", {
-			name: "NearbySearch",
-			cause: error,
-			status: response.status,
-		});
+		throw createInvalidResponseError(response, "NearbySearch", error);
 	}
 };
 

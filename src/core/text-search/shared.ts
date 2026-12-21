@@ -1,4 +1,8 @@
-import { createPlacyError, PlacyError } from "../../shared/errors";
+import {
+	createHttpError,
+	createInvalidResponseError,
+	createNetworkError,
+} from "../../shared/errors";
 import { buildFieldMask } from "../../shared/types";
 import type { TextSearchFunction, TextSearchResponse } from "./types";
 
@@ -21,24 +25,22 @@ const requestTextSearch: TextSearchFunction = async (
 			body: JSON.stringify({ textQuery: query, ...body }),
 		});
 	} catch (error) {
-		throw new PlacyError("Failed to search places", { name: "TextSearch", cause: error });
+		throw createNetworkError("Failed to search places", "TextSearch", error);
 	}
 
 	if (!response.ok) {
-		throw await createPlacyError(response, `Places API responded with status ${response.status}`, {
-			name: "TextSearch",
-		});
+		throw await createHttpError(
+			response,
+			`Places API responded with status ${response.status}`,
+			"TextSearch"
+		);
 	}
 
 	try {
 		const data = (await response.json()) as Partial<TextSearchResponse<typeof fieldMask>>;
 		return { places: data.places ?? [], nextPageToken: data.nextPageToken };
 	} catch (error) {
-		throw new PlacyError("Invalid response from Places API", {
-			name: "TextSearch",
-			cause: error,
-			status: response.status,
-		});
+		throw createInvalidResponseError(response, "TextSearch", error);
 	}
 };
 

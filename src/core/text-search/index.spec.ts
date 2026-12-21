@@ -192,7 +192,9 @@ describe("requestTextSearch", () => {
 
 			await expect(pending).rejects.toThrow(PlacyError);
 			await expect(pending).rejects.toMatchObject({
-				name: "TextSearch",
+				name: "PlacyError",
+				operation: "TextSearch",
+				kind: "network",
 				message: "Failed to search places",
 				cause: new Error("Test API Error"),
 			});
@@ -209,7 +211,9 @@ describe("requestTextSearch", () => {
 
 			await expect(pending).rejects.toThrow(PlacyError);
 			await expect(pending).rejects.toMatchObject({
-				name: "TextSearch",
+				name: "PlacyError",
+				operation: "TextSearch",
+				kind: "http",
 				message: "Places API responded with status 400",
 				status: 400,
 				cause: invalidArgumentError,
@@ -225,7 +229,9 @@ describe("requestTextSearch", () => {
 
 			await expect(pending).rejects.toThrow(PlacyError);
 			await expect(pending).rejects.toMatchObject({
-				name: "TextSearch",
+				name: "PlacyError",
+				operation: "TextSearch",
+				kind: "http",
 				status: 500,
 				cause: { code: 500, message: "Internal Server Error" },
 			});
@@ -238,7 +244,9 @@ describe("requestTextSearch", () => {
 
 			await expect(pending).rejects.toThrow(PlacyError);
 			await expect(pending).rejects.toMatchObject({
-				name: "TextSearch",
+				name: "PlacyError",
+				operation: "TextSearch",
+				kind: "invalid_response",
 				message: "Invalid response from Places API",
 				status: 200,
 				cause: expect.any(SyntaxError),

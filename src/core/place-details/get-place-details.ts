@@ -1,4 +1,8 @@
-import { createPlacyError, PlacyError } from "../../shared/errors";
+import {
+	createHttpError,
+	createInvalidResponseError,
+	createNetworkError,
+} from "../../shared/errors";
 import { buildFieldMask } from "../../shared/types";
 import type { PlaceFieldMask } from "../../types";
 import type { PlaceDetails, PlaceDetailsOptions } from "./types";
@@ -22,16 +26,18 @@ const placeDetails = async <const M extends PlaceFieldMask>(
 			},
 		});
 	} catch (error) {
-		throw new PlacyError("Place Details request failed", { name: "PlaceDetails", cause: error });
+		throw createNetworkError("Place Details request failed", "PlaceDetails", error);
 	}
 
 	if (!response.ok) {
-		throw await createPlacyError(response, "Place Details request failed", {
-			name: "PlaceDetails",
-		});
+		throw await createHttpError(response, "Place Details request failed", "PlaceDetails");
 	}
 
-	return response.json();
+	try {
+		return (await response.json()) as PlaceDetails<M>;
+	} catch (error) {
+		throw createInvalidResponseError(response, "PlaceDetails", error);
+	}
 };
 
 export { placeDetails };
