@@ -79,7 +79,7 @@ describe("requestAutocomplete", () => {
 			});
 		});
 
-		it("sends the search options in the body, without apiKey and signal", async () => {
+		it("sends the search options in the body, without apiKey, signal and headers", async () => {
 			const fetchMock = mockFetch(Response.json(rawPlacesResponse));
 			const { signal } = new AbortController();
 
@@ -92,6 +92,7 @@ describe("requestAutocomplete", () => {
 				inputOffset: 3,
 				origin: { latitude: 52.52, longitude: 13.405 },
 				signal,
+				headers: { "X-Custom-Header": "custom-value" },
 			});
 
 			const { init, body } = getRequest(fetchMock);
@@ -106,7 +107,23 @@ describe("requestAutocomplete", () => {
 			});
 			expect(body).not.toHaveProperty("apiKey");
 			expect(body).not.toHaveProperty("signal");
+			expect(body).not.toHaveProperty("headers");
 			expect(init?.signal).toBe(signal);
+		});
+
+		it("merges custom headers with the headers already set on the request", async () => {
+			const fetchMock = mockFetch(Response.json(rawPlacesResponse));
+
+			await requestAutocomplete("Berlin", {
+				...options,
+				headers: { "X-Custom-Header": "custom-value" },
+			});
+
+			const { headers } = getRequest(fetchMock);
+			expect(headers["Content-Type"]).toBe("application/json");
+			expect(headers["X-Goog-Api-Key"]).toBe("test-key");
+			expect(headers["X-Goog-FieldMask"]).toBeDefined();
+			expect(headers["X-Custom-Header"]).toBe("custom-value");
 		});
 	});
 

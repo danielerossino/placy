@@ -3,6 +3,7 @@ import {
 	createInvalidResponseError,
 	createNetworkError,
 } from "../../shared/errors";
+import { mergeHeaders } from "../../shared/headers";
 import { buildFieldMask } from "../../shared/types";
 import type { TextSearchFunction, TextSearchResponse } from "./types";
 
@@ -10,18 +11,21 @@ const placesApiOrigin = "https://places.googleapis.com/v1";
 
 const requestTextSearch: TextSearchFunction = async (
 	query,
-	{ apiKey, fieldMask, signal, ...body }
+	{ apiKey, fieldMask, signal, headers, ...body }
 ) => {
 	let response: Response;
 	try {
 		response = await fetch(`${placesApiOrigin}/places:searchText`, {
 			method: "POST",
 			signal,
-			headers: {
-				"Content-Type": "application/json",
-				"X-Goog-Api-Key": apiKey,
-				"X-Goog-FieldMask": `${buildFieldMask(fieldMask, "places.")},nextPageToken`,
-			},
+			headers: mergeHeaders(
+				{
+					"Content-Type": "application/json",
+					"X-Goog-Api-Key": apiKey,
+					"X-Goog-FieldMask": `${buildFieldMask(fieldMask, "places.")},nextPageToken`,
+				},
+				headers
+			),
 			body: JSON.stringify({ textQuery: query, ...body }),
 		});
 	} catch (error) {

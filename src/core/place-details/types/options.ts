@@ -22,6 +22,11 @@ type PlaceDetailsOptions<M extends PlaceFieldMask> = {
 	 * @see {@link https://developers.google.com/maps/documentation/places/web-service/choose-fields|X-Goog-FieldMask Docs }
 	 */
 	fieldMask: M;
+	/**
+	 * Custom headers merged with the headers already set by the library.
+	 * Prefer passing only additional custom fields.
+	 */
+	headers?: HeadersInit;
 };
 
 export type { PlaceDetails, PlaceDetailsOptions };

@@ -3,6 +3,7 @@ import {
 	createInvalidResponseError,
 	createNetworkError,
 } from "../../shared/errors";
+import { mergeHeaders } from "../../shared/headers";
 import { buildFieldMask } from "../../shared/types";
 import type { NearbySearchFunction, NearbySearchResponse } from "./types";
 
@@ -12,6 +13,7 @@ const requestNearbySearch: NearbySearchFunction = async ({
 	apiKey,
 	fieldMask,
 	signal,
+	headers,
 	...body
 }) => {
 	let response: Response;
@@ -19,11 +21,14 @@ const requestNearbySearch: NearbySearchFunction = async ({
 		response = await fetch(`${placesApiOrigin}/places:searchNearby`, {
 			method: "POST",
 			signal,
-			headers: {
-				"Content-Type": "application/json",
-				"X-Goog-Api-Key": apiKey,
-				"X-Goog-FieldMask": buildFieldMask(fieldMask, "places."),
-			},
+			headers: mergeHeaders(
+				{
+					"Content-Type": "application/json",
+					"X-Goog-Api-Key": apiKey,
+					"X-Goog-FieldMask": buildFieldMask(fieldMask, "places."),
+				},
+				headers
+			),
 			body: JSON.stringify(body),
 		});
 	} catch (error) {

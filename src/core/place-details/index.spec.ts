@@ -9,7 +9,48 @@ const mockFetch = (response: Response) => {
 	return fetchMock;
 };
 
+const getRequest = (fetchMock: ReturnType<typeof mockFetch>) => {
+	const [url, init] = fetchMock.mock.calls[0] ?? [];
+	return {
+		url,
+		init,
+		headers: init?.headers as Record<string, string | undefined>,
+	};
+};
+
 describe("placeDetails", () => {
+	it("sends a GET request with the default headers", async () => {
+		const fetchMock = mockFetch(
+			Response.json({ id: "berlin-id", displayName: { text: "Berlin" } })
+		);
+
+		await placeDetails("berlin-id", placeDetailsOptions);
+
+		const { url, headers } = getRequest(fetchMock);
+		expect(fetchMock).toHaveBeenCalledOnce();
+		expect(url).toBe(
+			"https://places.googleapis.com/v1/places/berlin-id?languageCode=en&sessionToken=test-session-token"
+		);
+		expect(headers["X-Goog-Api-Key"]).toBe("test-key");
+		expect(headers["X-Goog-FieldMask"]).toBe("id,displayName");
+	});
+
+	it("merges custom headers with the headers already set on the request", async () => {
+		const fetchMock = mockFetch(
+			Response.json({ id: "berlin-id", displayName: { text: "Berlin" } })
+		);
+
+		await placeDetails("berlin-id", {
+			...placeDetailsOptions,
+			headers: { "X-Custom-Header": "custom-value" },
+		});
+
+		const { headers } = getRequest(fetchMock);
+		expect(headers["X-Goog-Api-Key"]).toBe("test-key");
+		expect(headers["X-Goog-FieldMask"]).toBe("id,displayName");
+		expect(headers["X-Custom-Header"]).toBe("custom-value");
+	});
+
 	it("handles unexpected Google API errors", async () => {
 		const fetchMock = vi.fn(() => Promise.reject(new Error("Test API Error")));
 		vi.stubGlobal("fetch", fetchMock);

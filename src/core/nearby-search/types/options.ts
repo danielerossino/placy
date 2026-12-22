@@ -77,6 +77,11 @@ type NearbySearchOptions<M extends NearbySearchFieldMask> = {
 	 * @default false
 	 */
 	includeFutureOpeningBusinesses?: boolean;
+	/**
+	 * Custom headers merged with the headers already set by the library.
+	 * Prefer passing only additional custom fields.
+	 */
+	headers?: HeadersInit;
 };
 
 type NearbySearchClientOptions<M extends NearbySearchFieldMask> = NearbySearchOptions<M> & {

@@ -59,7 +59,7 @@ describe("requestNearbySearch", () => {
 			expect(fields).toEqual(expected);
 		});
 
-		it("sends the search options in the body, without apiKey, fieldMask and signal", async () => {
+		it("sends the search options in the body, without apiKey, fieldMask, signal and headers", async () => {
 			const fetchMock = mockFetch(Response.json(rawNearbySearchResponse));
 			const options = {
 				...nearbySearchOptions,
@@ -68,6 +68,7 @@ describe("requestNearbySearch", () => {
 				rankPreference: "DISTANCE",
 				languageCode: "it",
 				signal: new AbortController().signal,
+				headers: { "X-Custom-Header": "custom-value" },
 			} as const;
 
 			await requestNearbySearch(options);
@@ -80,7 +81,23 @@ describe("requestNearbySearch", () => {
 				rankPreference: "DISTANCE",
 				languageCode: "it",
 			});
+			expect(body).not.toHaveProperty("headers");
 			expect(init?.signal).toBe(options.signal);
+		});
+
+		it("merges custom headers with the headers already set on the request", async () => {
+			const fetchMock = mockFetch(Response.json(rawNearbySearchResponse));
+
+			await requestNearbySearch({
+				...nearbySearchOptions,
+				headers: { "X-Custom-Header": "custom-value" },
+			});
+
+			const { headers } = getRequest(fetchMock);
+			expect(headers["Content-Type"]).toBe("application/json");
+			expect(headers["X-Goog-Api-Key"]).toBe("test-key");
+			expect(headers["X-Goog-FieldMask"]).toBe("places.id,places.displayName");
+			expect(headers["X-Custom-Header"]).toBe("custom-value");
 		});
 	});
 

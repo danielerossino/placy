@@ -150,6 +150,11 @@ type TextSearchBaseOptions<M extends TextSearchFieldMask> = {
 		/** Minimum charging rate in kW. */
 		minimumChargingRateKw?: number;
 	};
+	/**
+	 * Custom headers merged with the headers already set by the library.
+	 * Prefer passing only additional custom fields.
+	 */
+	headers?: HeadersInit;
 };
 
 type TextSearchOptions<M extends TextSearchFieldMask> = TextSearchBaseOptions<M> &

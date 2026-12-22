@@ -115,6 +115,11 @@ type BaseAutocompleteOptions = {
 	 * @default false
 	 */
 	includeFutureOpeningBusinesses?: boolean;
+	/**
+	 * Custom headers merged with the headers already set by the library.
+	 * Prefer passing only additional custom fields.
+	 */
+	headers?: HeadersInit;
 };
 
 /** Place predictions only, optionally filtered by region and/or primary type. */

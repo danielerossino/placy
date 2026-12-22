@@ -76,7 +76,7 @@ describe("requestTextSearch", () => {
 			);
 		});
 
-		it("sends the query as textQuery and the search options in the body, without apiKey, fieldMask and signal", async () => {
+		it("sends the query as textQuery and the search options in the body, without apiKey, fieldMask, signal and headers", async () => {
 			const fetchMock = mockFetch(Response.json(rawLastPageResponse));
 			const { signal } = new AbortController();
 
@@ -92,6 +92,7 @@ describe("requestTextSearch", () => {
 					circle: { center: { latitude: 45.4642, longitude: 9.19 }, radius: 1000 },
 				},
 				signal,
+				headers: { "X-Custom-Header": "custom-value" },
 			});
 
 			const { init, body } = getRequest(fetchMock);
@@ -107,7 +108,23 @@ describe("requestTextSearch", () => {
 					circle: { center: { latitude: 45.4642, longitude: 9.19 }, radius: 1000 },
 				},
 			});
+			expect(body).not.toHaveProperty("headers");
 			expect(init?.signal).toBe(signal);
+		});
+
+		it("merges custom headers with the headers already set on the request", async () => {
+			const fetchMock = mockFetch(Response.json(rawLastPageResponse));
+
+			await requestTextSearch("museums in Milan", {
+				...textSearchOptions,
+				headers: { "X-Custom-Header": "custom-value" },
+			});
+
+			const { headers } = getRequest(fetchMock);
+			expect(headers["Content-Type"]).toBe("application/json");
+			expect(headers["X-Goog-Api-Key"]).toBe("test-key");
+			expect(headers["X-Goog-FieldMask"]).toBe("places.id,places.displayName,nextPageToken");
+			expect(headers["X-Custom-Header"]).toBe("custom-value");
 		});
 	});
 

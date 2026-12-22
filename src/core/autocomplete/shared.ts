@@ -3,6 +3,7 @@ import {
 	createInvalidResponseError,
 	createNetworkError,
 } from "../../shared/errors";
+import { mergeHeaders } from "../../shared/headers";
 import type { AutocompleteOptions, AutocompleteResponse } from "./types";
 import type {
 	OriginalPlacePredictionsResponse,
@@ -79,13 +80,16 @@ const fetchAutocompleteInternal = (
 	fetch(`${placesApiOrigin}/places:autocomplete`, {
 		method: "POST",
 		signal: options.signal,
-		headers: {
-			"Content-Type": "application/json",
-			"X-Goog-Api-Key": options.apiKey,
-			"X-Goog-FieldMask": options.includeQueryPredictions
-				? queryPredictionsMask
-				: placePredictionsMask,
-		},
+		headers: mergeHeaders(
+			{
+				"Content-Type": "application/json",
+				"X-Goog-Api-Key": options.apiKey,
+				"X-Goog-FieldMask": options.includeQueryPredictions
+					? queryPredictionsMask
+					: placePredictionsMask,
+			},
+			options.headers
+		),
 		body: JSON.stringify({
 			input,
 			sessionToken: options.sessionToken ?? "",
