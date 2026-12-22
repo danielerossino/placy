@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.0.2](https://github.com/danielerossino/placy/compare/v1.0.1...v1.0.2) (2026-12-22)
+
+- improve README ([7949b20](https://github.com/danielerossino/placy/commit/7949b20bb87c71c76b9c80ca5ec1ccbcef63c89185909b594d4f9f33ddfaf908))
+
 ## [1.0.1](https://github.com/danielerossino/placy/compare/v1.0.0...v1.0.1) (2026-12-22)
 
 - update README ([e54efe6](https://github.com/danielerossino/placy/commit/e54efe613c632b9ec312d241e9a9dc6aaf224cf2ded67f70c5d8e0630bc2eba2))
