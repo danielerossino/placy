@@ -335,10 +335,13 @@ sessionToken = createSessionToken(() => ({
 
 ## Skills
 
-Agent skills for integrating Placy live in [`skills/`](skills/). After the package is published:
+Placy provides four Agent skills for integrating its features seamelessly in your codebase. Skills lives on [`skills/`](skills/).
 
 ```sh
-npx skills add RossiFire/placy
+npx skills add danielerossino/placy
+
+# Or to install a single skill
+npx skills add danielerossino/placy --skill autocomplete
 ```
 
 Then invoke:
@@ -349,3 +352,18 @@ Then invoke:
 - `/text-search` — places from a free-text query
 
 Each skill installs `placy` if needed, picks client or server entries, and follows the installed package types.
+
+### Examples
+
+```bash
+/autocomplete on that page to suggest cofee shops in Ireland 
+```
+```bash
+/place-details i need only place reviews 
+```
+```bash
+/nearby-search show restaurants within 1km of the user's location on the map
+```
+```bash
+/text-search add a search page for "museums in Rome" with a load more button
+```
