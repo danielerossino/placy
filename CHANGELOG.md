@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.0.1](https://github.com/danielerossino/placy/compare/v1.0.0...v1.0.1) (2026-12-22)
+
+- update README ([e54efe6](https://github.com/danielerossino/placy/commit/e54efe613c632b9ec312d241e9a9dc6aaf224cf2ded67f70c5d8e0630bc2eba2))
+
 ## 1.0.0 (2026-12-22)
 
 - bump @biomejs/biome ([f0cb18f](https://github.com/danielerossino/placy/commit/f0cb18fb25d44832d30ac94c888334d939eee0228f37428ec5ac9f6b6a9ba1aa))
