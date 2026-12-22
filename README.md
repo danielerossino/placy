@@ -10,7 +10,7 @@ Placy is a TypeScript-first Google Places API Library. It exposes `Autocomplete`
 
 ```ts
 import { autocomplete } from "placy/autocomplete/server";
-import { placeDetails } from "placy/placeDetails";
+import { placeDetails } from "placy/place-details";
 import { useSessionToken } from "placy/react";
 
 const { sessionToken } = useSessionToken({ searchQuery, placeDetailsId });
@@ -209,7 +209,7 @@ const places = await nearbySearch({
 });
 ```
 
-NearbySearch requires both `fieldMask` and `includedPrimaryTypes`.
+NearbySearch requires both `fieldMask` and `locationRestriction`.
 
 ```ts
 import { PlacePreset, PrimaryTypes } from "placy/nearby-search";
@@ -246,7 +246,7 @@ const { places, nextPageToken } = await textSearch("museums in Berlin", {
 const { places, nextPageToken } = await textSearch("museums in Berlin", {
 	apiKey,
 	fieldMask: ["id", "displayName", "formattedAddress"],
-	debounce: 200, // default
+	debounceMs: 200, // default
 });
 ```
 
@@ -334,3 +334,18 @@ sessionToken = createSessionToken(() => ({
 ```
 
 ## Skills
+
+Agent skills for integrating Placy live in [`skills/`](skills/). After the package is published:
+
+```sh
+npx skills add RossiFire/placy
+```
+
+Then invoke:
+
+- `/autocomplete` — place suggestions on a page or endpoint
+- `/place-details` — load one place by id
+- `/nearby-search` — places inside a circle
+- `/text-search` — places from a free-text query
+
+Each skill installs `placy` if needed, picks client or server entries, and follows the installed package types.
