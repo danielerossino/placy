@@ -1,12 +1,12 @@
 <p align="center">
 	<img src="./assets/placy-logo.png" width="150px" align="center" alt="Placy logo">
 	<h1 align="center">Placy</h1>
-	<p align="center">Zero deps, Type-Safe and Agnostic Google Places API Library</p>
+	<p align="center">Zero deps & Type-Safe Google Places API Library, made for Devs and Agents.</p>
 </p>
 
 ## What is Placy?
 
-Placy is a TypeScript-first Google Places API Library. It exposes `Autocomplete`, `Place Details`, `Nearby Search` and `Text Search`, with narrowed types in input and strongly typed results.
+Placy is a TypeScript-first Google Places API Library for the Node Ecosystem. It exposes `Autocomplete`, `Place Details`, `Nearby Search` and `Text Search`, with narrowed types in input and strongly typed results.
 
 ```ts
 import { autocomplete } from "placy/autocomplete/server";
@@ -69,12 +69,6 @@ Via terminal
 
 ```sh
 npm install placy
-```
-
-Or via agents
-
-```txt
-Install that kind of library
 ```
 
 ## Usage
