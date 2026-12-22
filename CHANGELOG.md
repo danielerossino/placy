@@ -1,0 +1,34 @@
+# Changelog
+
+## 1.0.0 (2026-12-22)
+
+- bump @biomejs/biome ([f0cb18f](https://github.com/danielerossino/placy/commit/f0cb18fb25d44832d30ac94c888334d939eee0228f37428ec5ac9f6b6a9ba1aa))
+- bump the github-actions group across 1 directory with 2 updates ([90b0897](https://github.com/danielerossino/placy/commit/90b08978502a61e4dc4a5f82823f0be7cdd4f1d91f761b51554f2b9f425d2edc))
+- fix ci workflow ([dfa8727](https://github.com/danielerossino/placy/commit/dfa8727f80a71c0e0e87277b598cda4521c89f3072c4153c331f2b5dc00fc32f))
+- license + esm only ([449d5a2](https://github.com/danielerossino/placy/commit/449d5a2252b19bfb405f6522397fdc1d5cfc77700979b0f996d706c8eb69449d))
+- prepare for automatic release ([05ef63b](https://github.com/danielerossino/placy/commit/05ef63b9b64d3e6aece304feec90d44ae3a43e92f78ced38754d3dd42c4045df))
+- rename + cjs export ([9b7b3b2](https://github.com/danielerossino/placy/commit/9b7b3b2d0fad60f7066b934a01e5eb748d08f01d160891d7931309c9c54eddd4))
+- stress tests on the entire package ([688def3](https://github.com/danielerossino/placy/commit/688def31efc3f5deb8b78ee21d898c8e1626e8f9ac6cc0c592b8fdd8f2157dfa))
+- type error ([63822a4](https://github.com/danielerossino/placy/commit/63822a45c2c205596eeafec56635465686428cffd9fb9431ee829cc2728f6d8a))
+
+### Features
+
+- add custom header ([a24afa4](https://github.com/danielerossino/placy/commit/a24afa451daedf1c77d5a3ecbd965c34dd0ea39c1bd871cdd21f574520e310ff))
+- adding skills ([1fd2515](https://github.com/danielerossino/placy/commit/1fd2515e6f88189c290d27936dd4774532c8513cb8a5c5e20f99464f16ac7052))
+- biome + husky ([c2d66b8](https://github.com/danielerossino/placy/commit/c2d66b81e83a4416b17ca321a4c2d12c02afcf19650fdf4a640de120dbfb201a))
+- nearbySearch ([25f8984](https://github.com/danielerossino/placy/commit/25f89841f022ee28433c4eec3ac366e0c409210fcac4dc2a7372e111d5251287))
+- rework ([92d1044](https://github.com/danielerossino/placy/commit/92d1044d5de6458a7c80110d993c2493cc61990536b54b843f26b12397c56749))
+
+### Bug Fixes
+
+- bug fixes ([ea3fff8](https://github.com/danielerossino/placy/commit/ea3fff821f8a32c45a5e1447c7d9ec33e5a5bb3d50dd7a25f87fd3d1d7f3e074))
+- build command working ([d5b18f0](https://github.com/danielerossino/placy/commit/d5b18f04aef08ac0e0646ebb79679e10612783ddb8aafb1aa2864e83f08d78ed))
+- emit svelte adapter properly ([5da0601](https://github.com/danielerossino/placy/commit/5da06013dfd83a95e9760455c1a96e6e71c88ee2e2e4a7d8a4aba323862a20c6))
+- error handling + readme ([a2d4c83](https://github.com/danielerossino/placy/commit/a2d4c8348f2c9e92dd6bb218d4d98363b17e2760eb347813020eab915567bc50))
+- formatting ([8866b52](https://github.com/danielerossino/placy/commit/8866b52d836b1a6b5c09affe957bd2b50a0c1729266760e68e53ab3b60a98e0e))
+- github actions + dependabot ([9352595](https://github.com/danielerossino/placy/commit/935259524349a47650144b76a24ee07bef0fb35d1549897ce09e1e5e080f934c))
+- improve errors ([b6a3449](https://github.com/danielerossino/placy/commit/b6a3449a380a659d75466557d22cf8c914010174f5ee15418b1512f1d78dbe9e))
+- rename error matching pkg name ([6ed9d0b](https://github.com/danielerossino/placy/commit/6ed9d0bfd4d96bd9276b47ebf1e0b7ddb13964555b455fa33c0859b337905629))
+- rename getPlaceDetails to placeDetails ([29eb2be](https://github.com/danielerossino/placy/commit/29eb2be1d400f87200aa7f2522ba344205eebe1156a9fef59b46c0d3e53119c2))
+- renames following pkg name ([3616bf2](https://github.com/danielerossino/placy/commit/3616bf267a3d86470a930c67418966a69f63a7a15e4377454de75c82e0f60a7a))
+- types instead of enums ([a1aad87](https://github.com/danielerossino/placy/commit/a1aad87acc973eede14338bc9679901853bfe1ddbc300e8a846010e7c8b8f283))
