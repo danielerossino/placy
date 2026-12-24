@@ -6,7 +6,12 @@ on:
       - "v*"
 
 jobs:
+  ci:
+    name: Build and Test
+    uses: ./.github/workflows/ci.yaml
+
   publish:
+    needs: ci
     runs-on: ubuntu-latest
     permissions:
       contents: read
