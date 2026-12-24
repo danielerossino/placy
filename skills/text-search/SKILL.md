@@ -47,7 +47,7 @@ If `placy` is missing, install it with the project's package manager. API key fr
 
 ## Presets
 
-`PlacePreset` from `placy/text-search`. `includedType` is **one** string, not an array. Use `strictTypeFiltering: true` only when results must match that type.
+`PlacePreset` from `placy/types`. `includedType` is **one** string, not an array. Use `strictTypeFiltering: true` only when results must match that type.
 
 - restaurants → `includedType: "restaurant"`, `fieldMask: "restaurant"`
 - cafes → `"cafe"` + `"contact"`
