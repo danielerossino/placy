@@ -44,7 +44,7 @@ API key from env. Browser / Next.js client: `NEXT_PUBLIC_PLACY_API_KEY`. Server:
 
 ## Field mask
 
-`fieldMask` is required. It sets both payload and TypeScript shape. Prefer a preset name or `PlacePreset` from `placy/place-details`.
+`fieldMask` is required. It sets both payload and TypeScript shape. Prefer a preset name or `PlacePreset` from `placy/types`.
 
 - user named fields → that list, e.g. `['id','displayName','rating']`
 - address / checkout → `"address"`

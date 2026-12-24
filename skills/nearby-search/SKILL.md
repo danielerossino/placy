@@ -46,7 +46,7 @@ If `placy` is missing, install it with the project's package manager. API key fr
 
 ## Presets
 
-`PlacePreset` and `PrimaryTypes` from `placy/nearby-search`. `fieldMask` is required.
+`PlacePreset` from `placy/types`, `PrimaryTypes` from `placy/nearby-search`. `fieldMask` is required.
 
 - restaurants → `includedPrimaryTypes: PrimaryTypes.FoodAndDrink.Restaurant`, `fieldMask: "restaurant"`
 - cafes → `PrimaryTypes.FoodAndDrink.Coffee` + `"contact"` or `"restaurant"`
@@ -59,8 +59,8 @@ If `placy` is missing, install it with the project's package manager. API key fr
 
 ```ts
 import { nearbySearch } from "placy/nearby-search/client";
-import { PlacePreset, PrimaryTypes } from "placy/nearby-search";
-import { isPlacyError } from "placy/types";
+import { PrimaryTypes } from "placy/nearby-search";
+import { isPlacyError, PlacePreset } from "placy/types";
 
 try {
 	const places = await nearbySearch({

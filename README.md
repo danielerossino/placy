@@ -12,6 +12,7 @@ Placy is a TypeScript-first Google Places API Library for the Node Ecosystem. It
 import { autocomplete } from "placy/autocomplete/server";
 import { placeDetails } from "placy/place-details";
 import { useSessionToken } from "placy/react";
+import { PlacePreset } from "placy/types";
 
 const { sessionToken } = useSessionToken({ searchQuery, placeDetailsId });
 
@@ -161,7 +162,8 @@ console.log(place.displayName?.text);
 Or use a `PlacePreset`. The preset types the response with that custom set of fields.
 
 ```ts
-import { placeDetails, PlacePreset } from "placy/place-details";
+import { placeDetails } from "placy/place-details";
+import { PlacePreset } from "placy/types";
 
 const place = await placeDetails(placeId, {
 	apiKey,
@@ -206,7 +208,8 @@ const places = await nearbySearch({
 NearbySearch requires both `fieldMask` and `locationRestriction`.
 
 ```ts
-import { PlacePreset, PrimaryTypes } from "placy/nearby-search";
+import { PrimaryTypes } from "placy/nearby-search";
+import { PlacePreset } from "placy/types";
 import { nearbySearch } from "placy/nearby-search/server";
 
 const places = await nearbySearch({
@@ -247,7 +250,7 @@ const { places, nextPageToken } = await textSearch("museums in Berlin", {
 `fieldMask` works like Place Details and Nearby Search: a typed field list, or a `PlacePreset`.
 
 ```ts
-import { PlacePreset } from "placy/text-search";
+import { PlacePreset } from "placy/types";
 import { textSearch } from "placy/text-search/server";
 
 const { places } = await textSearch("coffee", {

@@ -96,6 +96,7 @@ export {
 	type PlacyErrorKind,
 	type PlacyOperation,
 } from "../shared/errors";
+export { PlacePreset } from "../shared/types";
 export type {
 	AddressComponent,
 	CircleLocation,
