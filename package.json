@@ -126,11 +126,11 @@
     "vue": "^3.5.48"
   },
   "peerDependencies": {
-    "@angular/core": ">=22",
-    "react": ">=19",
+    "@angular/core": ">=19",
+    "react": ">=18",
     "solid-js": ">=2",
     "svelte": ">=5",
-    "vue": ">=3.5"
+    "vue": ">=3.3"
   },
   "peerDependenciesMeta": {
     "@angular/core": {
@@ -150,6 +150,6 @@
     }
   },
   "engines": {
-    "node": ">=26"
+    "node": ">=22"
   }
 }
