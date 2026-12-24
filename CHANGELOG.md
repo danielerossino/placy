@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.0](https://github.com/danielerossino/placy/compare/v1.0.2...v1.1.0) (2026-12-24)
+
+### Features
+
+- change placePreset export into types ([#5](https://github.com/danielerossino/placy/issues/5)) ([af94c3b](https://github.com/danielerossino/placy/commit/af94c3b7afe046dde36ba8b173033c7073d3ac92e9b80fc609892c2024d0c0ed))
+
 ## [1.0.2](https://github.com/danielerossino/placy/compare/v1.0.1...v1.0.2) (2026-12-22)
 
 - improve README ([7949b20](https://github.com/danielerossino/placy/commit/7949b20bb87c71c76b9c80ca5ec1ccbcef63c89185909b594d4f9f33ddfaf908))
