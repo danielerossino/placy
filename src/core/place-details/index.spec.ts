@@ -80,8 +80,24 @@ describe("placeDetails", () => {
 			status: 404,
 			cause: notFoundError,
 			details: notFoundError,
+			body: { error: notFoundError },
 		});
 		expect(fetchMock).toHaveBeenCalledOnce();
+	});
+
+	it("exposes a custom error body returned by a server", async () => {
+		mockFetch(Response.json({ message: "Login required" }, { status: 401 }));
+
+		const pending = placeDetails("berlin-id", placeDetailsOptions);
+
+		await expect(pending).rejects.toMatchObject({
+			name: "PlacyError",
+			operation: "PlaceDetails",
+			kind: "http",
+			status: 401,
+			details: undefined,
+			body: { message: "Login required" },
+		});
 	});
 
 	it("falls back to the HTTP status when the error response has no JSON body", async () => {
@@ -99,6 +115,7 @@ describe("placeDetails", () => {
 			status: 500,
 			cause: { code: 500, message: "Internal Server Error" },
 			details: undefined,
+			body: "Internal Server Error",
 		});
 		expect(fetchMock).toHaveBeenCalledOnce();
 	});

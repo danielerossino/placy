@@ -10,6 +10,7 @@ type PlacyErrorOptions = {
 	cause: unknown;
 	status?: number;
 	details?: GoogleApiError;
+	body?: unknown;
 };
 
 const brand = Symbol.for("placy.error");
@@ -20,7 +21,10 @@ class PlacyError extends Error {
 	readonly operation: PlacyOperation;
 	/** HTTP status code, when a response was received. */
 	readonly status?: number;
+	/** Error returned by Google, when the response body has the Google error shape. */
 	readonly details?: GoogleApiError;
+	/** Body of the error response: the parsed JSON, or the raw text when it is not JSON. */
+	readonly body?: unknown;
 	readonly [brand] = true;
 
 	constructor(message: string, options: PlacyErrorOptions) {
@@ -29,6 +33,7 @@ class PlacyError extends Error {
 		this.operation = options.operation;
 		this.status = options.status;
 		this.details = options.details;
+		this.body = options.body;
 	}
 }
 
@@ -38,9 +43,30 @@ const isPlacyError = (error: unknown): error is PlacyError =>
 const createNetworkError = (message: string, operation: PlacyOperation, cause: unknown) =>
 	new PlacyError(message, { kind: "network", operation, cause });
 
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+	typeof value === "object" && value !== null;
+
+const isGoogleApiError = (value: unknown): value is GoogleApiError =>
+	isRecord(value) &&
+	typeof value.code === "number" &&
+	typeof value.message === "string" &&
+	typeof value.status === "string";
+
+const readBody = async (response: Response): Promise<unknown> => {
+	const text = await response.text().catch(() => "");
+	if (!text) {
+		return;
+	}
+	try {
+		return JSON.parse(text);
+	} catch {
+		return text;
+	}
+};
+
 const createHttpError = async (response: Response, message: string, operation: PlacyOperation) => {
-	const body: { error?: GoogleApiError } | null = await response.json().catch(() => null);
-	const details = body?.error;
+	const body = await readBody(response);
+	const details = isRecord(body) && isGoogleApiError(body.error) ? body.error : undefined;
 	const cause = details ?? { code: response.status, message: response.statusText };
 	return new PlacyError(message, {
 		kind: "http",
@@ -48,6 +74,7 @@ const createHttpError = async (response: Response, message: string, operation: P
 		cause,
 		status: response.status,
 		details,
+		body,
 	});
 };
 

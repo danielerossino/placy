@@ -234,6 +234,23 @@ describe("requestTextSearch", () => {
 				message: "Places API responded with status 400",
 				status: 400,
 				cause: invalidArgumentError,
+				details: invalidArgumentError,
+				body: { error: invalidArgumentError },
+			});
+		});
+
+		it("exposes a custom error body returned by a server", async () => {
+			mockFetch(Response.json({ message: "Login required" }, { status: 401 }));
+
+			const pending = requestTextSearch("museums in Milan", textSearchOptions);
+
+			await expect(pending).rejects.toMatchObject({
+				name: "PlacyError",
+				operation: "TextSearch",
+				kind: "http",
+				status: 401,
+				details: undefined,
+				body: { message: "Login required" },
 			});
 		});
 
@@ -251,6 +268,8 @@ describe("requestTextSearch", () => {
 				kind: "http",
 				status: 500,
 				cause: { code: 500, message: "Internal Server Error" },
+				details: undefined,
+				body: "Internal Server Error",
 			});
 		});
 
