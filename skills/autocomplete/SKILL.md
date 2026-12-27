@@ -56,13 +56,13 @@ Next.js default: client component + debounce. Hide the key only if the user want
 
 Default client adapter:
 
-- React/Next: `useSessionToken` from `placy/react` with `{ searchQuery, placeDetailsId }`
+- React/Next: `useSessionToken` from `placy/react` with `{ query, placeId }`
 - Vue: `useSessionToken` from `placy/vue` (`sessionToken.value`)
 - Solid: `createSessionToken` from `placy/solid`
 - Svelte: `createSessionToken` from `placy/svelte`
 - Angular: `createSessionToken` from `placy/angular`
 
-Until Place Details exists, keep `placeDetailsId` `null`. If the user declined the default token, omit `sessionToken` or use the custom flow they described.
+Until Place Details exists, keep `placeId` `null`. If the user declined the default token, omit `sessionToken` or use the custom flow they described.
 
 ## Presets
 
@@ -90,8 +90,8 @@ import { isPlacyError } from "placy/types";
 
 const id = useId();
 const [query, setQuery] = useState("");
-const [placeDetailsId, setPlaceDetailsId] = useState<string | null>(null);
-const { sessionToken } = useSessionToken({ searchQuery: query, placeDetailsId });
+const [placeId, setPlaceId] = useState<string | null>(null);
+const { sessionToken } = useSessionToken({ query, placeId });
 
 try {
 	const results = await autocomplete(query, {
@@ -115,4 +115,4 @@ Report files changed and env vars to fill. Then recommend, without implementing:
 
 `Suggestions are in place. Want me to load Place Details when a result is selected?`
 
-If the user accepts later, reuse the same `sessionToken` and set `placeDetailsId` on select.
+If the user accepts later, reuse the same `sessionToken` and set `placeId` on select.

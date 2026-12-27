@@ -1,8 +1,8 @@
 type Listener = (token: string) => void;
 
 interface SessionTokenInput {
-	placeDetailsId: string | null;
-	searchQuery: string | null;
+	placeId: string | null;
+	query: string | null;
 }
 
 interface SessionTokenStore {
@@ -52,11 +52,11 @@ const createSessionTokenStore = (): SessionTokenStore => {
 		}
 	};
 
-	const update = ({ searchQuery, placeDetailsId }: SessionTokenInput) => {
+	const update = ({ query, placeId }: SessionTokenInput) => {
 		start();
-		const selected = Boolean(placeDetailsId);
-		const sessionEnded = prevSelected === true && (!selected || searchQuery !== prevQuery);
-		prevQuery = searchQuery;
+		const selected = Boolean(placeId);
+		const sessionEnded = prevSelected === true && (!selected || query !== prevQuery);
+		prevQuery = query;
 		prevSelected = selected;
 
 		if (sessionEnded) {

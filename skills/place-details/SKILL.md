@@ -25,7 +25,7 @@ Ask only for a blocking missing fact:
 - no `placeId` and none can be inferred → ask where the id comes from. If the page can take user input, use a placeId field instead of asking
 - session token not mentioned **and** the page has no token yet → ask whether to use Placy's default session token. Default: yes
 
-If the page already has Placy autocomplete with `useSessionToken` / `createSessionToken`, reuse that token. Do not ask again. Do not create a second one. On select, set `placeDetailsId` and call `placeDetails` with the same `sessionToken`.
+If the page already has Placy autocomplete with `useSessionToken` / `createSessionToken`, reuse that token. Do not ask again. Do not create a second one. On select, set `placeId` and call `placeDetails` with the same `sessionToken`.
 
 ## Source of truth
 
@@ -61,7 +61,7 @@ Do not read fields outside the mask. `languageCode` is required (`'en'` unless t
 
 ## Session token
 
-`sessionToken` is required. Default React/Next: reuse the existing autocomplete token, or `useSessionToken({ searchQuery, placeDetailsId })` from `placy/react`. Details-only page: `searchQuery: null` and the known `placeId`. Other adapters: `placy/vue`, `placy/solid`, `placy/svelte`, `placy/angular`. If the user declined the default, use the custom token they described.
+`sessionToken` is required. Default React/Next: reuse the existing autocomplete token, or `useSessionToken({ query, placeId })` from `placy/react`. Details-only page: `query: null` and the known `placeId`. Other adapters: `placy/vue`, `placy/solid`, `placy/svelte`, `placy/angular`. If the user declined the default, use the custom token they described.
 
 `useSessionToken` is a client hook. On the server, take `sessionToken` from the client or create one string for the request.
 
@@ -73,7 +73,7 @@ import { placeDetails } from "placy/place-details";
 import { useSessionToken } from "placy/react";
 import { isPlacyError } from "placy/types";
 
-const { sessionToken } = useSessionToken({ searchQuery, placeDetailsId });
+const { sessionToken } = useSessionToken({ query, placeId });
 
 try {
 	const place = await placeDetails(placeId, {

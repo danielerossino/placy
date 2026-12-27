@@ -5,13 +5,13 @@ const uuidV4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]
 
 const startedStore = () => {
 	const store = createSessionTokenStore();
-	store.update({ searchQuery: "", placeDetailsId: null });
+	store.update({ query: "", placeId: null });
 	return store;
 };
 
 const selectPlace = (store: ReturnType<typeof createSessionTokenStore>) => {
-	store.update({ searchQuery: "Ber", placeDetailsId: null });
-	store.update({ searchQuery: "Ber", placeDetailsId: "berlin-id" });
+	store.update({ query: "Ber", placeId: null });
+	store.update({ query: "Ber", placeId: "berlin-id" });
 	return store.getToken();
 };
 
@@ -50,7 +50,7 @@ describe("createSessionTokenStore", () => {
 		it("starts on the first update", () => {
 			const store = createSessionTokenStore();
 
-			store.update({ searchQuery: null, placeDetailsId: null });
+			store.update({ query: null, placeId: null });
 
 			expect(store.getToken()).toMatch(uuidV4);
 		});
@@ -61,10 +61,10 @@ describe("createSessionTokenStore", () => {
 			const store = startedStore();
 			const token = store.getToken();
 
-			store.update({ searchQuery: "B", placeDetailsId: null });
-			store.update({ searchQuery: "Be", placeDetailsId: null });
-			store.update({ searchQuery: "Ber", placeDetailsId: null });
-			store.update({ searchQuery: "Be", placeDetailsId: null });
+			store.update({ query: "B", placeId: null });
+			store.update({ query: "Be", placeId: null });
+			store.update({ query: "Ber", placeId: null });
+			store.update({ query: "Be", placeId: null });
 
 			expect(store.getToken()).toBe(token);
 		});
@@ -80,7 +80,7 @@ describe("createSessionTokenStore", () => {
 			const store = startedStore();
 			const token = selectPlace(store);
 
-			store.update({ searchQuery: "Ber", placeDetailsId: "berlin-id" });
+			store.update({ query: "Ber", placeId: "berlin-id" });
 
 			expect(store.getToken()).toBe(token);
 		});
@@ -89,7 +89,7 @@ describe("createSessionTokenStore", () => {
 			const store = startedStore();
 			const token = selectPlace(store);
 
-			store.update({ searchQuery: "Ber", placeDetailsId: null });
+			store.update({ query: "Ber", placeId: null });
 
 			expect(store.getToken()).toMatch(uuidV4);
 			expect(store.getToken()).not.toBe(token);
@@ -99,7 +99,7 @@ describe("createSessionTokenStore", () => {
 			const store = startedStore();
 			const token = selectPlace(store);
 
-			store.update({ searchQuery: "Berl", placeDetailsId: "berlin-id" });
+			store.update({ query: "Berl", placeId: "berlin-id" });
 
 			expect(store.getToken()).not.toBe(token);
 		});
@@ -107,34 +107,31 @@ describe("createSessionTokenStore", () => {
 		it.each([
 			["an empty string", ""],
 			["null", null],
-		])(
-			"generates a new token when the query is cleared to %s after a selection",
-			(_, searchQuery) => {
-				const store = startedStore();
-				const token = selectPlace(store);
+		])("generates a new token when the query is cleared to %s after a selection", (_, query) => {
+			const store = startedStore();
+			const token = selectPlace(store);
 
-				store.update({ searchQuery, placeDetailsId: null });
+			store.update({ query, placeId: null });
 
-				expect(store.getToken()).not.toBe(token);
-			}
-		);
+			expect(store.getToken()).not.toBe(token);
+		});
 
 		it("starts a new session after a rotation", () => {
 			const store = startedStore();
 			const firstToken = selectPlace(store);
 
-			store.update({ searchQuery: "", placeDetailsId: null });
+			store.update({ query: "", placeId: null });
 			const secondToken = store.getToken();
-			store.update({ searchQuery: "M", placeDetailsId: null });
-			store.update({ searchQuery: "Mu", placeDetailsId: null });
+			store.update({ query: "M", placeId: null });
+			store.update({ query: "Mu", placeId: null });
 
 			expect(secondToken).not.toBe(firstToken);
 			expect(store.getToken()).toBe(secondToken);
 
-			store.update({ searchQuery: "Mu", placeDetailsId: "munich-id" });
+			store.update({ query: "Mu", placeId: "munich-id" });
 			expect(store.getToken()).toBe(secondToken);
 
-			store.update({ searchQuery: "Mu", placeDetailsId: null });
+			store.update({ query: "Mu", placeId: null });
 			expect(store.getToken()).not.toBe(secondToken);
 		});
 
@@ -144,9 +141,9 @@ describe("createSessionTokenStore", () => {
 			const listener = vi.fn();
 			store.subscribe(listener);
 
-			store.update({ searchQuery: "", placeDetailsId: null });
-			store.update({ searchQuery: "", placeDetailsId: null });
-			store.update({ searchQuery: "B", placeDetailsId: null });
+			store.update({ query: "", placeId: null });
+			store.update({ query: "", placeId: null });
+			store.update({ query: "B", placeId: null });
 
 			expect(listener).toHaveBeenCalledOnce();
 		});
@@ -161,7 +158,7 @@ describe("createSessionTokenStore", () => {
 			store.subscribe(second);
 			selectPlace(store);
 
-			store.update({ searchQuery: "", placeDetailsId: null });
+			store.update({ query: "", placeId: null });
 
 			expect(first).toHaveBeenCalledExactlyOnceWith(store.getToken());
 			expect(second).toHaveBeenCalledExactlyOnceWith(store.getToken());
@@ -174,7 +171,7 @@ describe("createSessionTokenStore", () => {
 			selectPlace(store);
 
 			unsubscribe();
-			store.update({ searchQuery: "", placeDetailsId: null });
+			store.update({ query: "", placeId: null });
 
 			expect(listener).not.toHaveBeenCalled();
 		});
@@ -184,7 +181,7 @@ describe("createSessionTokenStore", () => {
 			const listener = vi.fn();
 			store.subscribe(listener);
 
-			store.update({ searchQuery: "Ber", placeDetailsId: null });
+			store.update({ query: "Ber", placeId: null });
 			selectPlace(store);
 
 			expect(listener).not.toHaveBeenCalled();
@@ -198,7 +195,7 @@ describe("createSessionTokenStore", () => {
 
 			for (let i = 0; i < 10; i += 1) {
 				selectPlace(store);
-				store.update({ searchQuery: "", placeDetailsId: null });
+				store.update({ query: "", placeId: null });
 				tokens.add(store.getToken());
 			}
 
@@ -225,7 +222,7 @@ describe("createSessionTokenStore", () => {
 			const secondToken = second.getToken();
 
 			selectPlace(first);
-			first.update({ searchQuery: "", placeDetailsId: null });
+			first.update({ query: "", placeId: null });
 
 			expect(first.getToken()).not.toBe(secondToken);
 			expect(second.getToken()).toBe(secondToken);
