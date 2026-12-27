@@ -4,7 +4,7 @@ import { createSessionTokenStore } from "../../shared/session-token";
 
 /**
  * SolidJS adapter for the session token store.
- * Pass an accessor so reactivity is preserved: `createSessionToken(() => ({ searchQuery: q(), placeDetailsId: id() }))`.
+ * Pass an accessor so reactivity is preserved: `createSessionToken(() => ({ query: q(), placeId: id() }))`.
  * @returns An accessor returning the current session token.
  */
 const createSessionToken = (input: () => SessionTokenInput) => {

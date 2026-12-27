@@ -7,7 +7,7 @@ import { createSessionTokenStore } from "../../shared/session-token";
  * Must be called during component initialization. Pass a getter so reactivity is preserved:
  *
  * ```svelte
- * const session = createSessionToken(() => ({ searchQuery: query, placeDetailsId: placeId }));
+ * const session = createSessionToken(() => ({ query, placeId }));
  * // session.sessionToken
  * ```
  */

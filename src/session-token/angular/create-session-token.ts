@@ -8,8 +8,8 @@ import { createSessionTokenStore } from "../../shared/session-token";
  *
  * ```ts
  * sessionToken = createSessionToken(() => ({
- *   searchQuery: this.query(),
- *   placeDetailsId: this.placeId(),
+ *   query: this.query(),
+ *   placeId: this.placeId(),
  * }));
  * ```
  *

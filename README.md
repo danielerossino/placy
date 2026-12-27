@@ -14,7 +14,7 @@ import { placeDetails } from "placy/place-details";
 import { useSessionToken } from "placy/react";
 import { PlacePreset } from "placy/types";
 
-const { sessionToken } = useSessionToken({ searchQuery, placeDetailsId });
+const { sessionToken } = useSessionToken({ query, placeId });
 
 const result = await autocomplete("Centr", {
 	apiKey,
@@ -266,10 +266,10 @@ const { places } = await textSearch("coffee", {
 
 Google bills Autocomplete as a session when the same token is sent on the following Place Details request. A session starts with a new token, stays on that token while the user types and selects a place, and ends when the selection is cleared or the query changes after a selection.
 
-Placy ships a small client-side utility that covers this **basic** flow: it creates a token, keeps it stable during typing and selection, and rotates it when the session ends. Pass `searchQuery` and `placeDetailsId`; read `sessionToken` and send it to Autocomplete and Place Details.
+Placy ships a small client-side utility that covers this **basic** flow: it creates a token, keeps it stable during typing and selection, and rotates it when the session ends. Pass `query` and `placeId`; read `sessionToken` and send it to Autocomplete and Place Details.
 
 ```tsx
-const { sessionToken } = useSessionToken({ searchQuery, placeDetailsId });
+const { sessionToken } = useSessionToken({ query, placeId });
 
 const suggestions = await autocomplete('Louvr', { sessionToken, ... })
 ```
@@ -285,7 +285,7 @@ Each adapter binds the same store to a framework.
 ```tsx
 import { useSessionToken } from "placy/react";
 
-const { sessionToken } = useSessionToken({ searchQuery, placeDetailsId });
+const { sessionToken } = useSessionToken({ query, placeId });
 ```
 
 **Vue** (`placy/vue`)
@@ -293,7 +293,7 @@ const { sessionToken } = useSessionToken({ searchQuery, placeDetailsId });
 ```ts
 import { useSessionToken } from "placy/vue";
 
-const { sessionToken } = useSessionToken({ searchQuery, placeDetailsId });
+const { sessionToken } = useSessionToken({ query, placeId });
 // sessionToken.value
 ```
 
@@ -303,8 +303,8 @@ const { sessionToken } = useSessionToken({ searchQuery, placeDetailsId });
 import { createSessionToken } from "placy/solid";
 
 const sessionToken = createSessionToken(() => ({
-	searchQuery: query(),
-	placeDetailsId: placeId(),
+	query: query(),
+	placeId: placeId(),
 }));
 // sessionToken()
 ```
@@ -314,7 +314,7 @@ const sessionToken = createSessionToken(() => ({
 ```ts
 import { createSessionToken } from "placy/svelte";
 
-const session = createSessionToken(() => ({ searchQuery: query, placeDetailsId: placeId }));
+const session = createSessionToken(() => ({ query, placeId }));
 // session.sessionToken
 ```
 
@@ -324,8 +324,8 @@ const session = createSessionToken(() => ({ searchQuery: query, placeDetailsId: 
 import { createSessionToken } from "placy/angular";
 
 sessionToken = createSessionToken(() => ({
-	searchQuery: this.query(),
-	placeDetailsId: this.placeId(),
+	query: this.query(),
+	placeId: this.placeId(),
 }));
 // this.sessionToken()
 ```
