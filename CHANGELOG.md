@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.2.0](https://github.com/danielerossino/placy/compare/v1.1.0...v1.2.0) (2026-12-27)
+
+- lighter restrictions + improved ci ([#6](https://github.com/danielerossino/placy/issues/6)) ([47f5ea6](https://github.com/danielerossino/placy/commit/47f5ea646f088fc393d52c27ac5d2d9187f26e40e02d6a362e442e0df49ef59a))
+
+### Features
+
+- better errors management to make it more agnostic ([#8](https://github.com/danielerossino/placy/issues/8)) ([e31feff](https://github.com/danielerossino/placy/commit/e31feff70a6aa41d2a4325b0c5450cf1ca5c26a8618e499b950b951db0e9925b))
+- change sessionToken props names ([#7](https://github.com/danielerossino/placy/issues/7)) ([1a77669](https://github.com/danielerossino/placy/commit/1a7766967203b84a50e289d0bbde9cf1692f691132fc7c0d5848beda5a7af7f1))
+
 ## [1.1.0](https://github.com/danielerossino/placy/compare/v1.0.2...v1.1.0) (2026-12-24)
 
 ### Features
