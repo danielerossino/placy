@@ -1,7 +1,7 @@
 import { describe, expectTypeOf, it } from "vitest";
 import type { PlaceResource } from "../../shared/types";
+import { textSearch as textSearchServer } from ".";
 import { textSearch as textSearchClient } from "./client";
-import { textSearch as textSearchServer } from "./server";
 
 const baseOptions = { apiKey: "test-key" };
 const circle = { circle: { center: { latitude: 45.4642, longitude: 9.19 }, radius: 500 } };

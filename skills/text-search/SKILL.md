@@ -12,7 +12,7 @@ Find places from a free-text query with Placy. No session token.
 - `placy` is installed
 - a query string is used
 - `fieldMask` is set
-- the correct client or server entry is used
+- the correct entry (client or main) is used
 - errors use `isPlacyError`
 - typecheck passes
 
@@ -25,13 +25,13 @@ Ask only if the query is missing and cannot be taken from an existing search inp
 ## Source of truth
 
 1. user request
-2. `node_modules/placy/package.json` `exports` and text-search `.d.mts`
+2. `node_modules/placy/package.json` `exports` and `dist/index.d.mts`
 3. this skill
 4. `node_modules/placy/README.md`
 
 If README and types disagree, follow exports and types.
 
-Never import the runtime function from `"placy"` or `"placy/text-search"`.
+Never import from removed subpaths such as `placy/text-search` or `placy/types`.
 
 ## Install
 
@@ -39,15 +39,15 @@ If `placy` is missing, install it with the project's package manager. API key fr
 
 ## Client vs server
 
-- Interactive search page → `placy/text-search/client`
-- Route Handler, Server Action, RSC, initial server load → `placy/text-search/server`
+- Interactive search page → `textSearch` from `placy/client`
+- Route Handler, Server Action, RSC, initial server load → `textSearch` from `placy`
 - Several client searches on one page → distinct `id`
 - Client option is `debounceMs`, not `debounce`
-- Next page on the client: `fetchTextSearch` from `placy/text-search/client`, or `debounceMs: 0`. Pass `pageToken: nextPageToken`. Keep the other options unchanged.
+- Next page on the client: `textSearch` from `placy` (no debounce), or `debounceMs: 0`. Pass `pageToken: nextPageToken`. Keep the other options unchanged.
 
 ## Presets
 
-`PlacePreset` from `placy/types`. `includedType` is **one** string, not an array. Use `strictTypeFiltering: true` only when results must match that type.
+`PlacePreset` from `placy`. `includedType` is **one** string, not an array. Use `strictTypeFiltering: true` only when results must match that type.
 
 - restaurants → `includedType: "restaurant"`, `fieldMask: "restaurant"`
 - cafes → `"cafe"` + `"contact"`
@@ -60,8 +60,8 @@ If `placy` is missing, install it with the project's package manager. API key fr
 ## Implement
 
 ```ts
-import { textSearch } from "placy/text-search/client";
-import { isPlacyError } from "placy/types";
+import { isPlacyError } from "placy";
+import { textSearch } from "placy/client";
 
 try {
 	const { places, nextPageToken } = await textSearch(query, {

@@ -2,16 +2,9 @@ import type { PrimaryTypes, TableAPlaceType } from "../../../shared/place-types"
 import type { FieldsOf, PlacePreset, PlaceWithFields } from "../../../shared/types";
 import type { CircleLocation, PlaceFieldMask } from "../../../types";
 
-/**
- * The set of informations to retrieve about each place.
- * Either a preset name, or a list of fields.
- */
-type NearbySearchFieldMask = PlaceFieldMask;
-
-/** Up to 50 place types. */
 type PlaceTypeFilter = readonly TableAPlaceType[];
 
-type NearbySearchOptions<M extends NearbySearchFieldMask> = {
+type NearbySearchOptions<M extends PlaceFieldMask> = {
 	apiKey: string;
 	/**
 	 * The set of informations to retrieve about each place. It also determines
@@ -84,7 +77,7 @@ type NearbySearchOptions<M extends NearbySearchFieldMask> = {
 	headers?: HeadersInit;
 };
 
-type NearbySearchClientOptions<M extends NearbySearchFieldMask> = NearbySearchOptions<M> & {
+type NearbySearchClientOptions<M extends PlaceFieldMask> = NearbySearchOptions<M> & {
 	/**
 	 * Delay before the request is sent. Calls made in the meantime replace the
 	 * previous one, and every pending promise resolves with the latest result.
@@ -103,22 +96,20 @@ type NearbySearchClientOptions<M extends NearbySearchFieldMask> = NearbySearchOp
 };
 
 /** Response type of `nearbySearch` for the given field mask. */
-type NearbySearchResponse<M extends NearbySearchFieldMask> = PlaceWithFields<FieldsOf<M>>[];
+type NearbySearchResponse<M extends PlaceFieldMask> = PlaceWithFields<FieldsOf<M>>[];
 
-type NearbySearchFunction = <const M extends NearbySearchFieldMask>(
+type NearbySearchFunction = <const M extends PlaceFieldMask>(
 	options: NearbySearchOptions<M> & { signal?: AbortSignal }
 ) => Promise<NearbySearchResponse<M>>;
 
-type NearbySearchClientFunction = <const M extends NearbySearchFieldMask>(
+type NearbySearchClientFunction = <const M extends PlaceFieldMask>(
 	options: NearbySearchClientOptions<M>
 ) => Promise<NearbySearchResponse<M>>;
 
 export type {
 	NearbySearchClientFunction,
 	NearbySearchClientOptions,
-	NearbySearchFieldMask,
 	NearbySearchFunction,
 	NearbySearchOptions,
 	NearbySearchResponse,
-	PlaceTypeFilter,
 };

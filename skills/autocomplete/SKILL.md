@@ -10,7 +10,7 @@ Implement Placy autocomplete on the page or endpoint the user named. Match the e
 ## Done when
 
 - `placy` is installed
-- suggestions load from the correct client or server entry
+- suggestions load from the correct entry (client or main)
 - API key comes from env
 - errors use `isPlacyError`
 - typecheck passes
@@ -37,7 +37,7 @@ After install, trust in this order:
 
 If README and types disagree, follow exports and types.
 
-Never import runtime functions from `"placy"` or `"placy/autocomplete"`. Never use the Maps JavaScript SDK or `AutocompleteService`.
+Never import from removed subpaths such as `placy/autocomplete` or `placy/types`. Never use the Maps JavaScript SDK or `AutocompleteService`.
 
 ## Install
 
@@ -45,12 +45,12 @@ If `placy` is missing, install it with the project's package manager. Add a fram
 
 ## Client vs server
 
-- Interactive UI (`"use client"`, input, debounce) → `placy/autocomplete/client`
-- Route Handler, Server Action, RSC, Node → `placy/autocomplete/server`
+- Interactive UI (`"use client"`, input, debounce) → `autocomplete` from `placy/client`
+- Route Handler, Server Action, RSC, Node → `autocomplete` from `placy`
 - Client key: framework public env (`NEXT_PUBLIC_*` in Next.js). Server key: unprefixed env. Never hardcode. Never print `.env` files.
 - Several client autocompletes on one page → distinct `id` (`useId()` in React)
 
-Next.js default: client component + debounce. Hide the key only if the user wants a Route Handler with the server entry.
+Next.js default: client component + debounce. Hide the key only if the user wants a Route Handler with the main entry.
 
 ## Session token
 
@@ -66,7 +66,7 @@ Until Place Details exists, keep `placeId` `null`. If the user declined the defa
 
 ## Presets
 
-`PrimaryTypes` from `placy/autocomplete`. Infer from context; do not ask if the domain is clear.
+`PrimaryTypes` from `placy`. Infer from context; do not ask if the domain is clear.
 
 - restaurants → `PrimaryTypes.FoodAndDrink.Restaurant`
 - cafes → `PrimaryTypes.FoodAndDrink.Coffee`
@@ -83,10 +83,9 @@ Minimal client shape:
 ```tsx
 "use client";
 import { useId, useState } from "react";
-import { autocomplete } from "placy/autocomplete/client";
-import { PrimaryTypes } from "placy/autocomplete";
+import { isPlacyError, PrimaryTypes } from "placy";
+import { autocomplete } from "placy/client";
 import { useSessionToken } from "placy/react";
-import { isPlacyError } from "placy/types";
 
 const id = useId();
 const [query, setQuery] = useState("");

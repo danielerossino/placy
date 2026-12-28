@@ -12,7 +12,7 @@ Search places inside a circle with Placy. No session token.
 - `placy` is installed
 - `locationRestriction.circle` has center + radius in meters
 - `fieldMask` is set
-- the correct client or server entry is used
+- the correct entry (client or main) is used
 - errors use `isPlacyError`
 - typecheck passes
 
@@ -25,13 +25,13 @@ Ask only if blocking data is missing: center and/or radius. Do not invent a city
 ## Source of truth
 
 1. user request
-2. `node_modules/placy/package.json` `exports` and nearby-search `.d.mts`
+2. `node_modules/placy/package.json` `exports` and `dist/index.d.mts`
 3. this skill
 4. `node_modules/placy/README.md`
 
 If README and types disagree, follow exports and types. Nearby does **not** require `includedPrimaryTypes`.
 
-Never import the runtime function from `"placy"` or `"placy/nearby-search"`.
+Never import from removed subpaths such as `placy/nearby-search` or `placy/types`.
 
 ## Install
 
@@ -39,14 +39,14 @@ If `placy` is missing, install it with the project's package manager. API key fr
 
 ## Client vs server
 
-- Map, filters, live UI → `placy/nearby-search/client`
-- Route Handler, Server Action, RSC, initial server load → `placy/nearby-search/server`
+- Map, filters, live UI → `nearbySearch` from `placy/client`
+- Route Handler, Server Action, RSC, initial server load → `nearbySearch` from `placy`
 - Several client searches on one page → distinct `id`
 - Client option is `debounceMs`, not `debounce`
 
 ## Presets
 
-`PlacePreset` from `placy/types`, `PrimaryTypes` from `placy/nearby-search`. `fieldMask` is required.
+`PlacePreset` and `PrimaryTypes` from `placy`. `fieldMask` is required.
 
 - restaurants → `includedPrimaryTypes: PrimaryTypes.FoodAndDrink.Restaurant`, `fieldMask: "restaurant"`
 - cafes → `PrimaryTypes.FoodAndDrink.Coffee` + `"contact"` or `"restaurant"`
@@ -58,9 +58,8 @@ If `placy` is missing, install it with the project's package manager. API key fr
 ## Implement
 
 ```ts
-import { nearbySearch } from "placy/nearby-search/client";
-import { PrimaryTypes } from "placy/nearby-search";
-import { isPlacyError, PlacePreset } from "placy/types";
+import { isPlacyError, PlacePreset, PrimaryTypes } from "placy";
+import { nearbySearch } from "placy/client";
 
 try {
 	const places = await nearbySearch({

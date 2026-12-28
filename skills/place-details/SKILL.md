@@ -5,7 +5,7 @@ description: Implements Placy Place Details (getDetails) in the user's app. Use 
 
 # Place Details
 
-Load one place with `placeDetails` from `placy/place-details`. There is no client/server split.
+Load one place with `placeDetails` from `placy`. There is no debounced client version.
 
 ## Done when
 
@@ -30,11 +30,11 @@ If the page already has Placy autocomplete with `useSessionToken` / `createSessi
 ## Source of truth
 
 1. user request
-2. `node_modules/placy/package.json` `exports` and `dist/place-details.d.mts`
+2. `node_modules/placy/package.json` `exports` and `dist/index.d.mts`
 3. this skill
 4. `node_modules/placy/README.md`
 
-If README and types disagree, follow exports and types. Import runtime from `placy/place-details`, not `placy/placeDetails` or `"placy"`.
+If README and types disagree, follow exports and types. Import runtime from `placy`, not from `placy/client` or removed subpaths such as `placy/place-details`.
 
 ## Install
 
@@ -44,7 +44,7 @@ API key from env. Browser / Next.js client: `NEXT_PUBLIC_PLACY_API_KEY`. Server:
 
 ## Field mask
 
-`fieldMask` is required. It sets both payload and TypeScript shape. Prefer a preset name or `PlacePreset` from `placy/types`.
+`fieldMask` is required. It sets both payload and TypeScript shape. Prefer a preset name or `PlacePreset` from `placy`.
 
 - user named fields → that list, e.g. `['id','displayName','rating']`
 - address / checkout → `"address"`
@@ -69,9 +69,8 @@ Do not read fields outside the mask. `languageCode` is required (`'en'` unless t
 
 ```tsx
 "use client";
-import { placeDetails } from "placy/place-details";
+import { isPlacyError, placeDetails } from "placy";
 import { useSessionToken } from "placy/react";
-import { isPlacyError } from "placy/types";
 
 const { sessionToken } = useSessionToken({ query, placeId });
 

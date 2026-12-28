@@ -10,6 +10,14 @@
   "sideEffects": false,
   "type": "module",
   "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
+    },
+    "./client": {
+      "types": "./dist/client.d.mts",
+      "import": "./dist/client.mjs"
+    },
     "./react": {
       "types": "./dist/react.d.mts",
       "import": "./dist/react.mjs"
@@ -30,54 +38,6 @@
     "./angular": {
       "types": "./dist/angular.d.mts",
       "import": "./dist/angular.mjs"
-    },
-    "./autocomplete": {
-      "types": "./dist/autocomplete.d.mts",
-      "import": "./dist/autocomplete.mjs"
-    },
-    "./autocomplete/client": {
-      "types": "./dist/autocomplete/client.d.mts",
-      "import": "./dist/autocomplete/client.mjs"
-    },
-    "./autocomplete/server": {
-      "types": "./dist/autocomplete/server.d.mts",
-      "import": "./dist/autocomplete/server.mjs"
-    },
-    "./place-details": {
-      "types": "./dist/place-details.d.mts",
-      "import": "./dist/place-details.mjs"
-    },
-    "./nearby-search": {
-      "types": "./dist/nearby-search.d.mts",
-      "import": "./dist/nearby-search.mjs"
-    },
-    "./nearby-search/client": {
-      "types": "./dist/nearby-search/client.d.mts",
-      "import": "./dist/nearby-search/client.mjs"
-    },
-    "./nearby-search/server": {
-      "types": "./dist/nearby-search/server.d.mts",
-      "import": "./dist/nearby-search/server.mjs"
-    },
-    "./text-search": {
-      "types": "./dist/text-search.d.mts",
-      "import": "./dist/text-search.mjs"
-    },
-    "./text-search/client": {
-      "types": "./dist/text-search/client.d.mts",
-      "import": "./dist/text-search/client.mjs"
-    },
-    "./text-search/server": {
-      "types": "./dist/text-search/server.d.mts",
-      "import": "./dist/text-search/server.mjs"
-    },
-    "./formatters": {
-      "types": "./dist/formatters.d.mts",
-      "import": "./dist/formatters.mjs"
-    },
-    "./types": {
-      "types": "./dist/types.d.mts",
-      "import": "./dist/types.mjs"
     }
   },
   "files": [

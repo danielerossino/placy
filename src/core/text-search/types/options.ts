@@ -141,7 +141,7 @@ type TextSearchBaseOptions<M extends TextSearchFieldMask> = {
 	/**
 	 * The `nextPageToken` of the previous response, to get the next page.
 	 * All the other options, except `pageSize`, must be the same as the previous request.
-	 * With the client `textSearch`, use `fetchTextSearch` (or `debounceMs: 0`) to skip the debounce.
+	 * With `textSearch` from `placy/client`, use `textSearch` from `placy` (or `debounceMs: 0`) to skip the debounce.
 	 */
 	pageToken?: string;
 	/** Filters places by available EV charging connectors. */
