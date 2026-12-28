@@ -1,10 +1,10 @@
 import type { PrimaryTypes, TableAPlaceType } from "../../../shared/place-types";
-import type { FieldsOf, PlacePreset, PlaceWithFields } from "../../../shared/types";
-import type { CircleLocation, PlaceFieldMask } from "../../../types";
+import type { FieldPresets, FieldsOf, PlaceWithFields } from "../../../shared/types";
+import type { CircleLocation, FieldMask } from "../../../types";
 
 type PlaceTypeFilter = readonly TableAPlaceType[];
 
-type NearbySearchOptions<M extends PlaceFieldMask> = {
+type NearbySearchOptions<M extends FieldMask> = {
 	apiKey: string;
 	/**
 	 * The set of informations to retrieve about each place. It also determines
@@ -12,7 +12,7 @@ type NearbySearchOptions<M extends PlaceFieldMask> = {
 	 *
 	 * You can pass a preset name from the library or an array of fields.
 	 *
-	 * @see {@link PlacePreset} for available presets
+	 * @see {@link FieldPresets} for available presets
 	 */
 	fieldMask: M;
 	/**
@@ -77,7 +77,7 @@ type NearbySearchOptions<M extends PlaceFieldMask> = {
 	headers?: HeadersInit;
 };
 
-type NearbySearchClientOptions<M extends PlaceFieldMask> = NearbySearchOptions<M> & {
+type NearbySearchClientOptions<M extends FieldMask> = NearbySearchOptions<M> & {
 	/**
 	 * Delay before the request is sent. Calls made in the meantime replace the
 	 * previous one, and every pending promise resolves with the latest result.
@@ -96,13 +96,13 @@ type NearbySearchClientOptions<M extends PlaceFieldMask> = NearbySearchOptions<M
 };
 
 /** Response type of `nearbySearch` for the given field mask. */
-type NearbySearchResponse<M extends PlaceFieldMask> = PlaceWithFields<FieldsOf<M>>[];
+type NearbySearchResponse<M extends FieldMask> = PlaceWithFields<FieldsOf<M>>[];
 
-type NearbySearchFunction = <const M extends PlaceFieldMask>(
+type NearbySearchFunction = <const M extends FieldMask>(
 	options: NearbySearchOptions<M> & { signal?: AbortSignal }
 ) => Promise<NearbySearchResponse<M>>;
 
-type NearbySearchClientFunction = <const M extends PlaceFieldMask>(
+type NearbySearchClientFunction = <const M extends FieldMask>(
 	options: NearbySearchClientOptions<M>
 ) => Promise<NearbySearchResponse<M>>;
 

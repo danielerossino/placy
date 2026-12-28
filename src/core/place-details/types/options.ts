@@ -1,10 +1,10 @@
 import type { FieldsOf, PlaceWithFields } from "../../../shared/types";
-import type { PlaceFieldMask } from "../../../types";
+import type { FieldMask } from "../../../types";
 
 /** Response type of {@link placeDetails} for the given field mask. */
-type PlaceDetails<M extends PlaceFieldMask> = PlaceWithFields<FieldsOf<M>>;
+type PlaceDetails<M extends FieldMask> = PlaceWithFields<FieldsOf<M>>;
 
-type PlaceDetailsOptions<M extends PlaceFieldMask> = {
+type PlaceDetailsOptions<M extends FieldMask> = {
 	/**
 	 * The language used for results localization.
 	 */
@@ -18,7 +18,7 @@ type PlaceDetailsOptions<M extends PlaceFieldMask> = {
 	 * You can pass a preset name from the library or an array of fields.
 	 * It's passed to the **X-Goog-FieldMask** header.
 	 *
-	 * @see {@link PlacePreset} for available presets
+	 * @see {@link FieldPresets} for available presets
 	 * @see {@link https://developers.google.com/maps/documentation/places/web-service/choose-fields|X-Goog-FieldMask Docs }
 	 */
 	fieldMask: M;

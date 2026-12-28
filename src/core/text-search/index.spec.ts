@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { PlacePreset } from "../../shared/types";
+import { FieldPresets } from "../../shared/types";
 import {
 	invalidArgumentError,
 	rawFirstPageResponse,
@@ -59,7 +59,7 @@ describe("requestTextSearch", () => {
 			await requestTextSearch("museums in Milan", { ...textSearchOptions, fieldMask: "contact" });
 
 			const fields = getRequest(fetchMock).headers["X-Goog-FieldMask"]?.split(",");
-			const expected = [...new Set(PlacePreset.contact)].map((field) => `places.${field}`);
+			const expected = [...new Set(FieldPresets.contact)].map((field) => `places.${field}`);
 			expect(fields).toEqual([...expected, "nextPageToken"]);
 		});
 

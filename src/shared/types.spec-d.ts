@@ -6,7 +6,7 @@ test("routingSummaries is not a valid primary type", () => {
 	expectTypeOf<"routingSummaries">().not.toExtend<PrimaryType>();
 });
 
-test("searchUri and darkIconBackgroundColor are not included in the general PlaceFieldMask", () => {
+test("searchUri and darkIconBackgroundColor are not included in the general FieldMask", () => {
 	expectTypeOf<"searchUri">().not.toExtend<MaskField>();
 	expectTypeOf<"darkIconBackgroundColor">().not.toExtend<MaskField>();
 });

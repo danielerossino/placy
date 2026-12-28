@@ -31,8 +31,6 @@ Ask only if blocking data is missing: center and/or radius. Do not invent a city
 
 If README and types disagree, follow exports and types. Nearby does **not** require `includedPrimaryTypes`.
 
-Never import from removed subpaths such as `placy/nearby-search` or `placy/types`.
-
 ## Install
 
 If `placy` is missing, install it with the project's package manager. API key from env. Client: public env. Server: unprefixed. Never hardcode. Never print `.env` files.
@@ -46,7 +44,7 @@ If `placy` is missing, install it with the project's package manager. API key fr
 
 ## Presets
 
-`PlacePreset` and `PrimaryTypes` from `placy`. `fieldMask` is required.
+`FieldPresets` and `PrimaryTypes` from `placy`. `fieldMask` is required.
 
 - restaurants → `includedPrimaryTypes: PrimaryTypes.FoodAndDrink.Restaurant`, `fieldMask: "restaurant"`
 - cafes → `PrimaryTypes.FoodAndDrink.Coffee` + `"contact"` or `"restaurant"`
@@ -58,13 +56,13 @@ If `placy` is missing, install it with the project's package manager. API key fr
 ## Implement
 
 ```ts
-import { isPlacyError, PlacePreset, PrimaryTypes } from "placy";
+import { isPlacyError, FieldPresets, PrimaryTypes } from "placy";
 import { nearbySearch } from "placy/client";
 
 try {
 	const places = await nearbySearch({
 		apiKey: process.env.NEXT_PUBLIC_PLACY_API_KEY!,
-		fieldMask: PlacePreset.restaurant,
+		fieldMask: FieldPresets.restaurant,
 		includedPrimaryTypes: PrimaryTypes.FoodAndDrink.Restaurant,
 		locationRestriction: {
 			circle: { center: { latitude, longitude }, radius: 800 },

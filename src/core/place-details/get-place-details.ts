@@ -5,12 +5,12 @@ import {
 } from "../../shared/errors";
 import { mergeHeaders } from "../../shared/headers";
 import { buildFieldMask } from "../../shared/types";
-import type { PlaceFieldMask } from "../../types";
+import type { FieldMask } from "../../types";
 import type { PlaceDetails, PlaceDetailsOptions } from "./types";
 
 const placesApiOrigin = "https://places.googleapis.com/v1";
 
-const placeDetails = async <const M extends PlaceFieldMask>(
+const placeDetails = async <const M extends FieldMask>(
 	placeId: string,
 	options: PlaceDetailsOptions<M>
 ): Promise<PlaceDetails<M>> => {

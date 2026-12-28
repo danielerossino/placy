@@ -1,9 +1,9 @@
 import type { PrimaryType, TableAPlaceType } from "../../../shared/place-types";
 import type {
+	FieldPresetName,
+	FieldPresets,
 	FieldsOf,
 	MaskField,
-	PlacePreset,
-	PlacePresetName,
 	PlaceResource,
 	PlaceWithFields,
 	Xor,
@@ -18,7 +18,7 @@ type TextSearchField = MaskField | TextSearchPlaceField;
  * The set of informations to retrieve about each place.
  * Either a preset name, or a list of fields.
  */
-type TextSearchFieldMask = PlacePresetName | readonly TextSearchField[];
+type TextSearchFieldMask = FieldPresetName | readonly TextSearchField[];
 
 type TextSearchPlaceResource = PlaceResource & {
 	searchUri?: string;
@@ -92,7 +92,7 @@ type TextSearchBaseOptions<M extends TextSearchFieldMask> = {
 	 *
 	 * You can pass a preset name from the library or an array of fields.
 	 *
-	 * @see {@link PlacePreset} for available presets
+	 * @see {@link FieldPresets} for available presets
 	 * @see {@link TextSearchPlaceField} for fields available only in text search
 	 */
 	fieldMask: M;

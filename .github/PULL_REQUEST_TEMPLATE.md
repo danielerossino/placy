@@ -20,11 +20,11 @@ None
 
 ## Related issues
 
-<!-- e.g. Closes #123 -->
+<!-- e.g. Closes #123, or write "None". -->
 
 ## Checklist
 
 - [ ] PR title follows [Conventional Commits](https://www.conventionalcommits.org)
-- [ ] `npm run check`, `npm run typecheck` and `npm test` pass
+- [ ] `npm run check`, `npm run typecheck` and `npm test` pass locally
 - [ ] Tests added or updated where relevant
 - [ ] Docs (README / skills) updated if the public API changed
