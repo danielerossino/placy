@@ -1,5 +1,23 @@
 # Changelog
 
+## [2.0.0](https://github.com/danielerossino/placy/compare/v1.2.0...v2.0.0) (2026-12-28)
+
+### ⚠ BREAKING CHANGES
+
+- `PlaceFieldMask` is now `FieldMask` and `PlacePreset` is now `FieldPresets`.
+- per-feature subpath exports are replaced by
+  "placy" and "placy/client".
+
+- bump the npm-minor-patch group with 6 updates ([#9](https://github.com/danielerossino/placy/issues/9)) ([09be435](https://github.com/danielerossino/placy/commit/09be4357d4d2073316566f162c957bd3d56f6f887b45f8d5e8b85575b230e795))
+
+### Features
+
+- consolidate exports into main and client entry points ([#10](https://github.com/danielerossino/placy/issues/10)) ([d343935](https://github.com/danielerossino/placy/commit/d34393527ee73530f38886452ac0e331a109d6a1ceff43705c0e7b5270207a27))
+
+### Refactors
+
+- rename field mask types to FieldMask and FieldPresets ([#11](https://github.com/danielerossino/placy/issues/11)) ([995ae75](https://github.com/danielerossino/placy/commit/995ae7533f97cc847c12441c772cfed28277b998243f9918e6f69ac12cfcf16b))
+
 ## [1.2.0](https://github.com/danielerossino/placy/compare/v1.1.0...v1.2.0) (2026-12-27)
 
 - lighter restrictions + improved ci ([#6](https://github.com/danielerossino/placy/issues/6)) ([47f5ea6](https://github.com/danielerossino/placy/commit/47f5ea646f088fc393d52c27ac5d2d9187f26e40e02d6a362e442e0df49ef59a))
