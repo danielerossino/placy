@@ -37,7 +37,7 @@ After install, trust in this order:
 
 If README and types disagree, follow exports and types.
 
-Never import from removed subpaths such as `placy/autocomplete` or `placy/types`. Never use the Maps JavaScript SDK or `AutocompleteService`.
+Never use the Maps JavaScript SDK or `AutocompleteService`.
 
 ## Install
 

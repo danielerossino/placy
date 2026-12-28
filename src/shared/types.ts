@@ -328,7 +328,7 @@ const secondaryOpeningHours = [
  * Ready-made field masks for common use cases.
  * Each preset is a readonly tuple of {@link PlaceField}.
  */
-const PlacePreset = {
+const FieldPresets = {
 	/** Coordinates information */
 	coordinates,
 	/** Adress information */
@@ -468,23 +468,23 @@ const PlacePreset = {
 	],
 } as const satisfies Record<string, readonly PlaceField[]>;
 
-type PlacePresetName = keyof typeof PlacePreset;
+type FieldPresetName = keyof typeof FieldPresets;
 
 /** Fields that can be requested in a field mask. */
 type MaskField = Exclude<PlaceField, "routingSummaries">;
 
 /** Extracts the union of requested fields from a field mask. */
-type FieldsOf<M extends PlacePresetName | readonly string[]> = M extends PlacePresetName
-	? (typeof PlacePreset)[M] extends readonly (infer F)[]
+type FieldsOf<M extends FieldPresetName | readonly string[]> = M extends FieldPresetName
+	? (typeof FieldPresets)[M] extends readonly (infer F)[]
 		? F
 		: never
 	: M extends readonly (infer F)[]
 		? F
 		: never;
 
-const buildFieldMask = (fieldMask: PlacePresetName | readonly string[], prefix = ""): string => {
+const buildFieldMask = (fieldMask: FieldPresetName | readonly string[], prefix = ""): string => {
 	const fields: readonly string[] =
-		typeof fieldMask === "string" ? PlacePreset[fieldMask] : fieldMask;
+		typeof fieldMask === "string" ? FieldPresets[fieldMask] : fieldMask;
 	return [...new Set(fields)].map((field) => `${prefix}${field}`).join(",");
 };
 
@@ -492,13 +492,13 @@ type Without<T, U> = Partial<Record<Exclude<keyof U, keyof T>, never>>;
 type Xor<T, U> = (T & Without<T, U>) | (U & Without<U, T>);
 
 export type {
+	FieldPresetName,
 	FieldsOf,
 	LocalizedText,
 	MaskField,
 	PlaceField,
-	PlacePresetName,
 	PlaceResource,
 	PlaceWithFields,
 	Xor,
 };
-export { buildFieldMask, PlacePreset };
+export { buildFieldMask, FieldPresets };

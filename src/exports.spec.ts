@@ -6,7 +6,7 @@ describe("public entries", () => {
 	it("placy exports the core API", () => {
 		expect(new Set(Object.keys(root))).toEqual(
 			new Set([
-				"PlacePreset",
+				"FieldPresets",
 				"PlacyError",
 				"PrimaryTypes",
 				"autocomplete",

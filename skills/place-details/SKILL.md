@@ -34,7 +34,7 @@ If the page already has Placy autocomplete with `useSessionToken` / `createSessi
 3. this skill
 4. `node_modules/placy/README.md`
 
-If README and types disagree, follow exports and types. Import runtime from `placy`, not from `placy/client` or removed subpaths such as `placy/place-details`.
+If README and types disagree, follow exports and types.
 
 ## Install
 
@@ -44,7 +44,7 @@ API key from env. Browser / Next.js client: `NEXT_PUBLIC_PLACY_API_KEY`. Server:
 
 ## Field mask
 
-`fieldMask` is required. It sets both payload and TypeScript shape. Prefer a preset name or `PlacePreset` from `placy`.
+`fieldMask` is required. It sets both payload and TypeScript shape. Prefer a preset name or `FieldPresets` from `placy`.
 
 - user named fields → that list, e.g. `['id','displayName','rating']`
 - address / checkout → `"address"`

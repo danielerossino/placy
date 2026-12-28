@@ -1,4 +1,4 @@
-import type { LocalizedText, MaskField, PlacePresetName } from "../shared/types";
+import type { FieldPresetName, LocalizedText, MaskField } from "../shared/types";
 
 type LatLng = { latitude: number; longitude: number };
 
@@ -80,7 +80,7 @@ type Review = {
  * The set of informations to retrieve about the place.
  * Either a preset name, or a list of fields.
  */
-type PlaceFieldMask = PlacePresetName | readonly MaskField[];
+type FieldMask = FieldPresetName | readonly MaskField[];
 
 /** Error body returned by Google on non-2xx responses. */
 type GoogleApiError = {
@@ -98,15 +98,15 @@ export {
 } from "../shared/errors";
 export * from "../shared/place-types";
 export type { PlaceField } from "../shared/types";
-export { PlacePreset } from "../shared/types";
+export { FieldPresets } from "../shared/types";
 export type {
 	AddressComponent,
 	CircleLocation,
+	FieldMask,
 	GoogleApiError,
 	LatLng,
 	OpeningHours,
 	Photo,
-	PlaceFieldMask,
 	PostalAddress,
 	RectangleLocation,
 	Review,

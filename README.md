@@ -9,7 +9,7 @@
 Placy is a TypeScript-first Google Places API Library for the Node Ecosystem. It exposes `Autocomplete`, `Place Details`, `Nearby Search` and `Text Search`, with narrowed types in input and strongly typed results.
 
 ```ts
-import { autocomplete, PlacePreset, placeDetails, PrimaryTypes } from "placy";
+import { autocomplete, FieldPresets, placeDetails, PrimaryTypes } from "placy";
 import { useSessionToken } from "placy/react";
 
 const { sessionToken } = useSessionToken({ query, placeId });
@@ -25,7 +25,7 @@ console.log(results[0]?.text); // Central Park
 const place = await placeDetails(results[0].placeId, {
 	apiKey,
 	sessionToken,
-	fieldMask: PlacePreset.coordinates, // Response is narrowed based on the preset
+	fieldMask: FieldPresets.coordinates, // Response is narrowed based on the preset
 });
 /* 
 place = {
@@ -156,16 +156,16 @@ console.log(place.displayName?.text);
 // place.location.latitude // Type error: Cannot read property of undefined
 ```
 
-Or use a `PlacePreset`. The preset types the response with that custom set of fields.
+Or use one of the `FieldPresets`. The preset types the response with that custom set of fields.
 
 ```ts
-import { PlacePreset, placeDetails } from "placy";
+import { FieldPresets, placeDetails } from "placy";
 
 const place = await placeDetails(placeId, {
 	apiKey,
 	languageCode: "en",
 	sessionToken,
-	fieldMask: PlacePreset.coordinates,
+	fieldMask: FieldPresets.coordinates,
 });
 
 console.log(place.location?.latitude);
@@ -204,14 +204,14 @@ const places = await nearbySearch({
 NearbySearch requires both `fieldMask` and `locationRestriction`.
 
 ```ts
-import { nearbySearch, PlacePreset, PrimaryTypes } from "placy";
+import { nearbySearch, FieldPresets, PrimaryTypes } from "placy";
 
 const places = await nearbySearch({
 	apiKey,
 	locationRestriction: {
 		circle: { center: { latitude: 45.4642, longitude: 9.19 }, radius: 800 },
 	},
-	fieldMask: PlacePreset.restaurant, // Fields to be returned in the response
+	fieldMask: FieldPresets.restaurant, // Fields to be returned in the response
 	includedPrimaryTypes: PrimaryTypes.FoodAndDrink.Pizza, // What to search for in the request
 });
 
@@ -241,14 +241,14 @@ const { places, nextPageToken } = await textSearch("museums in Berlin", {
 });
 ```
 
-`fieldMask` works like Place Details and Nearby Search: a typed field list, or a `PlacePreset`.
+`fieldMask` works like Place Details and Nearby Search: a typed field list, or one of the `FieldPresets`.
 
 ```ts
-import { PlacePreset, textSearch } from "placy";
+import { FieldPresets, textSearch } from "placy";
 
 const { places } = await textSearch("coffee", {
 	apiKey,
-	fieldMask: PlacePreset.contact,
+	fieldMask: FieldPresets.contact,
 	includedType: "cafe",
 	strictTypeFiltering: true,
 	openNow: true,

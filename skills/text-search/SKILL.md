@@ -31,8 +31,6 @@ Ask only if the query is missing and cannot be taken from an existing search inp
 
 If README and types disagree, follow exports and types.
 
-Never import from removed subpaths such as `placy/text-search` or `placy/types`.
-
 ## Install
 
 If `placy` is missing, install it with the project's package manager. API key from env. Client: public env. Server: unprefixed. Never hardcode. Never print `.env` files.
@@ -47,7 +45,7 @@ If `placy` is missing, install it with the project's package manager. API key fr
 
 ## Presets
 
-`PlacePreset` from `placy`. `includedType` is **one** string, not an array. Use `strictTypeFiltering: true` only when results must match that type.
+`FieldPresets` from `placy`. `includedType` is **one** string, not an array. Use `strictTypeFiltering: true` only when results must match that type.
 
 - restaurants → `includedType: "restaurant"`, `fieldMask: "restaurant"`
 - cafes → `"cafe"` + `"contact"`
