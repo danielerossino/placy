@@ -1,8 +1,8 @@
 import { describe, expectTypeOf, it } from "vitest";
+import { PrimaryTypes } from "../../shared/place-types";
 import type { PlaceResource } from "../../shared/types";
+import { nearbySearch as nearbySearchServer } from ".";
 import { nearbySearch as nearbySearchClient } from "./client";
-import { nearbySearch as nearbySearchServer } from "./server";
-import { PrimaryTypes } from "./types";
 
 const baseOptions = {
 	apiKey: "test-key",

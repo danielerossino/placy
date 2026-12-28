@@ -1,12 +1,12 @@
 import { describe, expectTypeOf, it } from "vitest";
+import { PrimaryTypes } from "../../shared/place-types";
+import { autocomplete as autocompleteServer } from ".";
 import { autocomplete as autocompleteClient } from "./client";
-import { autocomplete as autocompleteServer } from "./server";
 import type {
 	AutocompleteResponse,
 	PlacePredictionResponse,
 	QueryPredictionResponse,
 } from "./types";
-import { PrimaryTypes } from "./types";
 
 const baseOptions = { apiKey: "test-key" };
 const circle = { circle: { center: { latitude: 52.52, longitude: 13.405 }, radius: 500 } };

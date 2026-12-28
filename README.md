@@ -9,10 +9,8 @@
 Placy is a TypeScript-first Google Places API Library for the Node Ecosystem. It exposes `Autocomplete`, `Place Details`, `Nearby Search` and `Text Search`, with narrowed types in input and strongly typed results.
 
 ```ts
-import { autocomplete } from "placy/autocomplete/server";
-import { placeDetails } from "placy/place-details";
+import { autocomplete, PlacePreset, placeDetails, PrimaryTypes } from "placy";
 import { useSessionToken } from "placy/react";
-import { PlacePreset } from "placy/types";
 
 const { sessionToken } = useSessionToken({ query, placeId });
 
@@ -76,10 +74,10 @@ npm install placy
 
 ### Autocomplete
 
-Autocomplete returns place suggestions for a query. Start from the **server** entry: it sends the request immediately and works in Node.js, on the server, and in the browser when you want to skip debounce.
+Autocomplete returns place suggestions for a query. Start from the **main** entry: it sends the request immediately and works in Node.js, on the server, and in the browser when you want to skip debounce.
 
 ```ts
-import { autocomplete } from "placy/autocomplete/server";
+import { autocomplete } from "placy";
 
 const results = await autocomplete("Centr", { apiKey, sessionToken });
 
@@ -90,7 +88,7 @@ console.log(results[0]?.placeId);
 The **client** entry adds debounce. Rapid calls replace the pending request; every pending promise resolves with the latest result. Use `id` when several autocompletes run on the same page.
 
 ```ts
-import { autocomplete } from "placy/autocomplete/client";
+import { autocomplete } from "placy/client";
 
 const results = await autocomplete("Centr", {
 	apiKey,
@@ -100,7 +98,7 @@ const results = await autocomplete("Centr", {
 });
 ```
 
-Use the server entry on the client when each keystroke (or each programmatic call) should hit the API right away.
+Use the main entry on the client when each keystroke (or each programmatic call) should hit the API right away.
 
 #### `includedPrimaryTypes`
 
@@ -116,8 +114,7 @@ await autocomplete("Louvre", {
 Or use a `PrimaryTypes` preset. Each preset is a ready-made list of one to five types.
 
 ```ts
-import { autocomplete } from "placy/autocomplete/server";
-import { PrimaryTypes } from "placy/autocomplete";
+import { autocomplete, PrimaryTypes } from "placy";
 
 await autocomplete("Louvre", {
 	apiKey,
@@ -146,7 +143,7 @@ for (const item of results) {
 Pass the fields yourself. The array is type-narrowed to valid Place Details fields.
 
 ```ts
-import { placeDetails } from "placy/place-details";
+import { placeDetails } from "placy";
 
 const place = await placeDetails(placeId, {
 	apiKey,
@@ -162,8 +159,7 @@ console.log(place.displayName?.text);
 Or use a `PlacePreset`. The preset types the response with that custom set of fields.
 
 ```ts
-import { placeDetails } from "placy/place-details";
-import { PlacePreset } from "placy/types";
+import { PlacePreset, placeDetails } from "placy";
 
 const place = await placeDetails(placeId, {
 	apiKey,
@@ -182,8 +178,8 @@ You can also pass the preset name as a string: `fieldMask: 'coordinates'`.
 Nearby Search returns places given a location area.
 
 ```ts
-import { nearbySearch } from "placy/nearby-search/server";
-import { nearbySearch } from "placy/nearby-search/client";
+import { nearbySearch } from "placy";
+import { nearbySearch } from "placy/client";
 
 const places = await nearbySearch({
 	apiKey,
@@ -208,9 +204,7 @@ const places = await nearbySearch({
 NearbySearch requires both `fieldMask` and `locationRestriction`.
 
 ```ts
-import { PrimaryTypes } from "placy/nearby-search";
-import { PlacePreset } from "placy/types";
-import { nearbySearch } from "placy/nearby-search/server";
+import { nearbySearch, PlacePreset, PrimaryTypes } from "placy";
 
 const places = await nearbySearch({
 	apiKey,
@@ -231,8 +225,8 @@ console.log(places[0]?.displayName?.text);
 Text Search finds places from a free-text query. It has pagination by default from the Google API
 
 ```ts
-import { textSearch } from "placy/text-search/server";
-import { textSearch } from "placy/text-search/client";
+import { textSearch } from "placy";
+import { textSearch } from "placy/client";
 
 const { places, nextPageToken } = await textSearch("museums in Berlin", {
 	apiKey,
@@ -250,8 +244,7 @@ const { places, nextPageToken } = await textSearch("museums in Berlin", {
 `fieldMask` works like Place Details and Nearby Search: a typed field list, or a `PlacePreset`.
 
 ```ts
-import { PlacePreset } from "placy/types";
-import { textSearch } from "placy/text-search/server";
+import { PlacePreset, textSearch } from "placy";
 
 const { places } = await textSearch("coffee", {
 	apiKey,
@@ -348,7 +341,7 @@ Then invoke:
 - `/nearby-search` — places inside a circle
 - `/text-search` — places from a free-text query
 
-Each skill installs `placy` if needed, picks client or server entries, and follows the installed package types.
+Each skill installs `placy` if needed, picks the client or main entry, and follows the installed package types.
 
 ### Examples
 

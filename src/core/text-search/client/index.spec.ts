@@ -4,7 +4,8 @@ import {
 	rawLastPageResponse,
 	textSearchOptions,
 } from "../../../test/fixtures/text-search";
-import { fetchTextSearch, textSearch } from "./index";
+import { textSearch as textSearchImmediate } from "../index";
+import { textSearch } from "./index";
 
 const mockFetch = (body: unknown) => {
 	const fetchMock = vi.fn((_url: string, _init: RequestInit) =>
@@ -80,10 +81,10 @@ describe("textSearch (client)", () => {
 		});
 	});
 
-	it("fetchTextSearch skips the debounce, to load the next page immediately", async () => {
+	it("the main textSearch skips the debounce, to load the next page immediately", async () => {
 		const fetchMock = mockFetch(rawLastPageResponse);
 
-		const pending = fetchTextSearch("museums in Milan", {
+		const pending = textSearchImmediate("museums in Milan", {
 			...textSearchOptions,
 			pageToken: "second-page-token",
 		});
