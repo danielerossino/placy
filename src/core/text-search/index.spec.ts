@@ -275,10 +275,56 @@ describe("requestTextSearch", () => {
 			await expect(pending).rejects.toMatchObject({
 				name: "PlacyError",
 				kind: "network",
-				message: "Invalid response from Places API",
+				message: "Invalid JSON response",
 				status: 200,
 				cause: expect.any(SyntaxError),
 			});
+		});
+	});
+});
+
+describe("requestTextSearch (proxy mode)", () => {
+	const proxyOptions = {
+		endpoint: "/api/places/text-search",
+		fieldMask: ["id", "displayName"],
+	} as const;
+	const proxyResponse = { places: rawFirstPageResponse.places, nextPageToken: "next-page" };
+
+	it("sends the query and the options to endpoint, without Google headers", async () => {
+		const fetchMock = mockFetch(Response.json(proxyResponse));
+
+		await requestTextSearch("museums in Milan", {
+			...proxyOptions,
+			pageSize: 5,
+			headers: { Authorization: "Bearer token", "X-Goog-Api-Key": "leaked-key" },
+		});
+
+		const { url, init, headers, body } = getRequest(fetchMock);
+		expect(url).toBe("/api/places/text-search");
+		expect(init?.method).toBe("POST");
+		expect(headers).toEqual({ "Content-Type": "application/json", Authorization: "Bearer token" });
+		expect(body).toEqual({
+			query: "museums in Milan",
+			options: { fieldMask: ["id", "displayName"], pageSize: 5 },
+		});
+	});
+
+	it("returns the response of the proxy as it is", async () => {
+		mockFetch(Response.json(proxyResponse));
+
+		await expect(requestTextSearch("museums in Milan", proxyOptions)).resolves.toEqual(
+			proxyResponse
+		);
+	});
+
+	it("turns an error returned by the proxy into a PlacyError", async () => {
+		mockFetch(Response.json({ error: { message: "Too many requests" } }, { status: 429 }));
+
+		await expect(requestTextSearch("museums in Milan", proxyOptions)).rejects.toMatchObject({
+			name: "PlacyError",
+			kind: "http",
+			message: "Too many requests",
+			status: 429,
 		});
 	});
 });

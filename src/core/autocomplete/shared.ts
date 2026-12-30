@@ -1,6 +1,7 @@
 import { requestJson } from "../../shared/errors";
 import { mergeHeaders } from "../../shared/headers";
-import type { AutocompleteOptions, AutocompleteResponse } from "./types";
+import { requestProxy, toProxyOptions } from "../../shared/proxy";
+import type { AutocompleteOptions, AutocompleteProxyBody, AutocompleteResponse } from "./types";
 import type {
 	OriginalPlacePredictionsResponse,
 	OriginalQueryPredictionsResponse,
@@ -73,6 +74,14 @@ const requestAutocomplete = async (
 	input: string,
 	options: AutocompleteOptions & { signal?: AbortSignal }
 ): Promise<AutocompleteResponse[]> => {
+	if (typeof options.apiKey !== "string") {
+		return requestProxy<AutocompleteResponse[]>(options.endpoint, {
+			body: { input, options: toProxyOptions(options) } satisfies AutocompleteProxyBody,
+			headers: options.headers,
+			signal: options.signal,
+		});
+	}
+
 	const data = await requestJson<
 		OriginalPlacePredictionsResponse | OriginalQueryPredictionsResponse
 	>(`${placesApiOrigin}/places:autocomplete`, {

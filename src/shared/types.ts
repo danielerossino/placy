@@ -491,7 +491,38 @@ const buildFieldMask = (fieldMask: FieldPresetName | readonly string[], prefix =
 type Without<T, U> = Partial<Record<Exclude<keyof U, keyof T>, never>>;
 type Xor<T, U> = (T & Without<T, U>) | (U & Without<U, T>);
 
+type DistributiveOmit<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never;
+
+/**
+ * Either call the Places API directly with an `apiKey` (server side),
+ * or call your own server with an `endpoint` (proxy mode), keeping the key hidden.
+ */
+type ProxyAuth = Xor<
+	{
+		/** Google Maps Platform API key. Keep it on the server when the function runs in the browser. */
+		apiKey: string;
+	},
+	{
+		/**
+		 * URL of your own server, used instead of the Places API (proxy mode).
+		 * The request carries the options (without `apiKey` and `headers`) and the response
+		 * must be the output of the same function called on the server with an `apiKey`.
+		 *
+		 * It's the full URL of the route, except in `placeDetails`, where the place id is appended to it.
+		 * Ignored when an `apiKey` is set at runtime, so the server always calls the Places API.
+		 */
+		endpoint: string;
+	}
+>;
+
+/** Options keys that only shape the request and are never sent to a proxy server. */
+type TransportOptionKey = "apiKey" | "endpoint" | "headers" | "debounceMs" | "id";
+
+/** Options received by a proxy server: the original options without the transport keys. */
+type ProxyOptions<O> = DistributiveOmit<O, TransportOptionKey>;
+
 export type {
+	DistributiveOmit,
 	FieldPresetName,
 	FieldsOf,
 	LocalizedText,
@@ -499,6 +530,9 @@ export type {
 	PlaceField,
 	PlaceResource,
 	PlaceWithFields,
+	ProxyAuth,
+	ProxyOptions,
+	TransportOptionKey,
 	Xor,
 };
 export { buildFieldMask, FieldPresets };

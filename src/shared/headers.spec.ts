@@ -31,4 +31,42 @@ describe("mergeHeaders", () => {
 			"X-Custom-Header": "custom-value",
 		});
 	});
+
+	it("overrides a default header with a custom value, regardless of the case", () => {
+		expect(mergeHeaders(defaults, { "content-type": "text/plain" })).toEqual({
+			"X-Goog-Api-Key": "test-key",
+			"content-type": "text/plain",
+		});
+	});
+
+	it("never overrides X-Goog-Api-Key and X-Goog-FieldMask", () => {
+		const withMask = { ...defaults, "X-Goog-FieldMask": "id" };
+
+		expect(
+			mergeHeaders(withMask, {
+				"X-Goog-Api-Key": "other-key",
+				"X-Goog-FieldMask": "reviews",
+			})
+		).toEqual(withMask);
+	});
+
+	it("never overrides the protected headers with a different case", () => {
+		const withMask = { ...defaults, "X-Goog-FieldMask": "id" };
+
+		expect(
+			mergeHeaders(withMask, {
+				"x-goog-api-key": "other-key",
+				"X-GOOG-FIELDMASK": "reviews",
+			})
+		).toEqual(withMask);
+		expect(
+			mergeHeaders(withMask, new Headers({ "X-Goog-FieldMask": "reviews", "X-Custom": "value" }))
+		).toEqual({ ...withMask, "x-custom": "value" });
+	});
+
+	it("drops the protected headers even when the defaults don't set them", () => {
+		expect(
+			mergeHeaders({ "Content-Type": "application/json" }, { "X-Goog-Api-Key": "other-key" })
+		).toEqual({ "Content-Type": "application/json" });
+	});
 });

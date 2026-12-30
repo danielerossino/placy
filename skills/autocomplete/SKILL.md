@@ -50,7 +50,16 @@ If `placy` is missing, install it with the project's package manager. Add a fram
 - Client key: framework public env (`NEXT_PUBLIC_*` in Next.js). Server key: unprefixed env. Never hardcode. Never print `.env` files.
 - Several client autocompletes on one page → distinct `id` (`useId()` in React)
 
-Next.js default: client component + debounce. Hide the key only if the user wants a Route Handler with the main entry.
+Next.js default: client component + debounce. Hide the key only if the user wants it on the server.
+
+## Proxy mode (key on the server)
+
+Use it when the user wants to hide the key but keep the client UI:
+
+- client: `autocomplete` from `placy/client` with `endpoint` (e.g. `/api/places/autocomplete`) instead of `apiKey`. Never both
+- server: `POST` Route Handler reads `AutocompleteProxyBody` (`{ input, options }`) and returns `Response.json(await autocomplete(input, { ...options, apiKey: process.env.PLACY_API_KEY! }))`. `apiKey` last. Validate `input`
+- errors: respond `{ error: { message } }` with a non-2xx status; the client gets a `PlacyError` with `kind: "http"`
+- key env: unprefixed only, no `NEXT_PUBLIC_*`
 
 ## Session token
 

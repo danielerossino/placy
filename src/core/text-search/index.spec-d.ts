@@ -2,6 +2,7 @@ import { describe, expectTypeOf, it } from "vitest";
 import type { PlaceResource } from "../../shared/types";
 import { textSearch as textSearchServer } from ".";
 import { textSearch as textSearchClient } from "./client";
+import type { TextSearchProxyBody } from "./types";
 
 const baseOptions = { apiKey: "test-key" };
 const circle = { circle: { center: { latitude: 45.4642, longitude: 9.19 }, radius: 500 } };
@@ -191,5 +192,38 @@ describe("textSearch options", () => {
 
 		expectTypeOf(free).toBeFunction();
 		expectTypeOf(unspecified).toBeFunction();
+	});
+});
+
+describe("textSearch proxy mode", () => {
+	it("accepts endpoint instead of apiKey, keeping the return type", () => {
+		const request = () =>
+			textSearchClient("museums", { endpoint: "/api/text-search", fieldMask: ["id", "rating"] });
+
+		expectTypeOf<Awaited<ReturnType<typeof request>>["places"]>().toEqualTypeOf<
+			{ id: PlaceResource["id"]; rating: PlaceResource["rating"] }[]
+		>();
+	});
+
+	it("rejects apiKey and endpoint together", () => {
+		const request = () =>
+			// @ts-expect-error apiKey and endpoint are mutually exclusive
+			textSearchServer("museums", {
+				...baseOptions,
+				endpoint: "/api/text-search",
+				fieldMask: ["id"],
+			});
+
+		expectTypeOf(request).toBeFunction();
+	});
+
+	it("types the proxy body without the transport keys", () => {
+		expectTypeOf<TextSearchProxyBody["query"]>().toEqualTypeOf<string>();
+		expectTypeOf<TextSearchProxyBody["options"]>().not.toHaveProperty("apiKey");
+		expectTypeOf<TextSearchProxyBody["options"]>().not.toHaveProperty("headers");
+		expectTypeOf<TextSearchProxyBody["options"]>().not.toHaveProperty("id");
+		expectTypeOf<TextSearchProxyBody<readonly ["id"]>["options"]["fieldMask"]>().toEqualTypeOf<
+			readonly ["id"]
+		>();
 	});
 });

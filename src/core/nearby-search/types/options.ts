@@ -1,11 +1,16 @@
 import type { PrimaryTypes, TableAPlaceType } from "../../../shared/place-types";
-import type { FieldPresets, FieldsOf, PlaceWithFields } from "../../../shared/types";
+import type {
+	FieldPresets,
+	FieldsOf,
+	PlaceWithFields,
+	ProxyAuth,
+	ProxyOptions,
+} from "../../../shared/types";
 import type { CircleLocation, FieldMask } from "../../../types";
 
 type PlaceTypeFilter = readonly TableAPlaceType[];
 
-type NearbySearchOptions<M extends FieldMask> = {
-	apiKey: string;
+type NearbySearchOptions<M extends FieldMask> = ProxyAuth & {
 	/**
 	 * The set of informations to retrieve about each place. It also determines
 	 * the type of the response: only the requested fields are present in it.
@@ -72,7 +77,8 @@ type NearbySearchOptions<M extends FieldMask> = {
 	includeFutureOpeningBusinesses?: boolean;
 	/**
 	 * Custom headers merged with the headers already set by the library.
-	 * Prefer passing only additional custom fields.
+	 * Custom values override matching keys, except `X-Goog-Api-Key` and `X-Goog-FieldMask`,
+	 * which are always set by the library. With `endpoint` they're sent to your server.
 	 */
 	headers?: HeadersInit;
 };
@@ -106,10 +112,19 @@ type NearbySearchClientFunction = <const M extends FieldMask>(
 	options: NearbySearchClientOptions<M>
 ) => Promise<NearbySearchResponse<M>>;
 
+/**
+ * JSON body sent by `nearbySearch` to `endpoint` in proxy mode.
+ * On the server, pass `options` back to `nearbySearch` with your `apiKey`.
+ */
+type NearbySearchProxyBody<M extends FieldMask = FieldMask> = {
+	options: ProxyOptions<NearbySearchClientOptions<M>>;
+};
+
 export type {
 	NearbySearchClientFunction,
 	NearbySearchClientOptions,
 	NearbySearchFunction,
 	NearbySearchOptions,
+	NearbySearchProxyBody,
 	NearbySearchResponse,
 };

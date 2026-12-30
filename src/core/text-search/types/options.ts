@@ -6,6 +6,8 @@ import type {
 	MaskField,
 	PlaceResource,
 	PlaceWithFields,
+	ProxyAuth,
+	ProxyOptions,
 	Xor,
 } from "../../../shared/types";
 import type { CircleLocation, RectangleLocation } from "../../../types";
@@ -84,8 +86,7 @@ type TextSearchTypeOptions =
 			strictTypeFiltering?: never;
 	  };
 
-type TextSearchBaseOptions<M extends TextSearchFieldMask> = {
-	apiKey: string;
+type TextSearchBaseOptions<M extends TextSearchFieldMask> = ProxyAuth & {
 	/**
 	 * The set of informations to retrieve about each place. It also determines
 	 * the type of the response: only the requested fields are present in it.
@@ -152,7 +153,8 @@ type TextSearchBaseOptions<M extends TextSearchFieldMask> = {
 	};
 	/**
 	 * Custom headers merged with the headers already set by the library.
-	 * Prefer passing only additional custom fields.
+	 * Custom values override matching keys, except `X-Goog-Api-Key` and `X-Goog-FieldMask`,
+	 * which are always set by the library. With `endpoint` they're sent to your server.
 	 */
 	headers?: HeadersInit;
 };
@@ -196,6 +198,15 @@ type TextSearchClientFunction = <const M extends TextSearchFieldMask>(
 	options: TextSearchClientOptions<M>
 ) => Promise<TextSearchResponse<M>>;
 
+/**
+ * JSON body sent by `textSearch` to `endpoint` in proxy mode.
+ * On the server, pass `query` and `options` back to `textSearch` with your `apiKey`.
+ */
+type TextSearchProxyBody<M extends TextSearchFieldMask = TextSearchFieldMask> = {
+	query: string;
+	options: ProxyOptions<TextSearchClientOptions<M>>;
+};
+
 export type {
 	EvConnectorType,
 	TextSearchClientFunction,
@@ -207,5 +218,6 @@ export type {
 	TextSearchPlace,
 	TextSearchPlaceField,
 	TextSearchPriceLevel,
+	TextSearchProxyBody,
 	TextSearchResponse,
 };

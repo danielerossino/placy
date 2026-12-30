@@ -1,8 +1,8 @@
-<p align="center">
-	<img src="./assets/placy-logo.png" width="150px" align="center" alt="Placy logo">
-	<h1 align="center">Placy</h1>
-	<p align="center">Zero deps & Type-Safe Google Places API Library, made for Devs and Agents.</p>
-</p>
+![Placy logo](./assets/placy-logo.png)
+
+# Placy
+
+Zero deps & Type-Safe Google Places API Library, made for Devs and Agents.
 
 ## What is Placy?
 
@@ -59,6 +59,7 @@ place.route.primaryAddress; // ❌ TypeError: Cannot read property of undefined
   - [Place Details](#place-details)
   - [Nearby Search](#nearby-search)
   - [Text Search](#text-search)
+- [Proxy mode](#proxy-mode)
 - [Errors](#errors)
 - [SessionToken](#sessiontoken)
 - [Skills](#skills)
@@ -256,11 +257,55 @@ const { places } = await textSearch("coffee", {
 });
 ```
 
+## Proxy mode
+
+You can pass `endpoint` instead of `apiKey`, to send the request to your own server. The function becomes basically a native fetch, but typed. So that the API key stays on the server.
+
+```ts
+import { autocomplete } from "placy/client";
+
+const results = await autocomplete(query, {
+	endpoint: "/api/places/autocomplete",
+	sessionToken,
+	languageCode: "en", // Eg. user language
+	includedRegionCodes: ["de", "it"], // Eg. user selected regions
+});
+```
+
+```ts
+// app/api/places/autocomplete/route.ts (Next.js)
+import { type AutocompleteProxyBody, autocomplete, PlacyError } from "placy";
+
+const toErrorResponse = (error: unknown) => {
+	if (error instanceof PlacyError && error.kind === "http") {
+		return Response.json({ error: { message: error.message } }, { status: error.status });
+	}
+	return Response.json({ error: { message: "Places request failed" } }, { status: 502 });
+};
+
+export async function POST(request: Request) {
+	// Your own checks first: authentication, rate limiting, input validation, etc...
+	const { input, options } = (await request.json()) as AutocompleteProxyBody;
+	if (typeof input !== "string" || input.length > 100) {
+		return Response.json({ error: { message: "Invalid input" } }, { status: 400 });
+	}
+
+	try {
+		const results = await autocomplete(input, { ...options, apiKey: process.env.PLACES_API_KEY! });
+		return Response.json(results);
+	} catch (error) {
+		return toErrorResponse(error);
+	}
+}
+```
+
+Checkout more at the docs page.
+
 ## Errors
 
 Every failed request throws a `PlacyError`. Its `kind` tells what happened:
 
-- `http`: the server answered with an error status. `status` holds the HTTP code and `body` the response body (the parsed JSON, or the raw text). `message` comes from the Google error when there is one.
+- `http`: the server answered with an error status. `status` holds the HTTP code and `body` the response body (the parsed JSON, or the raw text). `message` comes from the Google error, or from your server in [proxy mode](#proxy-mode), when there is one.
 - `network`: no usable response, because the request failed or the response body was not valid JSON. The original error is in `cause`.
 - `abort`: the request was cancelled through `signal`, including `AbortSignal.timeout()`. The original abort reason is in `cause`.
 
@@ -373,12 +418,15 @@ Each skill installs `placy` if needed, picks the client or main entry, and follo
 ```bash
 /autocomplete on that page to suggest cofee shops in Ireland 
 ```
+
 ```bash
 /place-details i need only place reviews 
 ```
+
 ```bash
 /nearby-search show restaurants within 1km of the user's location on the map
 ```
+
 ```bash
 /text-search add a search page for "museums in Rome" with a load more button
 ```
