@@ -13,7 +13,7 @@ Search places inside a circle with Placy. No session token.
 - `locationRestriction.circle` has center + radius in meters
 - `fieldMask` is set
 - the correct entry (client or main) is used
-- errors use `isPlacyError`
+- errors use `instanceof PlacyError` and `error.kind`
 - typecheck passes
 
 ## Parse the request
@@ -56,7 +56,7 @@ If `placy` is missing, install it with the project's package manager. API key fr
 ## Implement
 
 ```ts
-import { isPlacyError, FieldPresets, PrimaryTypes } from "placy";
+import { FieldPresets, PlacyError, PrimaryTypes } from "placy";
 import { nearbySearch } from "placy/client";
 
 try {
@@ -70,8 +70,8 @@ try {
 		id: "map-nearby",
 	});
 } catch (error) {
-	if (isPlacyError(error)) {
-		// error.kind: network | http | invalid_response
+	if (error instanceof PlacyError && error.kind !== "abort") {
+		// error.kind: network | http, error.status for http
 	}
 }
 ```

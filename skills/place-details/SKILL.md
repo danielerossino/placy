@@ -13,7 +13,7 @@ Load one place with `placeDetails` from `placy`. There is no debounced client ve
 - a `placeId` is available
 - `apiKey`, `languageCode`, `sessionToken`, and `fieldMask` are passed
 - the UI reads only fields present in the mask
-- errors use `isPlacyError`
+- errors use `instanceof PlacyError` and `error.kind`
 - typecheck passes
 
 ## Parse the request
@@ -69,7 +69,7 @@ Do not read fields outside the mask. `languageCode` is required (`'en'` unless t
 
 ```tsx
 "use client";
-import { isPlacyError, placeDetails } from "placy";
+import { PlacyError, placeDetails } from "placy";
 import { useSessionToken } from "placy/react";
 
 const { sessionToken } = useSessionToken({ query, placeId });
@@ -83,8 +83,8 @@ try {
 	});
 	place.displayName?.text;
 } catch (error) {
-	if (isPlacyError(error)) {
-		// error.kind: network | http | invalid_response
+	if (error instanceof PlacyError) {
+		// error.kind: network | http | abort, error.status for http
 	}
 }
 ```

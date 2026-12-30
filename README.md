@@ -59,6 +59,7 @@ place.route.primaryAddress; // ❌ TypeError: Cannot read property of undefined
   - [Place Details](#place-details)
   - [Nearby Search](#nearby-search)
   - [Text Search](#text-search)
+- [Errors](#errors)
 - [SessionToken](#sessiontoken)
 - [Skills](#skills)
 
@@ -254,6 +255,30 @@ const { places } = await textSearch("coffee", {
 	openNow: true,
 });
 ```
+
+## Errors
+
+Every failed request throws a `PlacyError`. Its `kind` tells what happened:
+
+- `http`: the server answered with an error status. `status` holds the HTTP code and `body` the response body (the parsed JSON, or the raw text). `message` comes from the Google error when there is one.
+- `network`: no usable response, because the request failed or the response body was not valid JSON. The original error is in `cause`.
+- `abort`: the request was cancelled through `signal`, including `AbortSignal.timeout()`. The original abort reason is in `cause`.
+
+```ts
+import { PlacyError, textSearch } from "placy";
+
+try {
+	await textSearch("museums in Berlin", { apiKey, fieldMask: ["id", "displayName"], signal });
+} catch (error) {
+	if (!(error instanceof PlacyError)) throw error;
+	if (error.kind === "abort") return;
+	if (error.kind === "http" && error.status === 403) {
+		// invalid or restricted API key
+	}
+}
+```
+
+Aborts are not native `AbortError`s: check `error.kind === "abort"` instead of `error.name === "AbortError"`. When several copies of Placy are bundled, `error.name === "PlacyError"` works where `instanceof` does not.
 
 ## SessionToken
 

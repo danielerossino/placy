@@ -1,8 +1,4 @@
-import {
-	createHttpError,
-	createInvalidResponseError,
-	createNetworkError,
-} from "../../shared/errors";
+import { requestJson } from "../../shared/errors";
 import { mergeHeaders } from "../../shared/headers";
 import type { AutocompleteOptions, AutocompleteResponse } from "./types";
 import type {
@@ -73,11 +69,13 @@ const parseAutocompleteResponse = (
 		return [];
 	});
 
-const fetchAutocompleteInternal = (
+const requestAutocomplete = async (
 	input: string,
 	options: AutocompleteOptions & { signal?: AbortSignal }
-) =>
-	fetch(`${placesApiOrigin}/places:autocomplete`, {
+): Promise<AutocompleteResponse[]> => {
+	const data = await requestJson<
+		OriginalPlacePredictionsResponse | OriginalQueryPredictionsResponse
+	>(`${placesApiOrigin}/places:autocomplete`, {
 		method: "POST",
 		signal: options.signal,
 		headers: mergeHeaders(
@@ -106,34 +104,7 @@ const fetchAutocompleteInternal = (
 			origin: options.origin,
 		}),
 	});
-
-const requestAutocomplete = async (
-	input: string,
-	options: AutocompleteOptions & { signal?: AbortSignal }
-): Promise<AutocompleteResponse[]> => {
-	let response: Response;
-	try {
-		response = await fetchAutocompleteInternal(input, options);
-	} catch (error) {
-		throw createNetworkError("Failed to fetch place suggestions", "Autocomplete", error);
-	}
-
-	if (!response.ok) {
-		throw await createHttpError(
-			response,
-			`Places API responded with status ${response.status}`,
-			"Autocomplete"
-		);
-	}
-
-	try {
-		const data = (await response.json()) as
-			| OriginalPlacePredictionsResponse
-			| OriginalQueryPredictionsResponse;
-		return parseAutocompleteResponse(data);
-	} catch (error) {
-		throw createInvalidResponseError(response, "Autocomplete", error);
-	}
+	return parseAutocompleteResponse(data);
 };
 
 export { requestAutocomplete };

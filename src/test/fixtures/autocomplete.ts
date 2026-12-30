@@ -4,7 +4,6 @@ import type {
 	PlacePredictionResponse,
 	QueryPredictionResponse,
 } from "../../core/autocomplete/types/responses";
-import type { GoogleApiError } from "../../types";
 
 // Raw Places API payloads, returned by the mocked fetch.
 const rawPlacesResponse: OriginalPlacePredictionsResponse = {
@@ -77,7 +76,7 @@ const minimalPlacePrediction: PlacePredictionResponse = {
 	structuredFormat: { mainText: "Berlin", mainTextMatches: [], secondaryText: "" },
 };
 
-const invalidArgumentError: GoogleApiError = {
+const invalidArgumentError = {
 	code: 400,
 	message: "Invalid input",
 	status: "INVALID_ARGUMENT",

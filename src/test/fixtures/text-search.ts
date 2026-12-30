@@ -1,5 +1,4 @@
 import type { TextSearchOptions } from "../../core/text-search/types";
-import type { GoogleApiError } from "../../types";
 
 const textSearchOptions = {
 	apiKey: "test-key",
@@ -21,7 +20,7 @@ const rawLastPageResponse = {
 	places: [{ id: "castello-id", displayName: { text: "Castello Sforzesco", languageCode: "it" } }],
 };
 
-const invalidArgumentError: GoogleApiError = {
+const invalidArgumentError = {
 	code: 400,
 	message: "Invalid page token",
 	status: "INVALID_ARGUMENT",

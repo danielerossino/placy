@@ -1,5 +1,4 @@
 import type { PlaceDetailsOptions } from "../../core/place-details/types";
-import type { GoogleApiError } from "../../types";
 
 const placeDetailsOptions: PlaceDetailsOptions<readonly ["id", "displayName"]> = {
 	apiKey: "test-key",
@@ -8,7 +7,7 @@ const placeDetailsOptions: PlaceDetailsOptions<readonly ["id", "displayName"]> =
 	fieldMask: ["id", "displayName"],
 };
 
-const notFoundError: GoogleApiError = {
+const notFoundError = {
 	code: 404,
 	message: "Requested entity was not found.",
 	status: "NOT_FOUND",

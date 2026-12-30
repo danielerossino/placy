@@ -12,7 +12,7 @@ Implement Placy autocomplete on the page or endpoint the user named. Match the e
 - `placy` is installed
 - suggestions load from the correct entry (client or main)
 - API key comes from env
-- errors use `isPlacyError`
+- errors use `instanceof PlacyError` and `error.kind`
 - typecheck passes
 - Place Details is only recommended after success
 
@@ -83,7 +83,7 @@ Minimal client shape:
 ```tsx
 "use client";
 import { useId, useState } from "react";
-import { isPlacyError, PrimaryTypes } from "placy";
+import { PlacyError, PrimaryTypes } from "placy";
 import { autocomplete } from "placy/client";
 import { useSessionToken } from "placy/react";
 
@@ -100,8 +100,8 @@ try {
 		includedPrimaryTypes: PrimaryTypes.FoodAndDrink.Restaurant,
 	});
 } catch (error) {
-	if (isPlacyError(error)) {
-		// show error.kind: network | http | invalid_response
+	if (error instanceof PlacyError && error.kind !== "abort") {
+		// show error.message; error.kind: network | http, error.status for http
 	}
 }
 ```
