@@ -82,20 +82,7 @@ type Review = {
  */
 type FieldMask = FieldPresetName | readonly MaskField[];
 
-/** Error body returned by Google on non-2xx responses. */
-type GoogleApiError = {
-	code: number;
-	message: string;
-	status: string;
-	details?: unknown[];
-};
-
-export {
-	isPlacyError,
-	PlacyError,
-	type PlacyErrorKind,
-	type PlacyOperation,
-} from "../shared/errors";
+export { PlacyError } from "../shared/errors";
 export * from "../shared/place-types";
 export type { PlaceField } from "../shared/types";
 export { FieldPresets } from "../shared/types";
@@ -103,7 +90,6 @@ export type {
 	AddressComponent,
 	CircleLocation,
 	FieldMask,
-	GoogleApiError,
 	LatLng,
 	OpeningHours,
 	Photo,

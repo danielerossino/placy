@@ -60,7 +60,6 @@ describe("placeDetails", () => {
 		await expect(pending).rejects.toThrow(PlacyError);
 		await expect(pending).rejects.toMatchObject({
 			name: "PlacyError",
-			operation: "PlaceDetails",
 			kind: "network",
 			cause: new Error("Test API Error"),
 		});
@@ -75,11 +74,9 @@ describe("placeDetails", () => {
 		await expect(pending).rejects.toThrow(PlacyError);
 		await expect(pending).rejects.toMatchObject({
 			name: "PlacyError",
-			operation: "PlaceDetails",
 			kind: "http",
+			message: notFoundError.message,
 			status: 404,
-			cause: notFoundError,
-			details: notFoundError,
 			body: { error: notFoundError },
 		});
 		expect(fetchMock).toHaveBeenCalledOnce();
@@ -92,10 +89,9 @@ describe("placeDetails", () => {
 
 		await expect(pending).rejects.toMatchObject({
 			name: "PlacyError",
-			operation: "PlaceDetails",
 			kind: "http",
+			message: "Login required",
 			status: 401,
-			details: undefined,
 			body: { message: "Login required" },
 		});
 	});
@@ -110,11 +106,9 @@ describe("placeDetails", () => {
 		await expect(pending).rejects.toThrow(PlacyError);
 		await expect(pending).rejects.toMatchObject({
 			name: "PlacyError",
-			operation: "PlaceDetails",
 			kind: "http",
+			message: "Internal Server Error",
 			status: 500,
-			cause: { code: 500, message: "Internal Server Error" },
-			details: undefined,
 			body: "Internal Server Error",
 		});
 		expect(fetchMock).toHaveBeenCalledOnce();
@@ -127,8 +121,7 @@ describe("placeDetails", () => {
 
 		await expect(pending).rejects.toMatchObject({
 			name: "PlacyError",
-			operation: "PlaceDetails",
-			kind: "invalid_response",
+			kind: "network",
 			status: 200,
 			cause: expect.any(SyntaxError),
 		});

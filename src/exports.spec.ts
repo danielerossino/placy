@@ -17,7 +17,6 @@ describe("public entries", () => {
 				"formatToPostalAddress",
 				"formatToRestaurant",
 				"formatToReviews",
-				"isPlacyError",
 				"nearbySearch",
 				"placeDetails",
 				"textSearch",

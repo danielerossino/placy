@@ -1,8 +1,4 @@
-import {
-	createHttpError,
-	createInvalidResponseError,
-	createNetworkError,
-} from "../../shared/errors";
+import { requestJson } from "../../shared/errors";
 import { mergeHeaders } from "../../shared/headers";
 import { buildFieldMask } from "../../shared/types";
 import type { NearbySearchFunction, NearbySearchResponse } from "./types";
@@ -16,9 +12,9 @@ const requestNearbySearch: NearbySearchFunction = async ({
 	headers,
 	...body
 }) => {
-	let response: Response;
-	try {
-		response = await fetch(`${placesApiOrigin}/places:searchNearby`, {
+	const data = await requestJson<{ places?: NearbySearchResponse<typeof fieldMask> }>(
+		`${placesApiOrigin}/places:searchNearby`,
+		{
 			method: "POST",
 			signal,
 			headers: mergeHeaders(
@@ -30,25 +26,9 @@ const requestNearbySearch: NearbySearchFunction = async ({
 				headers
 			),
 			body: JSON.stringify(body),
-		});
-	} catch (error) {
-		throw createNetworkError("Failed to fetch nearby places", "NearbySearch", error);
-	}
-
-	if (!response.ok) {
-		throw await createHttpError(
-			response,
-			`Places API responded with status ${response.status}`,
-			"NearbySearch"
-		);
-	}
-
-	try {
-		const data = (await response.json()) as { places?: NearbySearchResponse<typeof fieldMask> };
-		return data.places ?? [];
-	} catch (error) {
-		throw createInvalidResponseError(response, "NearbySearch", error);
-	}
+		}
+	);
+	return data.places ?? [];
 };
 
 export { requestNearbySearch };

@@ -1,5 +1,4 @@
 import type { NearbySearchOptions } from "../../core/nearby-search/types";
-import type { GoogleApiError } from "../../types";
 
 const nearbySearchOptions: NearbySearchOptions<readonly ["id", "displayName"]> = {
 	apiKey: "test-key",
@@ -19,7 +18,7 @@ const rawNearbySearchResponse = {
 	],
 };
 
-const invalidArgumentError: GoogleApiError = {
+const invalidArgumentError = {
 	code: 400,
 	message: "Invalid radius",
 	status: "INVALID_ARGUMENT",

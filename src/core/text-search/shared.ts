@@ -1,8 +1,4 @@
-import {
-	createHttpError,
-	createInvalidResponseError,
-	createNetworkError,
-} from "../../shared/errors";
+import { requestJson } from "../../shared/errors";
 import { mergeHeaders } from "../../shared/headers";
 import { buildFieldMask } from "../../shared/types";
 import type { TextSearchFunction, TextSearchResponse } from "./types";
@@ -13,9 +9,9 @@ const requestTextSearch: TextSearchFunction = async (
 	query,
 	{ apiKey, fieldMask, signal, headers, ...body }
 ) => {
-	let response: Response;
-	try {
-		response = await fetch(`${placesApiOrigin}/places:searchText`, {
+	const data = await requestJson<Partial<TextSearchResponse<typeof fieldMask>>>(
+		`${placesApiOrigin}/places:searchText`,
+		{
 			method: "POST",
 			signal,
 			headers: mergeHeaders(
@@ -27,25 +23,9 @@ const requestTextSearch: TextSearchFunction = async (
 				headers
 			),
 			body: JSON.stringify({ textQuery: query, ...body }),
-		});
-	} catch (error) {
-		throw createNetworkError("Failed to search places", "TextSearch", error);
-	}
-
-	if (!response.ok) {
-		throw await createHttpError(
-			response,
-			`Places API responded with status ${response.status}`,
-			"TextSearch"
-		);
-	}
-
-	try {
-		const data = (await response.json()) as Partial<TextSearchResponse<typeof fieldMask>>;
-		return { places: data.places ?? [], nextPageToken: data.nextPageToken };
-	} catch (error) {
-		throw createInvalidResponseError(response, "TextSearch", error);
-	}
+		}
+	);
+	return { places: data.places ?? [], nextPageToken: data.nextPageToken };
 };
 
 export { requestTextSearch };

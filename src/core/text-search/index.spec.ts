@@ -210,9 +210,8 @@ describe("requestTextSearch", () => {
 			await expect(pending).rejects.toThrow(PlacyError);
 			await expect(pending).rejects.toMatchObject({
 				name: "PlacyError",
-				operation: "TextSearch",
 				kind: "network",
-				message: "Failed to search places",
+				message: "Network request failed",
 				cause: new Error("Test API Error"),
 			});
 			expect(fetchMock).toHaveBeenCalledOnce();
@@ -229,12 +228,9 @@ describe("requestTextSearch", () => {
 			await expect(pending).rejects.toThrow(PlacyError);
 			await expect(pending).rejects.toMatchObject({
 				name: "PlacyError",
-				operation: "TextSearch",
 				kind: "http",
-				message: "Places API responded with status 400",
+				message: invalidArgumentError.message,
 				status: 400,
-				cause: invalidArgumentError,
-				details: invalidArgumentError,
 				body: { error: invalidArgumentError },
 			});
 		});
@@ -246,10 +242,9 @@ describe("requestTextSearch", () => {
 
 			await expect(pending).rejects.toMatchObject({
 				name: "PlacyError",
-				operation: "TextSearch",
 				kind: "http",
+				message: "Login required",
 				status: 401,
-				details: undefined,
 				body: { message: "Login required" },
 			});
 		});
@@ -264,11 +259,9 @@ describe("requestTextSearch", () => {
 			await expect(pending).rejects.toThrow(PlacyError);
 			await expect(pending).rejects.toMatchObject({
 				name: "PlacyError",
-				operation: "TextSearch",
 				kind: "http",
+				message: "Internal Server Error",
 				status: 500,
-				cause: { code: 500, message: "Internal Server Error" },
-				details: undefined,
 				body: "Internal Server Error",
 			});
 		});
@@ -281,8 +274,7 @@ describe("requestTextSearch", () => {
 			await expect(pending).rejects.toThrow(PlacyError);
 			await expect(pending).rejects.toMatchObject({
 				name: "PlacyError",
-				operation: "TextSearch",
-				kind: "invalid_response",
+				kind: "network",
 				message: "Invalid response from Places API",
 				status: 200,
 				cause: expect.any(SyntaxError),

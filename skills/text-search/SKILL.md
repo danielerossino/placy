@@ -13,7 +13,7 @@ Find places from a free-text query with Placy. No session token.
 - a query string is used
 - `fieldMask` is set
 - the correct entry (client or main) is used
-- errors use `isPlacyError`
+- errors use `instanceof PlacyError` and `error.kind`
 - typecheck passes
 
 ## Parse the request
@@ -58,7 +58,7 @@ If `placy` is missing, install it with the project's package manager. API key fr
 ## Implement
 
 ```ts
-import { isPlacyError } from "placy";
+import { PlacyError } from "placy";
 import { textSearch } from "placy/client";
 
 try {
@@ -70,8 +70,8 @@ try {
 		id: "place-search",
 	});
 } catch (error) {
-	if (isPlacyError(error)) {
-		// error.kind: network | http | invalid_response
+	if (error instanceof PlacyError && error.kind !== "abort") {
+		// error.kind: network | http, error.status for http
 	}
 }
 ```
