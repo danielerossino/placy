@@ -61,6 +61,11 @@ describe("autocomplete return type", () => {
 	it("is the same for the client function", () => {
 		expectTypeOf(autocompleteClient).toEqualTypeOf(autocompleteServer);
 	});
+
+	it("exposes optional distanceMeters on place predictions", () => {
+		expectTypeOf<PlacePredictionResponse["distanceMeters"]>().toEqualTypeOf<number | undefined>();
+		expectTypeOf<QueryPredictionResponse>().not.toHaveProperty("distanceMeters");
+	});
 });
 
 describe("autocomplete options", () => {

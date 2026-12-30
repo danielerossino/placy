@@ -75,6 +75,9 @@ type BaseAutocompleteOptions = ProxyAuth & {
 	 * @default 'en'
 	 */
 	languageCode?: string;
+	/**
+	 * Origin point used to calculate the straight-line distance (`distanceMeters`) to each place prediction.
+	 */
 	origin?: LatLng;
 	/**
 	 * Whether to include businesses without a physical legal location

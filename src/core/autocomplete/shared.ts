@@ -1,7 +1,12 @@
 import { requestJson } from "../../shared/errors";
 import { mergeHeaders } from "../../shared/headers";
 import { requestProxy, toProxyOptions } from "../../shared/proxy";
-import type { AutocompleteOptions, AutocompleteProxyBody, AutocompleteResponse } from "./types";
+import type {
+	AutocompleteOptions,
+	AutocompleteProxyBody,
+	AutocompleteResponse,
+	PlacePredictionResponse,
+} from "./types";
 import type {
 	OriginalPlacePredictionsResponse,
 	OriginalQueryPredictionsResponse,
@@ -17,6 +22,8 @@ const placePredictionFields = [
 	"suggestions.placePrediction.structuredFormat.secondaryText.text",
 ];
 
+const distanceMetersField = "suggestions.placePrediction.distanceMeters";
+
 const queryPredictionFields = [
 	"suggestions.queryPrediction.text.text",
 	"suggestions.queryPrediction.structuredFormat.mainText.text",
@@ -24,9 +31,15 @@ const queryPredictionFields = [
 	"suggestions.queryPrediction.structuredFormat.secondaryText.text",
 ];
 
-const placePredictionsMask = placePredictionFields.join(",");
-// Query predictions come mixed with place predictions, so both field sets are needed.
-const queryPredictionsMask = [...placePredictionFields, ...queryPredictionFields].join(",");
+const buildFieldMask = (includeQueryPredictions: boolean, includeDistance: boolean) => {
+	const placeFields = includeDistance
+		? [...placePredictionFields, distanceMetersField]
+		: placePredictionFields;
+	// Query predictions come mixed with place predictions, so both field sets are needed.
+	return (includeQueryPredictions ? [...placeFields, ...queryPredictionFields] : placeFields).join(
+		","
+	);
+};
 
 const parseMatches = (matches?: { startOffset?: number; endOffset: number }[]) =>
 	(matches ?? []).map((m) => ({
@@ -35,23 +48,26 @@ const parseMatches = (matches?: { startOffset?: number; endOffset: number }[]) =
 	}));
 
 const parseAutocompleteResponse = (
-	response: OriginalPlacePredictionsResponse | OriginalQueryPredictionsResponse
+	response: OriginalPlacePredictionsResponse | OriginalQueryPredictionsResponse,
+	includeDistance: boolean
 ): AutocompleteResponse[] =>
 	(response.suggestions ?? []).flatMap((item): AutocompleteResponse[] => {
 		if (item.placePrediction) {
-			const { placeId, text, structuredFormat } = item.placePrediction;
-			return [
-				{
-					type: "place",
-					placeId,
-					text: text.text,
-					structuredFormat: {
-						mainText: structuredFormat.mainText.text,
-						mainTextMatches: parseMatches(structuredFormat.mainText.matches),
-						secondaryText: structuredFormat.secondaryText?.text ?? "",
-					},
+			const { placeId, text, structuredFormat, distanceMeters } = item.placePrediction;
+			const prediction: PlacePredictionResponse = {
+				type: "place",
+				placeId,
+				text: text.text,
+				structuredFormat: {
+					mainText: structuredFormat.mainText.text,
+					mainTextMatches: parseMatches(structuredFormat.mainText.matches),
+					secondaryText: structuredFormat.secondaryText?.text ?? "",
 				},
-			];
+			};
+			if (includeDistance && distanceMeters !== undefined) {
+				prediction.distanceMeters = distanceMeters;
+			}
+			return [prediction];
 		}
 		if (item.queryPrediction) {
 			const { text, structuredFormat } = item.queryPrediction;
@@ -91,9 +107,10 @@ const requestAutocomplete = async (
 			{
 				"Content-Type": "application/json",
 				"X-Goog-Api-Key": options.apiKey,
-				"X-Goog-FieldMask": options.includeQueryPredictions
-					? queryPredictionsMask
-					: placePredictionsMask,
+				"X-Goog-FieldMask": buildFieldMask(
+					options.includeQueryPredictions ?? false,
+					options.origin !== undefined
+				),
 			},
 			options.headers
 		),
@@ -113,7 +130,7 @@ const requestAutocomplete = async (
 			origin: options.origin,
 		}),
 	});
-	return parseAutocompleteResponse(data);
+	return parseAutocompleteResponse(data, options.origin !== undefined);
 };
 
 export { requestAutocomplete };
