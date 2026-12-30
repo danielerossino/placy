@@ -183,6 +183,19 @@ type AutocompleteOptions =
 type AutocompleteFunction = {
 	(
 		search: string,
+		options: PlacePredictionsAutocompleteOptions & { signal?: AbortSignal }
+	): Promise<PlacePredictionResponse[]>;
+	/** `includeQueryPredictions: true`, or known only at runtime (e.g. a `boolean` variable). */
+	(
+		search: string,
+		options: AutocompleteOptions & { signal?: AbortSignal }
+	): Promise<AutocompleteResponse[]>;
+};
+
+/** Signature of `autocomplete` from `placy/client`: same as {@link AutocompleteFunction}, without `signal`. */
+type AutocompleteClientFunction = {
+	(
+		search: string,
 		options: PlacePredictionsAutocompleteOptions
 	): Promise<PlacePredictionResponse[]>;
 	/** `includeQueryPredictions: true`, or known only at runtime (e.g. a `boolean` variable). */
@@ -199,6 +212,7 @@ type AutocompleteProxyBody = {
 };
 
 export type {
+	AutocompleteClientFunction,
 	AutocompleteFunction,
 	AutocompleteOptions,
 	AutocompleteProxyBody,

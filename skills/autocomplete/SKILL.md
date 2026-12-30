@@ -109,7 +109,7 @@ try {
 		includedPrimaryTypes: PrimaryTypes.FoodAndDrink.Restaurant,
 	});
 } catch (error) {
-	if (error instanceof PlacyError && error.kind !== "abort") {
+	if (error instanceof PlacyError) {
 		// show error.message; error.kind: network | http, error.status for http
 	}
 }

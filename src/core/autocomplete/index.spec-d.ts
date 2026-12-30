@@ -59,7 +59,12 @@ describe("autocomplete return type", () => {
 	});
 
 	it("is the same for the client function", () => {
-		expectTypeOf(autocompleteClient).toEqualTypeOf(autocompleteServer);
+		const places = () => autocompleteClient("Berlin", baseOptions);
+		const mixed = () =>
+			autocompleteClient("Berlin", { ...baseOptions, includeQueryPredictions: true });
+
+		expectTypeOf<Awaited<ReturnType<typeof places>>>().toEqualTypeOf<PlacePredictionResponse[]>();
+		expectTypeOf<Awaited<ReturnType<typeof mixed>>>().toEqualTypeOf<AutocompleteResponse[]>();
 	});
 
 	it("exposes optional distanceMeters on place predictions", () => {
@@ -266,6 +271,24 @@ describe("autocomplete options", () => {
 		expectTypeOf<AutocompleteProxyBody["options"]>().not.toHaveProperty("headers");
 		expectTypeOf<AutocompleteProxyBody["options"]>().not.toHaveProperty("debounceMs");
 		expectTypeOf<AutocompleteProxyBody["options"]>().toHaveProperty("sessionToken");
+	});
+
+	it("accepts signal in the main function", () => {
+		const { signal } = new AbortController();
+		const places = () => autocompleteServer("Berlin", { ...baseOptions, signal });
+		const mixed = () =>
+			autocompleteServer("Berlin", { ...baseOptions, includeQueryPredictions: true, signal });
+
+		expectTypeOf<Awaited<ReturnType<typeof places>>>().toEqualTypeOf<PlacePredictionResponse[]>();
+		expectTypeOf<Awaited<ReturnType<typeof mixed>>>().toEqualTypeOf<AutocompleteResponse[]>();
+	});
+
+	it("rejects signal in the client function, which aborts through the debounce", () => {
+		const { signal } = new AbortController();
+		// @ts-expect-error the client function does not accept signal
+		const request = () => autocompleteClient("Berlin", { ...baseOptions, signal });
+
+		expectTypeOf(request).toBeFunction();
 	});
 
 	it("rejects invalid includedPrimaryTypes", () => {

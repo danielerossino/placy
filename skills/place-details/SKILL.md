@@ -84,7 +84,7 @@ try {
 	place.displayName?.text;
 } catch (error) {
 	if (error instanceof PlacyError) {
-		// error.kind: network | http | abort, error.status for http
+		// error.kind: network | http, error.status for http
 	}
 }
 ```

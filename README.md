@@ -303,7 +303,7 @@ export async function POST(request: Request) {
 }
 ```
 
-Checkout more at the docs page.
+Checkout how proxy mode works at the [docs page](https://placykit.vercel.app/docs/examples/client-to-server).
 
 ## Errors
 

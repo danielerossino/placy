@@ -71,7 +71,7 @@ try {
 		id: "place-search",
 	});
 } catch (error) {
-	if (error instanceof PlacyError && error.kind !== "abort") {
+	if (error instanceof PlacyError) {
 		// error.kind: network | http, error.status for http
 	}
 }
