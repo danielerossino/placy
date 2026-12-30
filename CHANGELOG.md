@@ -1,5 +1,25 @@
 # Changelog
 
+## [3.0.0](https://github.com/danielerossino/placy/compare/v2.0.0...v3.0.0) (2026-12-30)
+
+### ⚠ BREAKING CHANGES
+
+- simplify PlacyError into a single error with kind network, http or abort ([#12](https://github.com/danielerossino/placy/issues/12))
+
+### Features
+
+- accept signal in autocomplete from the main entry ([#16](https://github.com/danielerossino/placy/issues/16)) ([952237a](https://github.com/danielerossino/placy/commit/952237aec52511011b3a7f85db45572a5d7ea2df5b9e229677529695b38221bf))
+- add proxy mode so core functions can call a user endpoint ([#13](https://github.com/danielerossino/placy/issues/13)) ([21d41c6](https://github.com/danielerossino/placy/commit/21d41c6b78717f2a8db5e65713728ec9535bf314c4ce982ec85170b39391c009))
+- return distanceMeters when autocomplete origin is set ([#15](https://github.com/danielerossino/placy/issues/15)) ([2f50480](https://github.com/danielerossino/placy/commit/2f504806d87af5fba21c08ca0dbf3d91ea0e57c35668d8c55727953a4d3434d1))
+
+### Documentation
+
+- center README logo and add branded header ([#14](https://github.com/danielerossino/placy/issues/14)) ([eee038d](https://github.com/danielerossino/placy/commit/eee038d3144faf8451bc75a13c9599f7b9e3877053ce23e8059ac13c311bb2a6))
+
+### Refactors
+
+- simplify PlacyError into a single error with kind network, http or abort ([#12](https://github.com/danielerossino/placy/issues/12)) ([1c0f958](https://github.com/danielerossino/placy/commit/1c0f958260e95ca6c4c6759e5908285b5677ce03e2a236920ce60c61b7e038fa))
+
 ## [2.0.0](https://github.com/danielerossino/placy/compare/v1.2.0...v2.0.0) (2026-12-28)
 
 ### ⚠ BREAKING CHANGES
