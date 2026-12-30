@@ -1,4 +1,8 @@
-![Placy logo](./assets/placy-logo.png)
+<p align="center">
+	<img src="./assets/placy-logo.png" width="150px" align="center" alt="Placy logo">
+	<h1 align="center">Placy</h1>
+	<p align="center">Zero deps & Type-Safe Google Places API Library, made for Devs and Agents.</p>
+</p>
 
 # Placy
 
