@@ -1,4 +1,5 @@
 interface PlacePredictionResponse {
+	distanceMeters?: number;
 	placeId: string;
 	structuredFormat: {
 		mainText: string;
@@ -24,6 +25,7 @@ type AutocompleteResponse = PlacePredictionResponse | QueryPredictionResponse;
 
 interface OriginalPlacePrediction {
 	placePrediction: {
+		distanceMeters?: number;
 		placeId: string;
 		text: {
 			text: string;

@@ -21,6 +21,22 @@ const rawPlacesResponse: OriginalPlacePredictionsResponse = {
 	],
 };
 
+const rawPlacesResponseWithDistance: OriginalPlacePredictionsResponse = {
+	suggestions: [
+		{
+			placePrediction: {
+				placeId: "berlin-id",
+				text: { text: "Berlin, Germany" },
+				structuredFormat: {
+					mainText: { text: "Berlin", matches: [{ endOffset: 4 }] },
+					secondaryText: { text: "Germany" },
+				},
+				distanceMeters: 3012,
+			},
+		},
+	],
+};
+
 const rawQueryPredictionsResponse: OriginalQueryPredictionsResponse = {
 	suggestions: [
 		{
@@ -45,6 +61,11 @@ const placePrediction: PlacePredictionResponse = {
 		mainTextMatches: [{ startOffset: 0, endOffset: 4 }],
 		secondaryText: "Germany",
 	},
+};
+
+const placePredictionWithDistance: PlacePredictionResponse = {
+	...placePrediction,
+	distanceMeters: 3012,
 };
 
 const queryPrediction: QueryPredictionResponse = {
@@ -86,8 +107,10 @@ export {
 	invalidArgumentError,
 	minimalPlacePrediction,
 	placePrediction,
+	placePredictionWithDistance,
 	queryPrediction,
 	rawMinimalPlacesResponse,
 	rawPlacesResponse,
+	rawPlacesResponseWithDistance,
 	rawQueryPredictionsResponse,
 };

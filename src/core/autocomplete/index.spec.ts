@@ -3,9 +3,11 @@ import {
 	invalidArgumentError,
 	minimalPlacePrediction,
 	placePrediction,
+	placePredictionWithDistance,
 	queryPrediction,
 	rawMinimalPlacesResponse,
 	rawPlacesResponse,
+	rawPlacesResponseWithDistance,
 	rawQueryPredictionsResponse,
 } from "../../test/fixtures/autocomplete";
 import { PlacyError } from "../../types";
@@ -52,6 +54,19 @@ describe("requestAutocomplete", () => {
 			const fields = getRequest(fetchMock).headers["X-Goog-FieldMask"]?.split(",");
 			expect(fields?.length).toBeGreaterThan(0);
 			expect(fields?.every((field) => field.startsWith("suggestions.placePrediction."))).toBe(true);
+			expect(fields).not.toContain("suggestions.placePrediction.distanceMeters");
+		});
+
+		it("requests distanceMeters when origin is set", async () => {
+			const fetchMock = mockFetch(Response.json(rawPlacesResponseWithDistance));
+
+			await requestAutocomplete("Berlin", {
+				...options,
+				origin: { latitude: 52.52, longitude: 13.405 },
+			});
+
+			const fields = getRequest(fetchMock).headers["X-Goog-FieldMask"]?.split(",");
+			expect(fields).toContain("suggestions.placePrediction.distanceMeters");
 		});
 
 		it("requests both place and query prediction fields when includeQueryPredictions is true", async () => {
@@ -183,6 +198,34 @@ describe("requestAutocomplete", () => {
 			mockFetch(Response.json({}));
 
 			await expect(requestAutocomplete("Berlin", options)).resolves.toEqual([]);
+		});
+
+		it("parses distanceMeters when origin is set", async () => {
+			mockFetch(Response.json(rawPlacesResponseWithDistance));
+
+			await expect(
+				requestAutocomplete("Berlin", {
+					...options,
+					origin: { latitude: 52.52, longitude: 13.405 },
+				})
+			).resolves.toEqual([placePredictionWithDistance]);
+		});
+
+		it("omits distanceMeters when origin is set but the API does not return it", async () => {
+			mockFetch(Response.json(rawPlacesResponse));
+
+			await expect(
+				requestAutocomplete("Berlin", {
+					...options,
+					origin: { latitude: 52.52, longitude: 13.405 },
+				})
+			).resolves.toEqual([placePrediction]);
+		});
+
+		it("ignores distanceMeters when origin is not set", async () => {
+			mockFetch(Response.json(rawPlacesResponseWithDistance));
+
+			await expect(requestAutocomplete("Berlin", options)).resolves.toEqual([placePrediction]);
 		});
 	});
 
