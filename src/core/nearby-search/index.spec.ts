@@ -189,10 +189,49 @@ describe("requestNearbySearch", () => {
 			await expect(pending).rejects.toMatchObject({
 				name: "PlacyError",
 				kind: "network",
-				message: "Invalid response from Places API",
+				message: "Invalid JSON response",
 				status: 200,
 				cause: expect.any(SyntaxError),
 			});
+		});
+	});
+});
+
+describe("requestNearbySearch (proxy mode)", () => {
+	const { apiKey: _, ...requestOptions } = nearbySearchOptions;
+	const proxyOptions = { ...requestOptions, endpoint: "/api/places/nearby-search" };
+
+	it("sends the options to endpoint, without Google headers", async () => {
+		const fetchMock = mockFetch(Response.json(rawNearbySearchResponse.places));
+
+		await requestNearbySearch({
+			...proxyOptions,
+			headers: { Authorization: "Bearer token", "X-Goog-FieldMask": "*" },
+		});
+
+		const { url, init, headers, body } = getRequest(fetchMock);
+		expect(url).toBe("/api/places/nearby-search");
+		expect(init?.method).toBe("POST");
+		expect(headers).toEqual({ "Content-Type": "application/json", Authorization: "Bearer token" });
+		expect(body).toEqual({ options: requestOptions });
+	});
+
+	it("returns the response of the proxy without parsing it again", async () => {
+		mockFetch(Response.json(rawNearbySearchResponse.places));
+
+		await expect(requestNearbySearch(proxyOptions)).resolves.toEqual(
+			rawNearbySearchResponse.places
+		);
+	});
+
+	it("turns an error returned by the proxy into a PlacyError", async () => {
+		mockFetch(Response.json({ error: { message: "Unauthorized" } }, { status: 401 }));
+
+		await expect(requestNearbySearch(proxyOptions)).rejects.toMatchObject({
+			name: "PlacyError",
+			kind: "http",
+			message: "Unauthorized",
+			status: 401,
 		});
 	});
 });

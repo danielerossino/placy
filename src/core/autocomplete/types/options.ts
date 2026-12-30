@@ -1,5 +1,5 @@
 import type { IncludedPrimaryTypes, PrimaryType, PrimaryTypes } from "../../../shared/place-types";
-import type { Xor } from "../../../shared/types";
+import type { ProxyAuth, ProxyOptions, Xor } from "../../../shared/types";
 import type { CircleLocation, LatLng, RectangleLocation } from "../../../types";
 import type { AutocompleteResponse, PlacePredictionResponse } from "./responses";
 
@@ -45,8 +45,7 @@ type IncludedRegionCodes = readonly [
 	string?,
 ];
 
-type BaseAutocompleteOptions = {
-	apiKey: string;
+type BaseAutocompleteOptions = ProxyAuth & {
 	/**
 	 * Delay before the request is sent. Calls made in the meantime replace the
 	 * previous one, and every pending promise resolves with the latest result.
@@ -117,7 +116,8 @@ type BaseAutocompleteOptions = {
 	includeFutureOpeningBusinesses?: boolean;
 	/**
 	 * Custom headers merged with the headers already set by the library.
-	 * Prefer passing only additional custom fields.
+	 * Custom values override matching keys, except `X-Goog-Api-Key` and `X-Goog-FieldMask`,
+	 * which are always set by the library. With `endpoint` they're sent to your server.
 	 */
 	headers?: HeadersInit;
 };
@@ -186,9 +186,19 @@ type AutocompleteFunction = {
 	(search: string, options: AutocompleteOptions): Promise<AutocompleteResponse[]>;
 };
 
+/**
+ * JSON body sent by `autocomplete` to `endpoint` in proxy mode.
+ * On the server, pass `input` and `options` back to `autocomplete` with your `apiKey`.
+ */
+type AutocompleteProxyBody = {
+	input: string;
+	options: ProxyOptions<AutocompleteOptions>;
+};
+
 export type {
 	AutocompleteFunction,
 	AutocompleteOptions,
+	AutocompleteProxyBody,
 	PlacePredictionsAutocompleteOptions,
 	QueryPredictionsAutocompleteOptions,
 };

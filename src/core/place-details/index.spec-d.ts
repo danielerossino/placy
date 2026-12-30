@@ -69,3 +69,31 @@ describe("placeDetails return type", () => {
 		expectTypeOf(request).toBeFunction();
 	});
 });
+
+describe("placeDetails proxy mode", () => {
+	const { apiKey: _, ...requestOptions } = baseOptions;
+
+	it("accepts endpoint instead of apiKey, keeping the return type", () => {
+		const request = () =>
+			placeDetails("berlin-id", { ...requestOptions, endpoint: "/api/details", fieldMask: ["id"] });
+
+		expectTypeOf<Awaited<ReturnType<typeof request>>>().toEqualTypeOf<{
+			id: PlaceResource["id"];
+		}>();
+	});
+
+	it("rejects apiKey and endpoint together", () => {
+		const request = () =>
+			// @ts-expect-error apiKey and endpoint are mutually exclusive
+			placeDetails("berlin-id", { ...baseOptions, endpoint: "/api/details", fieldMask: ["id"] });
+
+		expectTypeOf(request).toBeFunction();
+	});
+
+	it("requires either apiKey or endpoint", () => {
+		// @ts-expect-error apiKey or endpoint is required
+		const request = () => placeDetails("berlin-id", { ...requestOptions, fieldMask: ["id"] });
+
+		expectTypeOf(request).toBeFunction();
+	});
+});

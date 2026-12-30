@@ -3,6 +3,7 @@ import { PrimaryTypes } from "../../shared/place-types";
 import type { PlaceResource } from "../../shared/types";
 import { nearbySearch as nearbySearchServer } from ".";
 import { nearbySearch as nearbySearchClient } from "./client";
+import type { NearbySearchProxyBody } from "./types";
 
 const baseOptions = {
 	apiKey: "test-key",
@@ -131,5 +132,32 @@ describe("nearbySearch options", () => {
 
 		expectTypeOf(distance).toBeFunction();
 		expectTypeOf(relevance).toBeFunction();
+	});
+});
+
+describe("nearbySearch proxy mode", () => {
+	const { apiKey: _, ...requestOptions } = baseOptions;
+
+	it("accepts endpoint instead of apiKey, keeping the return type", () => {
+		const request = () =>
+			nearbySearchClient({ ...requestOptions, endpoint: "/api/nearby-search", fieldMask: ["id"] });
+
+		expectTypeOf<Awaited<ReturnType<typeof request>>>().toEqualTypeOf<
+			{ id: PlaceResource["id"] }[]
+		>();
+	});
+
+	it("rejects apiKey and endpoint together", () => {
+		const request = () =>
+			// @ts-expect-error apiKey and endpoint are mutually exclusive
+			nearbySearchServer({ ...baseOptions, endpoint: "/api/nearby-search", fieldMask: ["id"] });
+
+		expectTypeOf(request).toBeFunction();
+	});
+
+	it("types the proxy body without the transport keys", () => {
+		expectTypeOf<NearbySearchProxyBody["options"]>().not.toHaveProperty("apiKey");
+		expectTypeOf<NearbySearchProxyBody["options"]>().not.toHaveProperty("headers");
+		expectTypeOf<NearbySearchProxyBody["options"]>().toHaveProperty("locationRestriction");
 	});
 });

@@ -107,7 +107,7 @@ describe("requestJson", () => {
 
 			await expect(requestJson(url, {})).rejects.toMatchObject({
 				kind: "network",
-				message: "Invalid response from Places API",
+				message: "Invalid JSON response",
 				status: 200,
 				cause: expect.any(SyntaxError),
 			});

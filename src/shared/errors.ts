@@ -89,7 +89,7 @@ const requestJson = async <T>(url: string, init: RequestInit): Promise<T> => {
 		if (signal?.aborted) {
 			throw createAbortError(error);
 		}
-		throw new PlacyError("Invalid response from Places API", {
+		throw new PlacyError("Invalid JSON response", {
 			kind: "network",
 			status: response.status,
 			cause: error,

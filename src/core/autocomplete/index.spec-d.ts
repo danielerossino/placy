@@ -3,6 +3,7 @@ import { PrimaryTypes } from "../../shared/place-types";
 import { autocomplete as autocompleteServer } from ".";
 import { autocomplete as autocompleteClient } from "./client";
 import type {
+	AutocompleteProxyBody,
 	AutocompleteResponse,
 	PlacePredictionResponse,
 	QueryPredictionResponse,
@@ -224,6 +225,42 @@ describe("autocomplete options", () => {
 			});
 
 		expectTypeOf(request).toBeFunction();
+	});
+
+	it("accepts endpoint instead of apiKey, keeping the return type", () => {
+		const places = () => autocompleteServer("Berlin", { endpoint: "/api/autocomplete" });
+		const mixed = () =>
+			autocompleteClient("Berlin", {
+				endpoint: "/api/autocomplete",
+				includeQueryPredictions: true,
+			});
+
+		expectTypeOf<Awaited<ReturnType<typeof places>>>().toEqualTypeOf<PlacePredictionResponse[]>();
+		expectTypeOf<Awaited<ReturnType<typeof mixed>>>().toEqualTypeOf<AutocompleteResponse[]>();
+	});
+
+	it("rejects apiKey and endpoint together", () => {
+		const request = () =>
+			// @ts-expect-error apiKey and endpoint are mutually exclusive
+			autocompleteServer("Berlin", { apiKey: "test-key", endpoint: "/api/autocomplete" });
+
+		expectTypeOf(request).toBeFunction();
+	});
+
+	it("requires either apiKey or endpoint", () => {
+		// @ts-expect-error apiKey or endpoint is required
+		const request = () => autocompleteServer("Berlin", {});
+
+		expectTypeOf(request).toBeFunction();
+	});
+
+	it("types the proxy body without the transport keys", () => {
+		expectTypeOf<AutocompleteProxyBody["input"]>().toEqualTypeOf<string>();
+		expectTypeOf<AutocompleteProxyBody["options"]>().not.toHaveProperty("apiKey");
+		expectTypeOf<AutocompleteProxyBody["options"]>().not.toHaveProperty("endpoint");
+		expectTypeOf<AutocompleteProxyBody["options"]>().not.toHaveProperty("headers");
+		expectTypeOf<AutocompleteProxyBody["options"]>().not.toHaveProperty("debounceMs");
+		expectTypeOf<AutocompleteProxyBody["options"]>().toHaveProperty("sessionToken");
 	});
 
 	it("rejects invalid includedPrimaryTypes", () => {

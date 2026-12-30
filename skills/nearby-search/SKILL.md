@@ -41,6 +41,7 @@ If `placy` is missing, install it with the project's package manager. API key fr
 - Route Handler, Server Action, RSC, initial server load → `nearbySearch` from `placy`
 - Several client searches on one page → distinct `id`
 - Client option is `debounceMs`, not `debounce`
+- Key hidden but client UI → proxy mode: client passes `endpoint` instead of `apiKey`; a `POST` Route Handler reads `NearbySearchProxyBody` (`{ options }`) and returns `nearbySearch({ ...options, fieldMask, apiKey })` as JSON. Fix `fieldMask` on the server (it decides billing), `apiKey` last, unprefixed env. Errors: `{ error: { message } }` with a non-2xx status.
 
 ## Presets
 

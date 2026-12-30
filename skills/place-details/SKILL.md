@@ -91,4 +91,6 @@ try {
 
 On the server, call `placeDetails` from a Route Handler, Server Action, or RSC with `process.env.PLACY_API_KEY`. Match existing files. Typecheck and fix errors.
 
+Key hidden but client UI → proxy mode: on the client pass `endpoint` (e.g. `/api/places/details`) instead of `apiKey`; Placy sends `GET {endpoint}/{placeId}?languageCode=…&sessionToken=…&fieldMask=…`. Add a `GET` Route Handler at `/api/places/details/[placeId]` that reads `languageCode` and `sessionToken` from the query, calls `placeDetails` with a `fieldMask` fixed on the server (it decides billing) and `apiKey: process.env.PLACY_API_KEY!`, and returns the place as JSON. Errors: `{ error: { message } }` with a non-2xx status. In proxy mode only `PLACY_API_KEY` is needed.
+
 Report files changed and env vars to fill: `NEXT_PUBLIC_PLACY_API_KEY` on the client, `PLACY_API_KEY` on the server.

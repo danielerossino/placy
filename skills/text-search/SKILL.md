@@ -42,6 +42,7 @@ If `placy` is missing, install it with the project's package manager. API key fr
 - Several client searches on one page → distinct `id`
 - Client option is `debounceMs`, not `debounce`
 - Next page on the client: `textSearch` from `placy` (no debounce), or `debounceMs: 0`. Pass `pageToken: nextPageToken`. Keep the other options unchanged.
+- Key hidden but client UI → proxy mode: client passes `endpoint` instead of `apiKey`; a `POST` Route Handler reads `TextSearchProxyBody` (`{ query, options }`) and returns `textSearch(query, { ...options, fieldMask, apiKey })` as JSON. Fix `fieldMask` on the server (it decides billing), `apiKey` last, unprefixed env. Errors: `{ error: { message } }` with a non-2xx status.
 
 ## Presets
 

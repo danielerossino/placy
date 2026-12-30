@@ -125,6 +125,20 @@ describe("requestAutocomplete", () => {
 			expect(headers["X-Goog-FieldMask"]).toBeDefined();
 			expect(headers["X-Custom-Header"]).toBe("custom-value");
 		});
+
+		it("does not let custom headers override the API key and the field mask", async () => {
+			const fetchMock = mockFetch(Response.json(rawPlacesResponse));
+
+			await requestAutocomplete("Berlin", {
+				...options,
+				headers: { "x-goog-api-key": "other-key", "X-Goog-FieldMask": "*" },
+			});
+
+			const { headers } = getRequest(fetchMock);
+			expect(headers["X-Goog-Api-Key"]).toBe("test-key");
+			expect(headers["X-Goog-FieldMask"]?.startsWith("suggestions.placePrediction.")).toBe(true);
+			expect(headers).not.toHaveProperty("x-goog-api-key");
+		});
 	});
 
 	describe("response", () => {
@@ -244,10 +258,93 @@ describe("requestAutocomplete", () => {
 			await expect(pending).rejects.toMatchObject({
 				name: "PlacyError",
 				kind: "network",
-				message: "Invalid response from Places API",
+				message: "Invalid JSON response",
 				status: 200,
 				cause: expect.any(SyntaxError),
 			});
+		});
+	});
+});
+
+describe("requestAutocomplete (proxy mode)", () => {
+	const proxyOptions = { endpoint: "/api/places/autocomplete" };
+
+	it("sends a POST request to endpoint instead of the Places API", async () => {
+		const fetchMock = mockFetch(Response.json([placePrediction]));
+
+		await requestAutocomplete("Berlin", proxyOptions);
+
+		const { url, init, headers } = getRequest(fetchMock);
+		expect(fetchMock).toHaveBeenCalledOnce();
+		expect(url).toBe("/api/places/autocomplete");
+		expect(init?.method).toBe("POST");
+		expect(headers).toEqual({ "Content-Type": "application/json" });
+	});
+
+	it("sends the input and the options, without transport keys and defaults", async () => {
+		const fetchMock = mockFetch(Response.json([placePrediction]));
+		const { signal } = new AbortController();
+
+		await requestAutocomplete("Berlin", {
+			...proxyOptions,
+			sessionToken: "test-session-token",
+			includeQueryPredictions: true,
+			signal,
+			headers: { Authorization: "Bearer token" },
+		});
+
+		const { init, headers, body } = getRequest(fetchMock);
+		expect(body).toEqual({
+			input: "Berlin",
+			options: { sessionToken: "test-session-token", includeQueryPredictions: true },
+		});
+		expect(headers.Authorization).toBe("Bearer token");
+		expect(init?.signal).toBe(signal);
+	});
+
+	it("never sends the Google headers to the proxy", async () => {
+		const fetchMock = mockFetch(Response.json([placePrediction]));
+
+		await requestAutocomplete("Berlin", {
+			...proxyOptions,
+			headers: { "X-Goog-Api-Key": "leaked-key", "X-Goog-FieldMask": "*" },
+		});
+
+		expect(getRequest(fetchMock).headers).toEqual({ "Content-Type": "application/json" });
+	});
+
+	it("calls the Places API when apiKey is set, ignoring a endpoint injected in the options", async () => {
+		const fetchMock = mockFetch(Response.json(rawPlacesResponse));
+		const injected = {
+			...options,
+			endpoint: "https://attacker.example",
+		} as unknown as typeof options;
+
+		await requestAutocomplete("Berlin", injected);
+
+		const { url, headers } = getRequest(fetchMock);
+		expect(url).toBe("https://places.googleapis.com/v1/places:autocomplete");
+		expect(headers["X-Goog-Api-Key"]).toBe("test-key");
+	});
+
+	it("returns the response of the proxy without parsing it again", async () => {
+		mockFetch(Response.json([placePrediction, queryPrediction]));
+
+		await expect(requestAutocomplete("Berlin", proxyOptions)).resolves.toEqual([
+			placePrediction,
+			queryPrediction,
+		]);
+	});
+
+	it("turns an error returned by the proxy into a PlacyError", async () => {
+		mockFetch(Response.json({ error: { message: "Forbidden", code: "LIMIT" } }, { status: 403 }));
+
+		await expect(requestAutocomplete("Berlin", proxyOptions)).rejects.toMatchObject({
+			name: "PlacyError",
+			kind: "http",
+			message: "Forbidden",
+			status: 403,
+			body: { error: { message: "Forbidden", code: "LIMIT" } },
 		});
 	});
 });
