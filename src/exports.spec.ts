@@ -19,6 +19,8 @@ describe("public entries", () => {
 				"formatToReviews",
 				"nearbySearch",
 				"placeDetails",
+				"placePhoto",
+				"placePhotos",
 				"textSearch",
 			])
 		);

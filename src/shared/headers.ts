@@ -14,7 +14,7 @@ const toHeaderRecord = (headers: HeadersInit): Record<string, string> => {
 const protectedHeaders = new Set(["x-goog-api-key", "x-goog-fieldmask"]);
 
 /**
- * Merges custom headers onto the headers already set by the library.
+ * Merges custom headers into the headers already set by the library.
  * Custom values override matching keys, compared case-insensitively,
  * except the protected ones (`X-Goog-Api-Key`, `X-Goog-FieldMask`), which are dropped.
  */
