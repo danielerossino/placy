@@ -1,5 +1,11 @@
 # Changelog
 
+## [3.1.0](https://github.com/danielerossino/placy/compare/v3.0.0...v3.1.0) (2026-12-31)
+
+### Features
+
+- add Place Photos API ([#17](https://github.com/danielerossino/placy/issues/17)) ([60a1298](https://github.com/danielerossino/placy/commit/60a129848b755905ec0b3a4b31625ddf39bbb1157fffa78cba447d448fb49241))
+
 ## [3.0.0](https://github.com/danielerossino/placy/compare/v2.0.0...v3.0.0) (2026-12-30)
 
 ### ⚠ BREAKING CHANGES
