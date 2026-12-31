@@ -6,6 +6,23 @@
 		the browser.
 	</p>
 </p>
+<p align="center">
+	<a href="https://github.com/danielerossino/placy/actions/workflows/ci.yaml"
+		><img
+			src="https://github.com/danielerossino/placy/actions/workflows/ci.yaml/badge.svg"
+			alt="CI status"
+		></a
+	>
+	<a href="https://opensource.org/licenses/MIT" rel="nofollow"
+		><img src="https://img.shields.io/github/license/danielerossino/placy" alt="License"></a
+	>
+	<a href="https://www.npmjs.com/package/placy" rel="nofollow"
+		><img src="https://img.shields.io/npm/dw/placy.svg" alt="npm"></a
+	>
+	<a href="https://github.com/danielerossino/placy/tags"
+		><img alt="GitHub Tag" src="https://img.shields.io/github/v/tag/danielerossino/placy"></a
+	>
+</p>
 
 ## Features
 
